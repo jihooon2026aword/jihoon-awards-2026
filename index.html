@@ -177,13 +177,28 @@ header {
   border: 1px solid #ffffff24;
   background: #ffffff05;
 }
-.coming strong {
-  display: block;
+.vote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 17px 35px;
+  margin-top: 30px;
+  border: 1px solid #a52b3d;
+  background: linear-gradient(135deg, #8f1728, #4b0d18);
+  color: #f2eef0;
+  text-decoration: none;
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 25px;
+  font-size: 23px;
+  font-weight: 700;
   letter-spacing: 3px;
-  color: #d7d7da;
-  margin-bottom: 10px;
+  transition: .25s ease;
+  box-shadow: 0 0 25px #8f172822;
+}
+.vote-button:hover {
+  background: #a52b3d;
+  box-shadow: 0 0 30px #a52b3d66;
+  transform: translateY(-2px);
 }
 .coming small {
   font-size: 9px;
@@ -253,8 +268,9 @@ footer {
     <div style="height:38px"></div>
 
     <div class="coming">
-      <strong data-i18n="coming">THE VOTING EXPERIENCE IS UNDER CONSTRUCTION</strong>
-      <small data-i18n="soon">SOMETHING SPECIAL IS COMING</small>
+      <small data-i18n="soon">SOMETHING SPECIAL IS WAITING FOR YOU</small>
+      <br>
+      <a class="vote-button" href="vote.html" data-i18n="vote">VOTE NOW</a>
     </div>
   </section>
 </main>
@@ -271,8 +287,8 @@ const translations = {
     label: "THE CELEBRATION BEGINS",
     heading: "THIS IS YOUR MOMENT",
     description: "A celebration of Park Jihoon, his unforgettable moments, extraordinary talent, and everything that makes him special.",
-    coming: "THE VOTING EXPERIENCE IS UNDER CONSTRUCTION",
-    soon: "SOMETHING SPECIAL IS COMING",
+    vote: "VOTE NOW",
+    soon: "SOMETHING SPECIAL IS WAITING FOR YOU",
     footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
   },
   ja: {
@@ -281,8 +297,8 @@ const translations = {
     label: "お祝いの始まり",
     heading: "THIS IS YOUR MOMENT",
     description: "JIHOONの忘れられない瞬間、特別な才能、そして彼の魅力をみんなでお祝いするファンプロジェクトです。",
-    coming: "投票サイトを準備中です",
-    soon: "特別な企画をお楽しみに",
+    vote: "投票に参加する",
+    soon: "あなたの一票を届けよう",
     footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
   },
   ko: {
@@ -291,8 +307,8 @@ const translations = {
     label: "축제가 시작됩니다",
     heading: "THIS IS YOUR MOMENT",
     description: "PARK JIHOON의 잊지 못할 순간과 특별한 재능, 그리고 그를 빛나게 하는 모든 매력을 함께 기념하는 팬 프로젝트입니다.",
-    coming: "투표 사이트를 준비하고 있습니다",
-    soon: "특별한 순간을 기대해 주세요",
+    vote: "투표하러 가기",
+    soon: "여러분의 소중한 한 표를 보내주세요",
     footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
   },
   zh: {
@@ -301,8 +317,8 @@ const translations = {
     label: "庆典即将开始",
     heading: "THIS IS YOUR MOMENT",
     description: "一起庆祝朴志焄那些难忘的瞬间、非凡的才华，以及让他如此特别的一切。",
-    coming: "投票网站正在准备中",
-    soon: "敬请期待特别企划",
+    vote: "立即投票",
+    soon: "送出你珍贵的一票",
     footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
   }
 };
