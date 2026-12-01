@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +17,15 @@ select{background:#171313;color:#eee;border:1px solid #65434a;padding:9px}
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
 h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2px}
-.intro{color:#aaa;font-size:14px;line-height:1.8}
+.intro{
+ color:#e2c4c9;
+ font-size:14px;
+ line-height:1.9;
+ margin-top:22px;
+ padding:17px 20px;
+ border-left:2px solid #9c4658;
+ background:linear-gradient(90deg,#762d3d22,transparent);
+}
 .line{height:1px;background:#ffffff25;margin:35px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .count{font-size:12px;color:#c69aa2;letter-spacing:2px}
@@ -73,7 +80,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <main>
  <div class="eyebrow">2026 JIHOON AWARDS</div>
  <h1 id="categoryTitle">THE NOMINEES</h1>
- <p class="intro" id="intro">Choose your favorite moments. You can select more than one nominee.</p>
+ <p class="intro" id="intro">
+  You can vote only once per category. Multiple nominees can be selected in one vote.
+ </p>
  <div class="line"></div>
  <div class="toolbar">
   <div class="count" id="count">0 SELECTED</div>
@@ -102,7 +111,7 @@ const categoryId=new URLSearchParams(location.search).get("category");
 
 const words={
  en:{
-  intro:"Choose your favorite moments. You can select more than one nominee.",
+  intro:"You can vote only once per category. Multiple nominees can be selected in one vote.",
   selected:"SELECTED",choose:"TAP TO SELECT",save:"SUBMIT VOTE",
   back:"BACK",empty:"No nominees have been added to this category yet.",
   error:"Unable to load nominees.",open:"OPEN ORIGINAL POST",
@@ -115,7 +124,7 @@ const words={
   failed:"Your vote could not be submitted. Please try again."
  },
  ja:{
-  intro:"お気に入りのジフンを選んでね。複数選択できます。",
+  intro:"各カテゴリーへの投票は1回限りです。1回の投票で複数の候補者を選択できます。",
   selected:"件選択中",choose:"タップして選択",save:"投票する",
   back:"戻る",empty:"このカテゴリーにはまだ候補が登録されていません。",
   error:"候補を読み込めませんでした。",open:"元の投稿を開く",
@@ -128,7 +137,7 @@ const words={
   failed:"投票を送信できませんでした。もう一度お試しください。"
  },
  ko:{
-  intro:"가장 좋아하는 순간을 선택해 주세요. 여러 개 선택할 수 있어요.",
+  intro:"각 카테고리당 투표는 1회만 가능합니다. 한 번의 투표에서 여러 후보를 선택할 수 있습니다.",
   selected:"개 선택",choose:"탭해서 선택",save:"투표하기",
   back:"뒤로",empty:"아직 이 카테고리에 등록된 후보가 없습니다.",
   error:"후보를 불러오지 못했습니다.",open:"원본 게시물 보기",
@@ -141,7 +150,7 @@ const words={
   failed:"투표를 전송하지 못했습니다. 다시 시도해 주세요."
  },
  zh:{
-  intro:"选择你最喜欢的瞬间。可以多选。",
+  intro:"每个类别只能投票一次。每次投票可以选择多位候选人。",
   selected:"个已选择",choose:"点击选择",save:"提交投票",
   back:"返回",empty:"此类别暂时还没有提名。",
   error:"无法加载候选项目。",open:"打开原始帖子",
