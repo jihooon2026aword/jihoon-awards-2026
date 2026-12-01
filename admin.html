@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIHOON AWARDS 2026 | Admin</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#0b0b0e;
+ color:#f4f1f2;
+ font-family:Arial,Helvetica,sans-serif;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ background:radial-gradient(ellipse at 50% 0%,#48202c55,transparent 55%);
+}
+
+header{
+ position:relative;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ padding:22px 7%;
+ border-bottom:1px solid #ffffff20;
+}
+
+.logo{
+ font-size:12px;
+ letter-spacing:3px;
+ font-weight:bold;
+}
+
+main{
+ position:relative;
+ max-width:900px;
+ margin:auto;
+ padding:55px 7%;
+}
+
+.eyebrow{
+ color:#bd8798;
+ letter-spacing:4px;
+ font-size:11px;
+}
+
+h1{
+ font-size:clamp(34px,8vw,58px);
+ letter-spacing:-2px;
+ margin:15px 0;
+}
+
+h1 span{
+ color:transparent;
+ -webkit-text-stroke:1px #b98b99;
+}
+
+.subtitle{
+ color:#999;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.panel{
+ margin-top:30px;
+ padding:25px;
+ border:1px solid #ffffff25;
+ background:linear-gradient(135deg,#19171b,#101013);
+}
+
+.panel-title{
+ color:#d4a2b1;
+ font-size:12px;
+ letter-spacing:3px;
+ margin-bottom:22px;
+}
+
+label{
+ display:block;
+ color:#c8bfc2;
+ font-size:12px;
+ margin:18px 0 8px;
+}
+
+input,select,textarea{
+ width:100%;
+ background:#101014;
+ color:#f4f1f2;
+ border:1px solid #ffffff35;
+ border-radius:3px;
+ padding:12px;
+ font-size:14px;
+}
+
+textarea{
+ min-height:75px;
+ resize:vertical;
+}
+
+input:focus,select:focus,textarea:focus{
+ outline:none;
+ border-color:#bd8798;
+}
+
+button{
+ background:#552c3b;
+ color:white;
+ border:1px solid #a66a7c;
+ padding:13px 20px;
+ font-size:12px;
+ letter-spacing:2px;
+ cursor:pointer;
+ margin-top:20px;
+}
+
+button:hover{
+ background:#713d50;
+}
+
+button.secondary{
+ background:transparent;
+ border-color:#555;
+}
+
+.hidden{display:none!important}
+
+.status{
+ margin-top:18px;
+ font-size:12px;
+ color:#d5a6b4;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.category-list{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+
+.category-option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ padding:12px;
+ background:#111115;
+ border:1px solid #ffffff20;
+ color:#ddd;
+ font-size:12px;
+}
+
+.category-option input{
+ width:auto;
+ accent-color:#a66a7c;
+}
+
+hr{
+ border:0;
+ border-top:1px solid #ffffff20;
+ margin:25px 0;
+}
+
+footer{
+ position:relative;
+ text-align:center;
+ padding:30px 15px;
+ color:#777;
+ font-size:10px;
+ letter-spacing:2px;
+ border-top:1px solid #ffffff20;
+}
+
+@media(max-width:550px){
+ main{padding-top:40px}
+ .panel{padding:19px}
+ .category-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">2026 JIHOON AWARDS</div>
+ <div class="eyebrow">ADMIN</div>
+</header>
+
+<main>
+
+<div class="eyebrow">TREASURE · PARK JIHOON</div>
+<h1>ADMIN<br><span>DASHBOARD</span></h1>
+<p class="subtitle">
+PRIVATE MANAGEMENT AREA<br>
+2026 JIHOON AWARDS
+</p>
+
+<section class="panel" id="loginPanel">
+ <div class="panel-title">ADMIN LOGIN</div>
+
+ <label for="email">EMAIL</label>
+ <input id="email" type="email" autocomplete="username"
+  placeholder="Admin email">
+
+ <label for="password">PASSWORD</label>
+ <input id="password" type="password"
+  autocomplete="current-password" placeholder="Password">
+
+ <button id="loginButton">LOGIN ↗</button>
+ <div class="status" id="loginStatus"></div>
+</section>
+
+<section class="hidden" id="dashboard">
+
+ <div class="panel">
+  <div class="panel-title">WELCOME, ADMIN</div>
+  <p class="subtitle">
+   管理者としてログインしています。<br>
+   ここからノミネート作品を登録できます。
+  </p>
+  <button class="secondary" id="logoutButton">LOG OUT</button>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">REGISTER NOMINEE</div>
+
+  <label for="mediaType">MEDIA TYPE</label>
+  <select id="mediaType">
+   <option value="photo">PHOTO</option>
+   <option value="video">VIDEO</option>
+  </select>
+
+  <label for="eventDate">DATE</label>
+  <input id="eventDate" type="date">
+
+  <label for="titleEn">TITLE · ENGLISH</label>
+  <input id="titleEn" type="text" placeholder="English title">
+
+  <label for="titleJa">TITLE · 日本語</label>
+  <input id="titleJa" type="text" placeholder="日本語タイトル">
+
+  <label for="titleKo">TITLE · 한국어</label>
+  <input id="titleKo" type="text" placeholder="한국어 제목">
+
+  <label for="titleZh">TITLE · 中文</label>
+  <input id="titleZh" type="text" placeholder="中文标题">
+
+  <div id="photoFields">
+   <label for="imageUrl">IMAGE URL</label>
+   <input id="imageUrl" type="url"
+    placeholder="https://...">
+  </div>
+
+  <div id="videoFields" class="hidden">
+   <label for="youtubeUrl">YOUTUBE URL</label>
+   <input id="youtubeUrl" type="url"
+    placeholder="https://www.youtube.com/watch?v=...">
+  </div>
+
+  <label for="description">DESCRIPTION (OPTIONAL)</label>
+  <textarea id="description"
+   placeholder="作品についてのメモ"></textarea>
+
+  <hr>
+
+  <div class="panel-title">SELECT CATEGORIES</div>
+  <p class="subtitle">
+   この作品を表示するカテゴリーを選択してください。
+   複数選択できます。
+  </p>
+
+  <div class="category-list" id="categoryList">
+   Loading categories...
+  </div>
+
+  <button id="saveButton">SAVE NOMINEE</button>
+  <div class="status" id="saveStatus"></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">DATABASE STATUS</div>
+  <div class="status" id="databaseStatus">
+   CONNECTED
+  </div>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ 2026 JIHOON AWARDS · UNOFFICIAL FAN PROJECT
+</footer>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const loginPanel = document.getElementById("loginPanel");
+const dashboard = document.getElementById("dashboard");
+const loginStatus = document.getElementById("loginStatus");
+const saveStatus = document.getElementById("saveStatus");
+const databaseStatus = document.getElementById("databaseStatus");
+
+let availableCategories = [];
+
+function showMessage(element,message,isError=false){
+ element.textContent = message;
+ element.style.color = isError ? "#ff8585" : "#d5a6b4";
+}
+
+async function checkAdmin(){
+ const {data,error} = await supabase.rpc("is_admin");
+
+ if(error || data !== true){
+  await supabase.auth.signOut();
+  loginPanel.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+  showMessage(
+   loginStatus,
+   "Admin permission could not be verified.",
+   true
+  );
+  return false;
+ }
+
+ loginPanel.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+
+ await loadCategories();
+ return true;
+}
+
+async function loadCategories(){
+ const {data,error} = await supabase
+  .from("categories")
+  .select("id,name")
+  .order("display_order");
+
+ if(error){
+  showMessage(databaseStatus,error.message,true);
+  return;
+ }
+
+ availableCategories = data || [];
+
+ const list = document.getElementById("categoryList");
+ list.innerHTML = "";
+
+ availableCategories.forEach(category=>{
+  const label = document.createElement("label");
+  label.className = "category-option";
+
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.value = category.id;
+  checkbox.className = "category-check";
+
+  const name = document.createElement("span");
+  name.textContent = category.name;
+
+  label.append(checkbox,name);
+  list.appendChild(label);
+ });
+
+ showMessage(
+  databaseStatus,
+  "CONNECTED — " + availableCategories.length +
+  " CATEGORIES LOADED"
+ );
+}
+
+document.getElementById("loginButton")
+ .addEventListener("click",async()=>{
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if(!email || !password){
+   showMessage(loginStatus,"Please enter your email and password.",true);
+   return;
+  }
+
+  const button = document.getElementById("loginButton");
+  button.disabled = true;
+  showMessage(loginStatus,"SIGNING IN...");
+
+  const {error} = await supabase.auth.signInWithPassword({
+   email,
+   password
+  });
+
+  button.disabled = false;
+
+  if(error){
+   showMessage(loginStatus,error.message,true);
+   return;
+  }
+
+  await checkAdmin();
+ });
+
+document.getElementById("logoutButton")
+ .addEventListener("click",async()=>{
+  await supabase.auth.signOut();
+  dashboard.classList.add("hidden");
+  loginPanel.classList.remove("hidden");
+  document.getElementById("password").value = "";
+  showMessage(loginStatus,"You have been logged out.");
+ });
+
+document.getElementById("mediaType")
+ .addEventListener("change",event=>{
+  const isVideo = event.target.value === "video";
+  document.getElementById("photoFields")
+   .classList.toggle("hidden",isVideo);
+  document.getElementById("videoFields")
+   .classList.toggle("hidden",!isVideo);
+ });
+
+document.getElementById("saveButton")
+ .addEventListener("click",async()=>{
+  saveStatus.textContent = "";
+
+  const mediaType = document.getElementById("mediaType").value;
+  const eventDate = document.getElementById("eventDate").value;
+  const imageUrl = document.getElementById("imageUrl").value.trim();
+  const youtubeUrl = document.getElementById("youtubeUrl").value.trim();
+
+  const titleTranslations = {
+   en:document.getElementById("titleEn").value.trim(),
+   ja:document.getElementById("titleJa").value.trim(),
+   ko:document.getElementById("titleKo").value.trim(),
+   zh:document.getElementById("titleZh").value.trim()
+  };
+
+  const title = titleTranslations.en ||
+   titleTranslations.ja ||
+   titleTranslations.ko ||
+   titleTranslations.zh;
+
+  const descriptionText =
+   document.getElementById("description").value.trim();
+
+  const selectedCategories = [
+   ...document.querySelectorAll(".category-check:checked")
+  ].map(input=>input.value);
+
+  if(!title){
+   showMessage(saveStatus,"Please enter at least one title.",true);
+   return;
+  }
+
+  if(!eventDate){
+   showMessage(saveStatus,"Please select the date.",true);
+   return;
+  }
+
+  if(mediaType === "photo" && !imageUrl){
+   showMessage(saveStatus,"Please enter an image URL.",true);
+   return;
+  }
+
+  if(mediaType === "video" && !youtubeUrl){
+   showMessage(saveStatus,"Please enter a YouTube URL.",true);
+   return;
+  }
+
+  if(selectedCategories.length === 0){
+   showMessage(saveStatus,"Please select at least one category.",true);
+   return;
+  }
+
+  const button = document.getElementById("saveButton");
+  button.disabled = true;
+  showMessage(saveStatus,"SAVING...");
+
+  const {data:nominee,error:nomineeError} = await supabase
+   .from("nominees")
+   .insert({
+    title,
+    title_translations:titleTranslations,
+    description:{text:descriptionText},
+    image_url:mediaType === "photo" ? imageUrl : null,
+    youtube_url:mediaType === "video" ? youtubeUrl : null,
+    event_date:eventDate,
+    media_type:mediaType,
+    display_order:0,
+    is_active:true
+   })
+   .select("id")
+   .single();
+
+  if(nomineeError){
+   button.disabled = false;
+   showMessage(saveStatus,nomineeError.message,true);
+   return;
+  }
+
+  const links = selectedCategories.map(categoryId=>({
+   category_id:categoryId,
+   nominee_id:nominee.id,
+   display_order:0
+  }));
+
+  const {error:linkError} = await supabase
+   .from("category_nominees")
+   .insert(links);
+
+  button.disabled = false;
+
+  if(linkError){
+   showMessage(
+    saveStatus,
+    "Nominee saved, but category linking failed: " + linkError.message,
+    true
+   );
+   return;
+  }
+
+  showMessage(saveStatus,"NOMINEE SAVED SUCCESSFULLY.");
+
+  document.getElementById("eventDate").value = "";
+  document.getElementById("titleEn").value = "";
+  document.getElementById("titleJa").value = "";
+  document.getElementById("titleKo").value = "";
+  document.getElementById("titleZh").value = "";
+  document.getElementById("imageUrl").value = "";
+  document.getElementById("youtubeUrl").value = "";
+  document.getElementById("description").value = "";
+
+  document.querySelectorAll(".category-check")
+   .forEach(input=>input.checked=false);
+ });
+
+const {data:{session}} = await supabase.auth.getSession();
+
+if(session){
+ await checkAdmin();
+}
+</script>
+
+</body>
+</html>
