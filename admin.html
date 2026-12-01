@@ -37,7 +37,27 @@ button.secondary{background:transparent;border-color:#555}
 .setting-option input{width:18px;height:18px;margin:0;accent-color:#a66a7c}
 hr{border:0;border-top:1px solid #ffffff20;margin:25px 0}
 footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-size:10px;letter-spacing:2px;border-top:1px solid #ffffff20}
-@media(max-width:550px){main{padding-top:40px}.panel{padding:19px}.category-list{grid-template-columns:1fr}}
+
+.results-category{margin-top:30px;padding-top:22px;border-top:1px solid #ffffff25}
+.results-category:first-child{border-top:0;margin-top:0;padding-top:0}
+.results-category h3{font-size:15px;letter-spacing:2px;color:#d5a6b4;margin:0 0 18px}
+.result-item{display:grid;grid-template-columns:45px 76px 1fr auto;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid #ffffff15}
+.result-rank{font-size:17px;font-weight:bold;color:#d5a6b4;text-align:center}
+.result-image{width:76px;height:76px;object-fit:cover;background:#222}
+.result-image-placeholder{width:76px;height:76px;background:#222;display:flex;align-items:center;justify-content:center;color:#777;font-size:10px}
+.result-name{font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.result-votes{font-size:12px;color:#d5a6b4;white-space:nowrap;text-align:right}
+.result-votes small{display:block;color:#888;font-size:9px;letter-spacing:1px;margin-bottom:4px}
+.result-empty{color:#888;font-size:12px;padding:15px 0}
+@media(max-width:550px){
+ main{padding-top:40px}
+ .panel{padding:19px}
+ .category-list{grid-template-columns:1fr}
+ .result-item{grid-template-columns:32px 62px 1fr auto;gap:8px}
+ .result-image,.result-image-placeholder{width:62px;height:62px}
+ .result-name{font-size:12px}
+ .result-votes{font-size:11px}
+}
 </style>
 </head>
 
@@ -67,7 +87,7 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
   <div class="panel-title">WELCOME, ADMIN</div>
   <p class="subtitle">
    管理者としてログインしています。<br>
-   ここから投票設定とノミネート作品を管理できます。
+   ここから投票設定・ランキング・ノミネート作品を管理できます。
   </p>
   <button class="secondary" id="logoutButton">LOG OUT</button>
  </div>
@@ -92,6 +112,18 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
 
   <button id="saveSettingsButton">SAVE VOTING SETTINGS</button>
   <div class="status" id="settingsStatus"></div>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">ADMIN RESULTS</div>
+  <p class="subtitle">
+   管理者専用ランキングです。<br>
+   各カテゴリーの1位から最下位まで、全候補者の得票数を確認できます。
+  </p>
+
+  <button id="loadResultsButton">LOAD FULL RANKINGS</button>
+  <div class="status" id="resultsStatus"></div>
+  <div id="resultsContainer"></div>
  </div>
 
  <div class="panel">
@@ -175,20 +207,19 @@ const loginStatus = document.getElementById("loginStatus");
 const saveStatus = document.getElementById("saveStatus");
 const databaseStatus = document.getElementById("databaseStatus");
 const settingsStatus = document.getElementById("settingsStatus");
+const resultsStatus = document.getElementById("resultsStatus");
+const resultsContainer = document.getElementById("resultsContainer");
 
 function showMessage(element,message,isError=false){
  element.textContent = message;
  element.style.color = isError ? "#ff8585" : "#d5a6b4";
 }
 
-// UTCの日時を端末のローカル日時入力欄用に変換
 function toLocalDateTime(value){
  if(!value) return "";
  const date = new Date(value);
  if(Number.isNaN(date.getTime())) return "";
-
  const pad = number => String(number).padStart(2,"0");
-
  return date.getFullYear() + "-" +
   pad(date.getMonth()+1) + "-" +
   pad(date.getDate()) + "T" +
@@ -261,7 +292,6 @@ document.getElementById("saveSettingsButton").addEventListener("click",async()=>
    .eq("id",true);
 
   if(error) throw error;
-
   showMessage(settingsStatus,"VOTING SETTINGS SAVED SUCCESSFULLY.");
  }catch(error){
   showMessage(settingsStatus,"SAVE FAILED: "+error.message,true);
@@ -321,6 +351,113 @@ async function loadCategories(){
  showMessage(databaseStatus,"CONNECTED — "+(data || []).length+" CATEGORIES LOADED");
 }
 
+/* ADMIN RESULTS */
+function makeResultItem(item){
+ const row = document.createElement("div");
+ row.className = "result-item";
+
+ const rank = document.createElement("div");
+ rank.className = "result-rank";
+ rank.textContent = "#" + item.ranking;
+
+ let imageElement;
+
+ if(item.image_url){
+  imageElement = document.createElement("img");
+  imageElement.className = "result-image";
+  imageElement.src = item.image_url;
+  imageElement.alt = item.nominee_title || "Nominee";
+  imageElement.loading = "lazy";
+  imageElement.onerror = ()=>{
+   const placeholder = document.createElement("div");
+   placeholder.className = "result-image-placeholder";
+   placeholder.textContent = "NO IMAGE";
+   imageElement.replaceWith(placeholder);
+  };
+ }else{
+  imageElement = document.createElement("div");
+  imageElement.className = "result-image-placeholder";
+  imageElement.textContent = "NO IMAGE";
+ }
+
+ const name = document.createElement("div");
+ name.className = "result-name";
+ name.textContent = item.nominee_title || "Untitled nominee";
+
+ const votes = document.createElement("div");
+ votes.className = "result-votes";
+
+ const small = document.createElement("small");
+ small.textContent = "VOTES";
+
+ const count = document.createElement("strong");
+ count.textContent = Number(item.vote_count || 0).toLocaleString();
+
+ votes.append(small,count);
+ row.append(rank,imageElement,name,votes);
+
+ return row;
+}
+
+async function loadAdminResults(){
+ const button = document.getElementById("loadResultsButton");
+ button.disabled = true;
+ resultsContainer.replaceChildren();
+ showMessage(resultsStatus,"LOADING FULL RANKINGS...");
+
+ try{
+  const {data,error} = await supabase.rpc("get_admin_results");
+
+  if(error) throw error;
+
+  if(!data || data.length === 0){
+   showMessage(resultsStatus,"NO RANKING DATA FOUND.");
+   return;
+  }
+
+  const grouped = new Map();
+
+  data.forEach(item=>{
+   if(!grouped.has(item.category_id)){
+    grouped.set(item.category_id,{
+     name:item.category_name,
+     items:[]
+    });
+   }
+   grouped.get(item.category_id).items.push(item);
+  });
+
+  grouped.forEach(category=>{
+   const section = document.createElement("section");
+   section.className = "results-category";
+
+   const heading = document.createElement("h3");
+   heading.textContent = category.name;
+
+   section.appendChild(heading);
+
+   category.items.forEach(item=>{
+    section.appendChild(makeResultItem(item));
+   });
+
+   resultsContainer.appendChild(section);
+  });
+
+  showMessage(
+   resultsStatus,
+   "FULL RANKINGS LOADED — "+grouped.size+" CATEGORIES."
+  );
+
+ }catch(error){
+  showMessage(resultsStatus,"RESULTS LOAD FAILED: "+error.message,true);
+ }finally{
+  button.disabled = false;
+ }
+}
+
+document.getElementById("loadResultsButton")
+ .addEventListener("click",loadAdminResults);
+
 document.getElementById("loginButton").addEventListener("click",async()=>{
  const email = document.getElementById("email").value.trim();
  const password = document.getElementById("password").value;
@@ -350,6 +487,7 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
  dashboard.classList.add("hidden");
  loginPanel.classList.remove("hidden");
  document.getElementById("password").value = "";
+ resultsContainer.replaceChildren();
  showMessage(loginStatus,"You have been logged out.");
 });
 
