@@ -2,314 +2,318 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090909">
-  <title>2026 JIHOON AWARDS</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 JIHOON AWARDS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --black: #090909;
-      --dark: #111111;
-      --silver: #d5d5d5;
-      --muted: #858585;
-      --red: #741c2c;
-      --line: #383838;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background:
-        radial-gradient(ellipse at 50% 30%, #262020 0%, #101010 45%, #080808 100%);
-      color: var(--silver);
-      font-family: 'Montserrat', sans-serif;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 5;
-      opacity: .13;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
-    }
-
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 7%;
-      border-bottom: 1px solid var(--line);
-      background: rgba(5,5,5,.75);
-      letter-spacing: 3px;
-      font-size: 10px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .brand {
-      font-weight: 800;
-      color: white;
-    }
-
-    .edition {
-      color: #a7a7a7;
-    }
-
-    .hero {
-      min-height: 760px;
-      padding: 110px 20px 90px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      width: 420px;
-      height: 420px;
-      border: 1px solid rgba(180,180,180,.12);
-      transform: rotate(45deg);
-      box-shadow: 0 0 100px rgba(116,28,44,.15);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border: 1px solid rgba(116,28,44,.4);
-      transform: rotate(45deg);
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .eyebrow {
-      color: #a77b82;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 7px;
-      margin-bottom: 32px;
-    }
-
-    .year {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(65px, 14vw, 130px);
-      font-weight: 800;
-      line-height: .8;
-      color: #a8a8a8;
-      letter-spacing: 8px;
-      text-shadow: 0 3px 0 #444, 0 10px 30px #000;
-    }
-
-    h1 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(76px, 17vw, 155px);
-      font-weight: 900;
-      line-height: .83;
-      letter-spacing: -2px;
-      margin: 25px 0;
-      background: linear-gradient(180deg, #ffffff 0%, #bdbdbd 40%, #555555 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 8px 10px #000);
-    }
-
-    .awards {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: clamp(45px, 10vw, 90px);
-      font-weight: 700;
-      letter-spacing: 12px;
-      color: #8c2638;
-      text-shadow: 0 5px 20px #000;
-    }
-
-    .hero-line {
-      width: 100px;
-      height: 2px;
-      background: #842638;
-      margin: 35px auto 22px;
-    }
-
-    .tagline {
-      font-size: 10px;
-      letter-spacing: 4px;
-      color: #b7b7b7;
-    }
-
-    .intro {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 65px 25px;
-      text-align: center;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      background: rgba(0,0,0,.25);
-    }
-
-    .section-label {
-      color: #9b3447;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 5px;
-    }
-
-    .intro h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 40px;
-      letter-spacing: 3px;
-      color: white;
-      margin: 15px 0;
-    }
-
-    .intro p {
-      color: #999;
-      font-size: 12px;
-      line-height: 2.1;
-      letter-spacing: 1px;
-    }
-
-    .coming {
-      max-width: 650px;
-      margin: 65px auto 90px;
-      padding: 45px 20px;
-      text-align: center;
-      border: 1px solid #59212d;
-      background: linear-gradient(135deg, #191313, #090909);
-      position: relative;
-    }
-
-    .coming::before,
-    .coming::after {
-      content: "";
-      position: absolute;
-      width: 35px;
-      height: 2px;
-      background: #a02e44;
-    }
-
-    .coming::before {
-      top: -1px;
-      left: -1px;
-    }
-
-    .coming::after {
-      bottom: -1px;
-      right: -1px;
-    }
-
-    .coming h2 {
-      font-family: 'Barlow Condensed', sans-serif;
-      font-size: 48px;
-      letter-spacing: 5px;
-      color: white;
-      margin: 10px 0;
-    }
-
-    .coming p {
-      color: #999;
-      font-size: 11px;
-      letter-spacing: 2px;
-    }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 30px 15px;
-      text-align: center;
-      color: #666;
-      font-size: 9px;
-      letter-spacing: 3px;
-    }
-
-    @media (max-width: 600px) {
-      .topbar {
-        padding: 18px 5%;
-        font-size: 8px;
-        letter-spacing: 2px;
-      }
-
-      .hero {
-        min-height: 650px;
-        padding: 80px 10px;
-      }
-
-      .eyebrow {
-        letter-spacing: 4px;
-      }
-
-      .awards {
-        letter-spacing: 7px;
-      }
-
-      .tagline {
-        font-size: 8px;
-        letter-spacing: 2px;
-      }
-    }
-  </style>
+<style>
+:root {
+  --black: #080809;
+  --silver: #d2d2d5;
+  --red: #8f1728;
+  --muted: #88888e;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--silver);
+  background:
+    radial-gradient(ellipse at 50% 42%, #242126 0%, #101012 42%, #070708 100%);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 6%;
+  border-bottom: 1px solid #ffffff18;
+}
+.brand {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: #d5d5d8;
+}
+.brand span {
+  display: block;
+  color: #77777d;
+  font-size: 8px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+.language {
+  position: relative;
+}
+.language select {
+  appearance: none;
+  color: #eee;
+  background: #151518;
+  border: 1px solid #77777d;
+  border-radius: 3px;
+  padding: 10px 30px 10px 13px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.language::after {
+  content: "⌄";
+  position: absolute;
+  right: 12px;
+  top: 7px;
+  color: #aaa;
+  pointer-events: none;
+}
+.hero {
+  min-height: 76vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px 65px;
+  position: relative;
+}
+.eyebrow {
+  color: #a6a5aa;
+  font-size: 10px;
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+}
+.year {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(13px, 4vw, 42px);
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(55px, 13vw, 112px);
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: 0;
+  color: #d7d7db;
+  text-shadow: 0 2px 25px #ffffff22;
+}
+.hero h1 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(76px, 17vw, 155px);
+  line-height: .78;
+  font-weight: 900;
+  letter-spacing: -3px;
+  color: #f0f0f1;
+  text-shadow: 0 5px 35px #000;
+}
+.hero h1 span {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 1px #c8c8cc;
+  margin-top: 12px;
+}
+.tagline {
+  margin-top: 35px;
+  color: #aaa9ae;
+  font-size: 10px;
+  letter-spacing: 4px;
+  line-height: 2;
+}
+.red-line {
+  width: 55px;
+  height: 2px;
+  background: var(--red);
+  margin: 35px auto 0;
+  box-shadow: 0 0 18px #9e1a30;
+}
+.intro {
+  text-align: center;
+  padding: 70px 20px 95px;
+  border-top: 1px solid #ffffff16;
+  background: linear-gradient(180deg, #ffffff03, transparent);
+}
+.section-label {
+  color: #a52b3d;
+  font-size: 9px;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+.intro h2 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(34px, 7vw, 58px);
+  line-height: 1;
+  letter-spacing: 2px;
+  color: #e1e1e4;
+  margin: 18px 0;
+}
+.intro p {
+  color: #929197;
+  font-size: 11px;
+  line-height: 2.2;
+  letter-spacing: 1px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+.coming {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  border: 1px solid #ffffff24;
+  background: #ffffff05;
+}
+.coming strong {
+  display: block;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 25px;
+  letter-spacing: 3px;
+  color: #d7d7da;
+  margin-bottom: 10px;
+}
+.coming small {
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #89888e;
+}
+footer {
+  padding: 25px 15px;
+  text-align: center;
+  border-top: 1px solid #ffffff18;
+  color: #69686e;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+@media(max-width: 500px) {
+  header { padding: 20px 5%; }
+  .brand { font-size: 9px; letter-spacing: 2px; }
+  .brand span { font-size: 7px; }
+  .hero { min-height: 70vh; }
+  .eyebrow { letter-spacing: 3px; }
+  .tagline { letter-spacing: 2px; }
+}
+</style>
 </head>
 
 <body>
-  <nav class="topbar">
-    <div class="brand">JIHOON AWARDS</div>
-    <div class="edition">OFFICIAL FAN PROJECT / 2026</div>
-  </nav>
+<header>
+  <div class="brand">
+    JIHOON AWARDS
+    <span>UNOFFICIAL FAN PROJECT · 2026</span>
+  </div>
 
-  <main>
-    <section class="hero">
-      <div class="hero-content">
-        <div class="eyebrow">TREASURE · PARK JIHOON</div>
-        <div class="year">20 26</div>
-        <h1>JIHOON</h1>
-        <div class="awards">AWARDS</div>
-        <div class="hero-line"></div>
-        <div class="tagline">A YEAR OF LEGENDARY MOMENTS</div>
-      </div>
-    </section>
+  <div class="language">
+    <select id="language" aria-label="Select language" onchange="changeLanguage(this.value)">
+      <option value="en">🌐 ENGLISH</option>
+      <option value="ja">🌐 日本語</option>
+      <option value="ko">🌐 한국어</option>
+      <option value="zh">🌐 中文</option>
+    </select>
+  </div>
+</header>
 
-    <section class="intro">
-      <div class="section-label">THE CELEBRATION BEGINS</div>
-      <h2>THIS IS YOUR MOMENT</h2>
-      <p>
-        Celebrating the talent, passion and unforgettable moments
-        of TREASURE's PARK JIHOON throughout 2026.
-        <br>
-        Every performance. Every smile. Every memory.
-      </p>
-    </section>
+<main>
+  <section class="hero">
+    <div class="eyebrow" data-i18n="eyebrow">TREASURE · PARK JIHOON</div>
 
-    <section class="coming">
-      <div class="section-label">2026 JIHOON AWARDS</div>
-      <h2>COMING SOON</h2>
-      <p>THE VOTING EXPERIENCE IS UNDER CONSTRUCTION</p>
-    </section>
-  </main>
+    <div class="year" aria-label="2026">
+      <span>2</span><span>0</span><span>2</span><span>6</span>
+    </div>
 
-  <footer>
-    2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT
-  </footer>
+    <h1>JIHOON<span>AWARDS</span></h1>
+
+    <div class="tagline" data-i18n="tagline">
+      A YEAR OF LEGENDARY MOMENTS
+    </div>
+    <div class="red-line"></div>
+  </section>
+
+  <section class="intro">
+    <div class="section-label" data-i18n="label">THE CELEBRATION BEGINS</div>
+    <h2 data-i18n="heading">THIS IS YOUR MOMENT</h2>
+    <p data-i18n="description">
+      A celebration of Park Jihoon, his unforgettable moments,
+      extraordinary talent, and everything that makes him special.
+    </p>
+
+    <div style="height:38px"></div>
+
+    <div class="coming">
+      <strong data-i18n="coming">THE VOTING EXPERIENCE IS UNDER CONSTRUCTION</strong>
+      <small data-i18n="soon">SOMETHING SPECIAL IS COMING</small>
+    </div>
+  </section>
+</main>
+
+<footer data-i18n="footer">
+  2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT
+</footer>
+
+<script>
+const translations = {
+  en: {
+    eyebrow: "TREASURE · PARK JIHOON",
+    tagline: "A YEAR OF LEGENDARY MOMENTS",
+    label: "THE CELEBRATION BEGINS",
+    heading: "THIS IS YOUR MOMENT",
+    description: "A celebration of Park Jihoon, his unforgettable moments, extraordinary talent, and everything that makes him special.",
+    coming: "THE VOTING EXPERIENCE IS UNDER CONSTRUCTION",
+    soon: "SOMETHING SPECIAL IS COMING",
+    footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
+  },
+  ja: {
+    eyebrow: "TREASURE · パク・ジフン",
+    tagline: "伝説に残る瞬間を、もう一度",
+    label: "お祝いの始まり",
+    heading: "あなたの想いを届けよう",
+    description: "パク・ジフンの忘れられない瞬間、特別な才能、そして彼の魅力をみんなでお祝いするファンプロジェクトです。",
+    coming: "投票サイトを準備中です",
+    soon: "特別な企画をお楽しみに",
+    footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
+  },
+  ko: {
+    eyebrow: "TREASURE · 박지훈",
+    tagline: "전설로 남을 순간들",
+    label: "축제가 시작됩니다",
+    heading: "이제 여러분의 순간입니다",
+    description: "박지훈의 잊지 못할 순간과 특별한 재능, 그리고 그를 빛나게 하는 모든 매력을 함께 기념하는 팬 프로젝트입니다.",
+    coming: "투표 사이트를 준비하고 있습니다",
+    soon: "특별한 순간을 기대해 주세요",
+    footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
+  },
+  zh: {
+    eyebrow: "TREASURE · 朴志焄",
+    tagline: "铭记每一个传奇瞬间",
+    label: "庆典即将开始",
+    heading: "现在属于你的时刻",
+    description: "一起庆祝朴志焄那些难忘的瞬间、非凡的才华，以及让他如此特别的一切。",
+    coming: "投票网站正在准备中",
+    soon: "敬请期待特别企划",
+    footer: "2026 JIHOON AWARDS · TREASURE JIHOON FAN PROJECT"
+  }
+};
+
+function changeLanguage(lang) {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    element.textContent = translations[lang][key];
+  });
+}
+</script>
 </body>
 </html>
