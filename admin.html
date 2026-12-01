@@ -28,6 +28,7 @@ button{background:#552c3b;color:white;border:1px solid #a66a7c;padding:13px 20px
 button:hover{background:#713d50}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary{background:transparent;border-color:#555}
+button.restore{background:#253d32;border-color:#648b75}
 .hidden{display:none!important}
 .status{margin-top:18px;font-size:12px;color:#d5a6b4;line-height:1.7;overflow-wrap:anywhere}
 .category-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
@@ -49,6 +50,20 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
 .result-votes{font-size:12px;color:#d5a6b4;white-space:nowrap;text-align:right}
 .result-votes small{display:block;color:#888;font-size:9px;letter-spacing:1px;margin-bottom:4px}
 .result-empty{color:#888;font-size:12px;padding:15px 0}
+
+/* MANAGE NOMINEES */
+.manage-item{display:grid;grid-template-columns:90px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid #ffffff20}
+.manage-item:last-child{border-bottom:0}
+.manage-preview{width:90px;height:110px;object-fit:cover;background:#252125}
+.manage-placeholder{width:90px;height:110px;background:#252125;display:flex;align-items:center;justify-content:center;color:#9b858b;font-size:10px;text-align:center}
+.manage-info{min-width:0}
+.manage-title{font-size:14px;font-weight:bold;line-height:1.5;overflow-wrap:anywhere}
+.manage-meta{font-size:10px;color:#b88b93;letter-spacing:1px;margin-top:7px;line-height:1.7}
+.manage-categories{font-size:11px;color:#aaa;line-height:1.7;margin-top:8px;overflow-wrap:anywhere}
+.manage-state{font-size:10px;letter-spacing:2px;margin-top:9px}
+.manage-state.active{color:#9ac6a8}
+.manage-state.inactive{color:#e0a1a1}
+.manage-item button{margin-top:12px;padding:10px 14px}
 @media(max-width:550px){
  main{padding-top:40px}
  .panel{padding:19px}
@@ -57,6 +72,8 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
  .result-image,.result-image-placeholder{width:62px;height:62px}
  .result-name{font-size:12px}
  .result-votes{font-size:11px}
+ .manage-item{grid-template-columns:70px 1fr;gap:12px}
+ .manage-preview,.manage-placeholder{width:70px;height:90px}
 }
 </style>
 </head>
@@ -98,18 +115,14 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
    投票の開始日時と終了日時を設定してください。<br>
    日時は日本時間で入力します。
   </p>
-
   <label for="votingOpen">VOTING START · 投票開始日時</label>
   <input id="votingOpen" type="datetime-local">
-
   <label for="votingClose">VOTING END · 投票終了日時</label>
   <input id="votingClose" type="datetime-local">
-
   <label class="setting-option">
    <input id="resultsVisible" type="checkbox">
    <span>SHOW RESULTS · 投票結果を公開する</span>
   </label>
-
   <button id="saveSettingsButton">SAVE VOTING SETTINGS</button>
   <div class="status" id="settingsStatus"></div>
  </div>
@@ -120,10 +133,22 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
    管理者専用ランキングです。<br>
    各カテゴリーの1位から最下位まで、全候補者の得票数を確認できます。
   </p>
-
   <button id="loadResultsButton">LOAD FULL RANKINGS</button>
   <div class="status" id="resultsStatus"></div>
   <div id="resultsContainer"></div>
+ </div>
+
+ <!-- MANAGE NOMINEES -->
+ <div class="panel">
+  <div class="panel-title">MANAGE NOMINEES</div>
+  <p class="subtitle">
+   登録済みの写真・動画を管理します。<br>
+   HIDEで投票画面から非表示にできます。<br>
+   RESTOREで再表示できます。データや画像ファイルは削除されません。
+  </p>
+  <button id="loadNomineesButton">LOAD ALL NOMINEES</button>
+  <div class="status" id="manageStatus"></div>
+  <div id="manageContainer"></div>
  </div>
 
  <div class="panel">
@@ -140,13 +165,10 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
 
   <label for="titleEn">TITLE · ENGLISH</label>
   <input id="titleEn" type="text" placeholder="English title">
-
   <label for="titleJa">TITLE · 日本語</label>
   <input id="titleJa" type="text" placeholder="日本語タイトル">
-
   <label for="titleKo">TITLE · 한국어</label>
   <input id="titleKo" type="text" placeholder="한국어 제목">
-
   <label for="titleZh">TITLE · 中文</label>
   <input id="titleZh" type="text" placeholder="中文标题">
 
@@ -165,12 +187,9 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
     <option value="tiktok">TikTok</option>
     <option value="other">Other</option>
    </select>
-
    <label for="videoUrl">VIDEO / POST URL</label>
    <input id="videoUrl" type="url" placeholder="https://...">
-   <p class="subtitle">
-    X・YouTube・Instagram・TikTokなどの投稿URLを入力してください。
-   </p>
+   <p class="subtitle">X・YouTube・Instagram・TikTokなどの投稿URLを入力してください。</p>
   </div>
 
   <label for="description">DESCRIPTION (OPTIONAL)</label>
@@ -182,9 +201,7 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
    この作品を表示するカテゴリーを選択してください。
    複数選択できます。
   </p>
-
   <div class="category-list" id="categoryList">Loading categories...</div>
-
   <button id="saveButton">SAVE NOMINEE</button>
   <div class="status" id="saveStatus"></div>
  </div>
@@ -201,116 +218,91 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
 <script type="module">
 import { supabase } from "./supabase.js";
 
-const loginPanel = document.getElementById("loginPanel");
-const dashboard = document.getElementById("dashboard");
-const loginStatus = document.getElementById("loginStatus");
-const saveStatus = document.getElementById("saveStatus");
-const databaseStatus = document.getElementById("databaseStatus");
-const settingsStatus = document.getElementById("settingsStatus");
-const resultsStatus = document.getElementById("resultsStatus");
-const resultsContainer = document.getElementById("resultsContainer");
+const loginPanel=document.getElementById("loginPanel");
+const dashboard=document.getElementById("dashboard");
+const loginStatus=document.getElementById("loginStatus");
+const saveStatus=document.getElementById("saveStatus");
+const databaseStatus=document.getElementById("databaseStatus");
+const settingsStatus=document.getElementById("settingsStatus");
+const resultsStatus=document.getElementById("resultsStatus");
+const resultsContainer=document.getElementById("resultsContainer");
+const manageStatus=document.getElementById("manageStatus");
+const manageContainer=document.getElementById("manageContainer");
 
 function showMessage(element,message,isError=false){
- element.textContent = message;
- element.style.color = isError ? "#ff8585" : "#d5a6b4";
+ element.textContent=message;
+ element.style.color=isError?"#ff8585":"#d5a6b4";
 }
 
 function toLocalDateTime(value){
- if(!value) return "";
- const date = new Date(value);
- if(Number.isNaN(date.getTime())) return "";
- const pad = number => String(number).padStart(2,"0");
- return date.getFullYear() + "-" +
-  pad(date.getMonth()+1) + "-" +
-  pad(date.getDate()) + "T" +
-  pad(date.getHours()) + ":" +
-  pad(date.getMinutes());
+ if(!value)return "";
+ const date=new Date(value);
+ if(Number.isNaN(date.getTime()))return "";
+ const pad=number=>String(number).padStart(2,"0");
+ return date.getFullYear()+"-"+pad(date.getMonth()+1)+"-"+pad(date.getDate())+"T"+pad(date.getHours())+":"+pad(date.getMinutes());
 }
 
 async function loadVotingSettings(){
  showMessage(settingsStatus,"LOADING SETTINGS...");
-
- const {data,error} = await supabase
-  .from("site_settings")
+ const {data,error}=await supabase.from("site_settings")
   .select("voting_open_at,voting_close_at,results_visible")
-  .eq("id",true)
-  .single();
-
+  .eq("id",true).single();
  if(error){
   showMessage(settingsStatus,"SETTINGS LOAD FAILED: "+error.message,true);
   return;
  }
-
- document.getElementById("votingOpen").value =
-  toLocalDateTime(data.voting_open_at);
-
- document.getElementById("votingClose").value =
-  toLocalDateTime(data.voting_close_at);
-
- document.getElementById("resultsVisible").checked =
-  data.results_visible === true;
-
+ document.getElementById("votingOpen").value=toLocalDateTime(data.voting_open_at);
+ document.getElementById("votingClose").value=toLocalDateTime(data.voting_close_at);
+ document.getElementById("resultsVisible").checked=data.results_visible===true;
  showMessage(settingsStatus,"CURRENT SETTINGS LOADED.");
 }
 
 document.getElementById("saveSettingsButton").addEventListener("click",async()=>{
- const openValue = document.getElementById("votingOpen").value;
- const closeValue = document.getElementById("votingClose").value;
- const resultsVisible = document.getElementById("resultsVisible").checked;
-
- if(!openValue || !closeValue){
+ const openValue=document.getElementById("votingOpen").value;
+ const closeValue=document.getElementById("votingClose").value;
+ const resultsVisible=document.getElementById("resultsVisible").checked;
+ if(!openValue||!closeValue){
   showMessage(settingsStatus,"Please enter both start and end dates.",true);
   return;
  }
-
- const openDate = new Date(openValue);
- const closeDate = new Date(closeValue);
-
- if(Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime())){
+ const openDate=new Date(openValue);
+ const closeDate=new Date(closeValue);
+ if(Number.isNaN(openDate.getTime())||Number.isNaN(closeDate.getTime())){
   showMessage(settingsStatus,"Please enter valid dates.",true);
   return;
  }
-
- if(closeDate <= openDate){
+ if(closeDate<=openDate){
   showMessage(settingsStatus,"The end date must be after the start date.",true);
   return;
  }
-
- const button = document.getElementById("saveSettingsButton");
- button.disabled = true;
+ const button=document.getElementById("saveSettingsButton");
+ button.disabled=true;
  showMessage(settingsStatus,"SAVING SETTINGS...");
-
  try{
-  const {error} = await supabase
-   .from("site_settings")
-   .update({
-    voting_open_at:openDate.toISOString(),
-    voting_close_at:closeDate.toISOString(),
-    results_visible:resultsVisible,
-    updated_at:new Date().toISOString()
-   })
-   .eq("id",true);
-
-  if(error) throw error;
+  const {error}=await supabase.from("site_settings").update({
+   voting_open_at:openDate.toISOString(),
+   voting_close_at:closeDate.toISOString(),
+   results_visible:resultsVisible,
+   updated_at:new Date().toISOString()
+  }).eq("id",true);
+  if(error)throw error;
   showMessage(settingsStatus,"VOTING SETTINGS SAVED SUCCESSFULLY.");
  }catch(error){
   showMessage(settingsStatus,"SAVE FAILED: "+error.message,true);
  }finally{
-  button.disabled = false;
+  button.disabled=false;
  }
 });
 
 async function checkAdmin(){
- const {data,error} = await supabase.rpc("is_admin");
-
- if(error || data !== true){
+ const {data,error}=await supabase.rpc("is_admin");
+ if(error||data!==true){
   await supabase.auth.signOut();
   loginPanel.classList.remove("hidden");
   dashboard.classList.add("hidden");
   showMessage(loginStatus,"Admin permission could not be verified.",true);
   return false;
  }
-
  loginPanel.classList.add("hidden");
  dashboard.classList.remove("hidden");
  await loadCategories();
@@ -319,166 +311,270 @@ async function checkAdmin(){
 }
 
 async function loadCategories(){
- const {data,error} = await supabase
-  .from("categories")
-  .select("id,name")
-  .order("display_order");
-
+ const {data,error}=await supabase.from("categories")
+  .select("id,name").order("display_order");
  if(error){
   showMessage(databaseStatus,error.message,true);
   return;
  }
-
- const list = document.getElementById("categoryList");
- list.innerHTML = "";
-
- (data || []).forEach(category=>{
-  const label = document.createElement("label");
-  label.className = "category-option";
-
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.value = category.id;
-  checkbox.className = "category-check";
-
-  const name = document.createElement("span");
-  name.textContent = category.name;
-
+ const list=document.getElementById("categoryList");
+ list.innerHTML="";
+ (data||[]).forEach(category=>{
+  const label=document.createElement("label");
+  label.className="category-option";
+  const checkbox=document.createElement("input");
+  checkbox.type="checkbox";
+  checkbox.value=category.id;
+  checkbox.className="category-check";
+  const name=document.createElement("span");
+  name.textContent=category.name;
   label.append(checkbox,name);
   list.appendChild(label);
  });
-
- showMessage(databaseStatus,"CONNECTED — "+(data || []).length+" CATEGORIES LOADED");
+ showMessage(databaseStatus,"CONNECTED — "+(data||[]).length+" CATEGORIES LOADED");
 }
 
 /* ADMIN RESULTS */
 function makeResultItem(item){
- const row = document.createElement("div");
- row.className = "result-item";
-
- const rank = document.createElement("div");
- rank.className = "result-rank";
- rank.textContent = "#" + item.ranking;
-
+ const row=document.createElement("div");
+ row.className="result-item";
+ const rank=document.createElement("div");
+ rank.className="result-rank";
+ rank.textContent="#"+item.ranking;
  let imageElement;
-
  if(item.image_url){
-  imageElement = document.createElement("img");
-  imageElement.className = "result-image";
-  imageElement.src = item.image_url;
-  imageElement.alt = item.nominee_title || "Nominee";
-  imageElement.loading = "lazy";
-  imageElement.onerror = ()=>{
-   const placeholder = document.createElement("div");
-   placeholder.className = "result-image-placeholder";
-   placeholder.textContent = "NO IMAGE";
+  imageElement=document.createElement("img");
+  imageElement.className="result-image";
+  imageElement.src=item.image_url;
+  imageElement.alt=item.nominee_title||"Nominee";
+  imageElement.loading="lazy";
+  imageElement.onerror=()=>{
+   const placeholder=document.createElement("div");
+   placeholder.className="result-image-placeholder";
+   placeholder.textContent="NO IMAGE";
    imageElement.replaceWith(placeholder);
   };
  }else{
-  imageElement = document.createElement("div");
-  imageElement.className = "result-image-placeholder";
-  imageElement.textContent = "NO IMAGE";
+  imageElement=document.createElement("div");
+  imageElement.className="result-image-placeholder";
+  imageElement.textContent="NO IMAGE";
  }
-
- const name = document.createElement("div");
- name.className = "result-name";
- name.textContent = item.nominee_title || "Untitled nominee";
-
- const votes = document.createElement("div");
- votes.className = "result-votes";
-
- const small = document.createElement("small");
- small.textContent = "VOTES";
-
- const count = document.createElement("strong");
- count.textContent = Number(item.vote_count || 0).toLocaleString();
-
+ const name=document.createElement("div");
+ name.className="result-name";
+ name.textContent=item.nominee_title||"Untitled nominee";
+ const votes=document.createElement("div");
+ votes.className="result-votes";
+ const small=document.createElement("small");
+ small.textContent="VOTES";
+ const count=document.createElement("strong");
+ count.textContent=Number(item.vote_count||0).toLocaleString();
  votes.append(small,count);
  row.append(rank,imageElement,name,votes);
-
  return row;
 }
 
 async function loadAdminResults(){
- const button = document.getElementById("loadResultsButton");
- button.disabled = true;
+ const button=document.getElementById("loadResultsButton");
+ button.disabled=true;
  resultsContainer.replaceChildren();
  showMessage(resultsStatus,"LOADING FULL RANKINGS...");
-
  try{
-  const {data,error} = await supabase.rpc("get_admin_results");
-
-  if(error) throw error;
-
-  if(!data || data.length === 0){
+  const {data,error}=await supabase.rpc("get_admin_results");
+  if(error)throw error;
+  if(!data||data.length===0){
    showMessage(resultsStatus,"NO RANKING DATA FOUND.");
    return;
   }
-
-  const grouped = new Map();
-
+  const grouped=new Map();
   data.forEach(item=>{
    if(!grouped.has(item.category_id)){
-    grouped.set(item.category_id,{
-     name:item.category_name,
-     items:[]
-    });
+    grouped.set(item.category_id,{name:item.category_name,items:[]});
    }
    grouped.get(item.category_id).items.push(item);
   });
-
   grouped.forEach(category=>{
-   const section = document.createElement("section");
-   section.className = "results-category";
-
-   const heading = document.createElement("h3");
-   heading.textContent = category.name;
-
+   const section=document.createElement("section");
+   section.className="results-category";
+   const heading=document.createElement("h3");
+   heading.textContent=category.name;
    section.appendChild(heading);
-
-   category.items.forEach(item=>{
-    section.appendChild(makeResultItem(item));
-   });
-
+   category.items.forEach(item=>section.appendChild(makeResultItem(item)));
    resultsContainer.appendChild(section);
   });
-
-  showMessage(
-   resultsStatus,
-   "FULL RANKINGS LOADED — "+grouped.size+" CATEGORIES."
-  );
-
+  showMessage(resultsStatus,"FULL RANKINGS LOADED — "+grouped.size+" CATEGORIES.");
  }catch(error){
   showMessage(resultsStatus,"RESULTS LOAD FAILED: "+error.message,true);
  }finally{
-  button.disabled = false;
+  button.disabled=false;
+ }
+}
+document.getElementById("loadResultsButton").addEventListener("click",loadAdminResults);
+
+/* MANAGE NOMINEES */
+function nomineeTitle(n){
+ const t=n.title_translations||{};
+ return t.en||t.ja||t.ko||t.zh||n.title||"Untitled nominee";
+}
+
+function makeManageItem(n,categoryNames){
+ const row=document.createElement("div");
+ row.className="manage-item";
+
+ let preview;
+ if(n.media_type==="photo"&&n.image_url){
+  preview=document.createElement("img");
+  preview.className="manage-preview";
+  preview.src=n.image_url;
+  preview.alt=nomineeTitle(n);
+  preview.loading="lazy";
+  preview.onerror=()=>{
+   const placeholder=document.createElement("div");
+   placeholder.className="manage-placeholder";
+   placeholder.textContent="PHOTO";
+   preview.replaceWith(placeholder);
+  };
+ }else{
+  preview=document.createElement("div");
+  preview.className="manage-placeholder";
+  preview.textContent=n.media_type==="video"?"VIDEO":"NO IMAGE";
+ }
+
+ const info=document.createElement("div");
+ info.className="manage-info";
+
+ const name=document.createElement("div");
+ name.className="manage-title";
+ name.textContent=nomineeTitle(n);
+
+ const meta=document.createElement("div");
+ meta.className="manage-meta";
+ meta.textContent=(n.media_type||"").toUpperCase()+" · "+(n.event_date||"NO DATE");
+
+ const categories=document.createElement("div");
+ categories.className="manage-categories";
+ categories.textContent="CATEGORIES: "+(categoryNames.length?categoryNames.join(" / "):"NONE");
+
+ const state=document.createElement("div");
+ state.className="manage-state "+(n.is_active?"active":"inactive");
+ state.textContent=n.is_active?"VISIBLE · 投票画面に表示中":"HIDDEN · 非表示中";
+
+ const button=document.createElement("button");
+ button.textContent=n.is_active?"HIDE":"RESTORE";
+ if(!n.is_active)button.classList.add("restore");
+
+ button.addEventListener("click",async()=>{
+  const nextState=!n.is_active;
+  const action=nextState?"RESTORE":"HIDE";
+  const confirmed=confirm(
+   nextState
+    ?"この候補を投票画面に再表示しますか？"
+    :"この候補を投票画面から非表示にしますか？\nデータや写真ファイルは削除されません。"
+  );
+  if(!confirmed)return;
+
+  button.disabled=true;
+  showMessage(manageStatus,action+" IN PROGRESS...");
+
+  try{
+   const {error}=await supabase.from("nominees")
+    .update({is_active:nextState})
+    .eq("id",n.id);
+   if(error)throw error;
+
+   showMessage(
+    manageStatus,
+    nextState?"NOMINEE RESTORED SUCCESSFULLY.":"NOMINEE HIDDEN SUCCESSFULLY."
+   );
+   await loadManageNominees();
+  }catch(error){
+   showMessage(manageStatus,"UPDATE FAILED: "+error.message,true);
+   button.disabled=false;
+  }
+ });
+
+ info.append(name,meta,categories,state,button);
+ row.append(preview,info);
+ return row;
+}
+
+async function loadManageNominees(){
+ const button=document.getElementById("loadNomineesButton");
+ button.disabled=true;
+ manageContainer.replaceChildren();
+ showMessage(manageStatus,"LOADING ALL NOMINEES...");
+
+ try{
+  const {data:nomineesData,error:nomineesError}=await supabase
+   .from("nominees")
+   .select("id,title,title_translations,image_url,youtube_url,video_source,event_date,media_type,is_active")
+   .order("event_date",{ascending:true});
+  if(nomineesError)throw nomineesError;
+
+  const {data:links,error:linksError}=await supabase
+   .from("category_nominees")
+   .select("nominee_id,category_id");
+  if(linksError)throw linksError;
+
+  const {data:categoriesData,error:categoriesError}=await supabase
+   .from("categories")
+   .select("id,name");
+  if(categoriesError)throw categoriesError;
+
+  const categoryMap=new Map((categoriesData||[]).map(c=>[c.id,c.name]));
+  const linksByNominee=new Map();
+
+  (links||[]).forEach(link=>{
+   if(!linksByNominee.has(link.nominee_id)){
+    linksByNominee.set(link.nominee_id,[]);
+   }
+   const categoryName=categoryMap.get(link.category_id);
+   if(categoryName)linksByNominee.get(link.nominee_id).push(categoryName);
+  });
+
+  if(!nomineesData||nomineesData.length===0){
+   showMessage(manageStatus,"NO NOMINEES FOUND.");
+   return;
+  }
+
+  nomineesData.forEach(n=>{
+   const categoryNames=linksByNominee.get(n.id)||[];
+   manageContainer.appendChild(makeManageItem(n,categoryNames));
+  });
+
+  const activeCount=nomineesData.filter(n=>n.is_active).length;
+  const hiddenCount=nomineesData.length-activeCount;
+  showMessage(
+   manageStatus,
+   "LOADED "+nomineesData.length+" NOMINEES — "+activeCount+" VISIBLE / "+hiddenCount+" HIDDEN."
+  );
+
+ }catch(error){
+  showMessage(manageStatus,"NOMINEE LOAD FAILED: "+error.message,true);
+ }finally{
+  button.disabled=false;
  }
 }
 
-document.getElementById("loadResultsButton")
- .addEventListener("click",loadAdminResults);
+document.getElementById("loadNomineesButton")
+ .addEventListener("click",loadManageNominees);
 
+/* LOGIN */
 document.getElementById("loginButton").addEventListener("click",async()=>{
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
-
- if(!email || !password){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ if(!email||!password){
   showMessage(loginStatus,"Please enter your email and password.",true);
   return;
  }
-
- const button = document.getElementById("loginButton");
- button.disabled = true;
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
  showMessage(loginStatus,"SIGNING IN...");
-
- const {error} = await supabase.auth.signInWithPassword({email,password});
- button.disabled = false;
-
+ const {error}=await supabase.auth.signInWithPassword({email,password});
+ button.disabled=false;
  if(error){
   showMessage(loginStatus,error.message,true);
   return;
  }
-
  await checkAdmin();
 });
 
@@ -486,194 +582,161 @@ document.getElementById("logoutButton").addEventListener("click",async()=>{
  await supabase.auth.signOut();
  dashboard.classList.add("hidden");
  loginPanel.classList.remove("hidden");
- document.getElementById("password").value = "";
+ document.getElementById("password").value="";
  resultsContainer.replaceChildren();
+ manageContainer.replaceChildren();
  showMessage(loginStatus,"You have been logged out.");
 });
 
+/* MEDIA TYPE */
 document.getElementById("mediaType").addEventListener("change",event=>{
- const isVideo = event.target.value === "video";
+ const isVideo=event.target.value==="video";
  document.getElementById("photoFields").classList.toggle("hidden",isVideo);
  document.getElementById("videoFields").classList.toggle("hidden",!isVideo);
 });
 
+/* REGISTER NOMINEE */
 document.getElementById("saveButton").addEventListener("click",async()=>{
- saveStatus.textContent = "";
+ saveStatus.textContent="";
+ const mediaType=document.getElementById("mediaType").value;
+ const eventDate=document.getElementById("eventDate").value;
+ const imageFile=document.getElementById("imageFile").files[0];
+ const videoSource=document.getElementById("videoSource").value;
+ const videoUrl=document.getElementById("videoUrl").value.trim();
 
- const mediaType = document.getElementById("mediaType").value;
- const eventDate = document.getElementById("eventDate").value;
- const imageFile = document.getElementById("imageFile").files[0];
- const videoSource = document.getElementById("videoSource").value;
- const videoUrl = document.getElementById("videoUrl").value.trim();
-
- const titleTranslations = {
+ const titleTranslations={
   en:document.getElementById("titleEn").value.trim(),
   ja:document.getElementById("titleJa").value.trim(),
   ko:document.getElementById("titleKo").value.trim(),
   zh:document.getElementById("titleZh").value.trim()
  };
 
- const title = titleTranslations.en || titleTranslations.ja ||
-  titleTranslations.ko || titleTranslations.zh;
-
- const descriptionText = document.getElementById("description").value.trim();
-
- const selectedCategories = [
-  ...document.querySelectorAll(".category-check:checked")
- ].map(input=>input.value);
+ const title=titleTranslations.en||titleTranslations.ja||titleTranslations.ko||titleTranslations.zh;
+ const descriptionText=document.getElementById("description").value.trim();
+ const selectedCategories=[...document.querySelectorAll(".category-check:checked")].map(input=>input.value);
 
  if(!title){
   showMessage(saveStatus,"Please enter at least one title.",true);
   return;
  }
-
  if(!eventDate){
   showMessage(saveStatus,"Please select the date.",true);
   return;
  }
-
- if(mediaType === "photo" && !imageFile){
+ if(mediaType==="photo"&&!imageFile){
   showMessage(saveStatus,"Please choose a photo.",true);
   return;
  }
-
- if(mediaType === "photo"){
-  const allowedTypes = ["image/jpeg","image/png","image/webp","image/gif"];
-
+ if(mediaType==="photo"){
+  const allowedTypes=["image/jpeg","image/png","image/webp","image/gif"];
   if(!allowedTypes.includes(imageFile.type)){
    showMessage(saveStatus,"Please choose a JPEG, PNG, WEBP or GIF image.",true);
    return;
   }
-
-  if(imageFile.size > 10 * 1024 * 1024){
+  if(imageFile.size>10*1024*1024){
    showMessage(saveStatus,"Image must be 10 MB or smaller.",true);
    return;
   }
  }
-
- if(mediaType === "video" && !videoUrl){
+ if(mediaType==="video"&&!videoUrl){
   showMessage(saveStatus,"Please enter a video URL.",true);
   return;
  }
-
- if(mediaType === "video"){
+ if(mediaType==="video"){
   try{
-   const parsedUrl = new URL(videoUrl);
-   if(!["http:","https:"].includes(parsedUrl.protocol)){
-    throw new Error();
-   }
+   const parsedUrl=new URL(videoUrl);
+   if(!["http:","https:"].includes(parsedUrl.protocol))throw new Error();
   }catch{
    showMessage(saveStatus,"Please enter a valid video URL.",true);
    return;
   }
  }
-
- if(selectedCategories.length === 0){
+ if(selectedCategories.length===0){
   showMessage(saveStatus,"Please select at least one category.",true);
   return;
  }
 
- const button = document.getElementById("saveButton");
- button.disabled = true;
+ const button=document.getElementById("saveButton");
+ button.disabled=true;
 
  try{
-  let imageUrl = null;
+  let imageUrl=null;
 
-  if(mediaType === "photo"){
+  if(mediaType==="photo"){
    showMessage(saveStatus,"UPLOADING PHOTO...");
-
-   const extensionByType = {
+   const extensionByType={
     "image/jpeg":"jpg",
     "image/png":"png",
     "image/webp":"webp",
     "image/gif":"gif"
    };
+   const extension=extensionByType[imageFile.type];
+   const filePath="nominees/"+crypto.randomUUID()+"."+extension;
 
-   const extension = extensionByType[imageFile.type];
-   const filePath = "nominees/" + crypto.randomUUID() + "." + extension;
-
-   const {error:uploadError} = await supabase.storage
-    .from("jihoon-media")
+   const {error:uploadError}=await supabase.storage.from("jihoon-media")
     .upload(filePath,imageFile,{
      cacheControl:"3600",
      contentType:imageFile.type,
      upsert:false
     });
+   if(uploadError)throw new Error("PHOTO UPLOAD FAILED: "+uploadError.message);
 
-   if(uploadError){
-    throw new Error("PHOTO UPLOAD FAILED: " + uploadError.message);
-   }
-
-   const {data:urlData} = supabase.storage
-    .from("jihoon-media")
-    .getPublicUrl(filePath);
-
-   imageUrl = urlData.publicUrl;
+   const {data:urlData}=supabase.storage.from("jihoon-media").getPublicUrl(filePath);
+   imageUrl=urlData.publicUrl;
   }
 
   showMessage(saveStatus,"SAVING NOMINEE...");
-
-  const {data:nominee,error:nomineeError} = await supabase
-   .from("nominees")
+  const {data:nominee,error:nomineeError}=await supabase.from("nominees")
    .insert({
     title,
     title_translations:titleTranslations,
     description:{text:descriptionText},
-    image_url:mediaType === "photo" ? imageUrl : null,
-    youtube_url:mediaType === "video" ? videoUrl : null,
-    video_source:mediaType === "video" ? videoSource : null,
+    image_url:mediaType==="photo"?imageUrl:null,
+    youtube_url:mediaType==="video"?videoUrl:null,
+    video_source:mediaType==="video"?videoSource:null,
     event_date:eventDate,
     media_type:mediaType,
     display_order:0,
     is_active:true
    })
-   .select("id")
-   .single();
+   .select("id").single();
 
-  if(nomineeError){
-   throw new Error("NOMINEE SAVE FAILED: " + nomineeError.message);
-  }
+  if(nomineeError)throw new Error("NOMINEE SAVE FAILED: "+nomineeError.message);
 
-  const links = selectedCategories.map(categoryId=>({
+  const links=selectedCategories.map(categoryId=>({
    category_id:categoryId,
    nominee_id:nominee.id,
    display_order:0
   }));
 
-  const {error:linkError} = await supabase
-   .from("category_nominees")
-   .insert(links);
-
-  if(linkError){
-   throw new Error("CATEGORY LINKING FAILED: " + linkError.message);
-  }
+  const {error:linkError}=await supabase.from("category_nominees").insert(links);
+  if(linkError)throw new Error("CATEGORY LINKING FAILED: "+linkError.message);
 
   showMessage(saveStatus,"NOMINEE SAVED SUCCESSFULLY.");
 
-  document.getElementById("eventDate").value = "";
-  document.getElementById("titleEn").value = "";
-  document.getElementById("titleJa").value = "";
-  document.getElementById("titleKo").value = "";
-  document.getElementById("titleZh").value = "";
-  document.getElementById("imageFile").value = "";
-  document.getElementById("videoUrl").value = "";
-  document.getElementById("description").value = "";
-  document.getElementById("mediaType").value = "photo";
+  document.getElementById("eventDate").value="";
+  document.getElementById("titleEn").value="";
+  document.getElementById("titleJa").value="";
+  document.getElementById("titleKo").value="";
+  document.getElementById("titleZh").value="";
+  document.getElementById("imageFile").value="";
+  document.getElementById("videoUrl").value="";
+  document.getElementById("description").value="";
+  document.getElementById("mediaType").value="photo";
   document.getElementById("photoFields").classList.remove("hidden");
   document.getElementById("videoFields").classList.add("hidden");
+  document.querySelectorAll(".category-check").forEach(input=>input.checked=false);
 
-  document.querySelectorAll(".category-check").forEach(input=>{
-   input.checked = false;
-  });
+  await loadManageNominees();
 
  }catch(error){
   showMessage(saveStatus,error.message,true);
  }finally{
-  button.disabled = false;
+  button.disabled=false;
  }
 });
 
-const {data:{session}} = await supabase.auth.getSession();
+const {data:{session}}=await supabase.auth.getSession();
 if(session){
  await checkAdmin();
 }
