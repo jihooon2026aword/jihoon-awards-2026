@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIHOON AWARDS 2026 | RESULTS</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#09090b;
+ color:#f3f0ed;
+ font-family:Arial,Helvetica,sans-serif;
+ background-image:
+ radial-gradient(ellipse at 50% 0%,rgba(100,35,48,.22),transparent 55%);
+ min-height:100vh;
+}
+
+header{
+ text-align:center;
+ padding:55px 18px 35px;
+ border-bottom:1px solid #30262a;
+}
+
+.eyebrow{
+ color:#a77b83;
+ font-size:10px;
+ letter-spacing:5px;
+ margin-bottom:18px;
+}
+
+h1{
+ font-size:clamp(30px,7vw,54px);
+ letter-spacing:5px;
+ margin:0;
+ font-weight:800;
+}
+
+.subtitle{
+ color:#aaa2a2;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:13px;
+}
+
+.top-line{
+ width:55px;
+ height:2px;
+ background:#873d4d;
+ margin:25px auto 0;
+}
+
+.toolbar{
+ max-width:900px;
+ margin:25px auto;
+ padding:0 18px;
+ display:flex;
+ justify-content:flex-end;
+}
+
+select{
+ background:#151316;
+ color:#eee;
+ border:1px solid #514047;
+ padding:11px 14px;
+ font-size:12px;
+ letter-spacing:1px;
+ border-radius:2px;
+}
+
+main{
+ max-width:900px;
+ margin:0 auto;
+ padding:0 18px 70px;
+}
+
+.status{
+ text-align:center;
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:1px;
+ padding:35px 10px;
+ line-height:1.9;
+}
+
+.category{
+ margin:35px 0 50px;
+ border:1px solid #30282c;
+ background:rgba(17,15,17,.8);
+}
+
+.category-heading{
+ padding:20px;
+ border-bottom:1px solid #3a3035;
+ background:linear-gradient(100deg,#21171b,#111013);
+}
+
+.category-label{
+ color:#9e737d;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-bottom:8px;
+}
+
+.category-name{
+ font-size:19px;
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.result-row{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ padding:14px 15px;
+ border-bottom:1px solid #272226;
+ min-height:82px;
+}
+
+.result-row:last-child{
+ border-bottom:none;
+}
+
+.rank{
+ width:34px;
+ flex-shrink:0;
+ text-align:center;
+ color:#a98b91;
+ font-size:17px;
+ font-weight:bold;
+}
+
+.rank.top-three{
+ color:#d6b4bb;
+}
+
+.photo{
+ width:54px;
+ height:65px;
+ object-fit:cover;
+ background:#211d20;
+ border:1px solid #46383e;
+ flex-shrink:0;
+}
+
+.no-image{
+ width:54px;
+ height:65px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#211d20;
+ border:1px solid #46383e;
+ color:#777;
+ font-size:8px;
+ letter-spacing:1px;
+}
+
+.nominee-name{
+ flex:1;
+ min-width:0;
+ font-size:14px;
+ font-weight:bold;
+ letter-spacing:.5px;
+ overflow-wrap:anywhere;
+}
+
+.votes{
+ text-align:right;
+ min-width:55px;
+ color:#c5a0a8;
+ font-size:13px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.votes small{
+ display:block;
+ color:#777;
+ font-size:8px;
+ letter-spacing:1px;
+ margin-top:4px;
+ font-weight:normal;
+}
+
+.footer{
+ text-align:center;
+ color:#625a5e;
+ font-size:9px;
+ letter-spacing:2px;
+ padding:30px 10px 45px;
+ border-top:1px solid #292328;
+}
+
+button{
+ background:#281b20;
+ border:1px solid #71404c;
+ color:#eee;
+ padding:12px 22px;
+ font-size:10px;
+ letter-spacing:2px;
+ cursor:pointer;
+}
+
+button:active{
+ background:#492832;
+}
+
+@media(max-width:480px){
+ header{padding-top:42px}
+ .result-row{gap:10px;padding:12px 9px}
+ .rank{width:27px;font-size:15px}
+ .photo,.no-image{width:47px;height:59px}
+ .nominee-name{font-size:12px}
+ .votes{font-size:12px;min-width:43px}
+ .category-name{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="eyebrow">TREASURE · PARK JIHOON</div>
+ <h1>THE RESULTS</h1>
+ <div class="subtitle">2026 JIHOON AWARDS</div>
+ <div class="top-line"></div>
+</header>
+
+<div class="toolbar">
+ <select id="language">
+  <option value="ja">日本語</option>
+  <option value="ko">한국어</option>
+  <option value="en">ENGLISH</option>
+  <option value="zh">中文</option>
+ </select>
+</div>
+
+<main>
+ <div class="status" id="status">LOADING RESULTS...</div>
+ <div id="resultsContainer"></div>
+</main>
+
+<div class="footer">
+ 2026 JIHOON AWARDS · ALL FOR PARK JIHOON
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const languageSelect = document.getElementById("language");
+const statusElement = document.getElementById("status");
+const resultsContainer = document.getElementById("resultsContainer");
+
+const messages = {
+ ja:{
+  loading:"ランキングを読み込み中...",
+  hidden:"現在、ランキングは公開されていません。",
+  empty:"まだランキングデータがありません。",
+  error:"ランキングを読み込めませんでした。",
+  votes:"VOTES",
+  noImage:"NO IMAGE",
+  category:"CATEGORY"
+ },
+ ko:{
+  loading:"순위를 불러오는 중...",
+  hidden:"현재 순위가 공개되지 않았습니다.",
+  empty:"아직 순위 데이터가 없습니다.",
+  error:"순위를 불러오지 못했습니다.",
+  votes:"투표수",
+  noImage:"NO IMAGE",
+  category:"CATEGORY"
+ },
+ en:{
+  loading:"LOADING RANKINGS...",
+  hidden:"The rankings have not been published yet.",
+  empty:"No ranking data available yet.",
+  error:"Unable to load rankings.",
+  votes:"VOTES",
+  noImage:"NO IMAGE",
+  category:"CATEGORY"
+ },
+ zh:{
+  loading:"正在加载排名...",
+  hidden:"排名暂未公开。",
+  empty:"暂无排名数据。",
+  error:"无法加载排名。",
+  votes:"票数",
+  noImage:"NO IMAGE",
+  category:"CATEGORY"
+ }
+};
+
+function localized(base, translations, lang){
+ const aliases = {
+  ja:["ja","jp"],
+  ko:["ko","kr"],
+  en:["en"],
+  zh:["zh","zh-CN","cn"]
+ };
+
+ if(translations && typeof translations === "object"){
+  for(const key of aliases[lang] || [lang]){
+   if(typeof translations[key] === "string" && translations[key].trim()){
+    return translations[key];
+   }
+  }
+ }
+
+ return base || "";
+}
+
+function createElement(tag,className,text){
+ const element = document.createElement(tag);
+ if(className) element.className = className;
+ if(text !== undefined) element.textContent = text;
+ return element;
+}
+
+function renderResults(rows){
+ const lang = languageSelect.value;
+ const msg = messages[lang];
+
+ resultsContainer.replaceChildren();
+
+ if(!rows || rows.length === 0){
+  statusElement.textContent = msg.empty;
+  return;
+ }
+
+ statusElement.textContent = "";
+
+ const grouped = new Map();
+
+ rows.forEach(item=>{
+  if(!grouped.has(item.category_id)){
+   grouped.set(item.category_id,{
+    name:localized(item.category_name,item.category_translations,lang),
+    items:[]
+   });
+  }
+  grouped.get(item.category_id).items.push(item);
+ });
+
+ let categoryNumber = 0;
+
+ for(const category of grouped.values()){
+  categoryNumber++;
+
+  const section = createElement("section","category");
+
+  const heading = createElement("div","category-heading");
+  heading.appendChild(
+   createElement("div","category-label",
+    `${msg.category} ${String(categoryNumber).padStart(2,"0")}`)
+  );
+  heading.appendChild(
+   createElement("div","category-name",category.name)
+  );
+
+  section.appendChild(heading);
+
+  category.items.sort((a,b)=>{
+   return Number(a.ranking)-Number(b.ranking);
+  });
+
+  category.items.forEach(item=>{
+   const row = createElement("div","result-row");
+
+   const rank = createElement(
+    "div",
+    Number(item.ranking)<=3 ? "rank top-three" : "rank",
+    `#${item.ranking}`
+   );
+
+   row.appendChild(rank);
+
+   if(item.image_url){
+    const img = createElement("img","photo");
+    img.src = item.image_url;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = ()=>{
+     const placeholder = createElement("div","no-image",msg.noImage);
+     img.replaceWith(placeholder);
+    };
+    row.appendChild(img);
+   }else{
+    row.appendChild(createElement("div","no-image",msg.noImage));
+   }
+
+   const name = localized(
+    item.nominee_title,
+    item.nominee_title_translations,
+    lang
+   );
+
+   row.appendChild(createElement("div","nominee-name",name));
+
+   if(Number(item.ranking)<=10){
+    const voteBox = createElement("div","votes");
+    voteBox.appendChild(
+     document.createTextNode(
+      item.vote_count === null ? "—" : String(item.vote_count)
+     )
+    );
+    voteBox.appendChild(createElement("small","",msg.votes));
+    row.appendChild(voteBox);
+   }
+
+   section.appendChild(row);
+  });
+
+  resultsContainer.appendChild(section);
+ }
+}
+
+async function loadResults(){
+ const lang = languageSelect.value;
+ statusElement.textContent = messages[lang].loading;
+ resultsContainer.replaceChildren();
+
+ try{
+  const {data,error} = await supabase.rpc("get_public_results");
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   statusElement.textContent = messages[lang].hidden;
+   return;
+  }
+
+  renderResults(data);
+
+ }catch(error){
+  console.error("Results error:",error);
+  statusElement.textContent = messages[lang].error;
+ }
+}
+
+languageSelect.addEventListener("change",loadResults);
+
+const browserLanguage = navigator.language || "ja";
+if(browserLanguage.startsWith("ko")){
+ languageSelect.value="ko";
+}else if(browserLanguage.startsWith("zh")){
+ languageSelect.value="zh";
+}else if(browserLanguage.startsWith("en")){
+ languageSelect.value="en";
+}
+
+loadResults();
+</script>
+
+</body>
+</html>
