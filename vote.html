@@ -8,19 +8,15 @@
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#0b0b0e;
- color:#f4f1f2;
+ margin:0;background:#0b0b0e;color:#f4f1f2;
  font-family:Arial,Helvetica,sans-serif;
 }
 body:before{
- content:"";
- position:fixed;inset:0;pointer-events:none;
+ content:"";position:fixed;inset:0;pointer-events:none;
  background:radial-gradient(ellipse at 50% 0%,#48202c55,transparent 55%);
 }
 header{
- position:relative;
- display:flex;justify-content:space-between;
+ position:relative;display:flex;justify-content:space-between;
  align-items:center;padding:24px 7%;
  border-bottom:1px solid #ffffff20;
 }
@@ -44,24 +40,38 @@ h1 span{color:transparent;-webkit-text-stroke:1px #b98b99}
  gap:14px;margin-top:25px;
 }
 .category{
+ display:block;text-decoration:none;color:inherit;
  border:1px solid #ffffff25;
  background:linear-gradient(135deg,#19171b,#101013);
  padding:22px;min-height:125px;
  position:relative;overflow:hidden;
+ transition:.2s;
 }
 .category:after{
  content:"";position:absolute;right:-25px;bottom:-45px;
  width:100px;height:100px;border:1px solid #8b536555;
- transform:rotate(45deg);
+ transform:rotate(45deg);pointer-events:none;
 }
+.category:active{border-color:#bd8798}
+.category:hover{border-color:#bd8798}
 .number{font-size:10px;color:#bd8798;letter-spacing:2px}
 .name{font-size:clamp(13px,2.5vw,18px);font-weight:bold;letter-spacing:1px;margin-top:15px}
 .desc{font-size:11px;color:#999;margin-top:8px}
 .grand{
+ grid-column:1/-1;
  border-color:#a66a7c;
  background:linear-gradient(120deg,#321923,#171317);
 }
 .grand .name{color:#e3b7c4}
+.arrow{
+ position:absolute;right:18px;bottom:15px;
+ color:#bd8798;font-size:20px;
+}
+#status{
+ color:#c9a0a8;text-align:center;
+ font-size:11px;letter-spacing:1px;
+ margin-top:25px;line-height:1.7;
+}
 footer{
  position:relative;text-align:center;padding:35px 15px;
  color:#777;font-size:10px;letter-spacing:2px;
@@ -70,14 +80,16 @@ footer{
 @media(max-width:550px){
  main{padding-top:50px}
  .grid{grid-template-columns:1fr}
+ .grand{grid-column:auto}
  .category{min-height:110px}
 }
 </style>
 </head>
 <body>
+
 <header>
  <div class="logo">2026 JIHOON AWARDS</div>
- <select id="language" onchange="changeLanguage()">
+ <select id="language">
   <option value="en">🌐 ENGLISH</option>
   <option value="ja">🌐 日本語</option>
   <option value="ko">🌐 한국어</option>
@@ -88,30 +100,31 @@ footer{
 <main>
  <div class="eyebrow">TREASURE · PARK JIHOON</div>
  <h1 id="title">THE<br><span>CATEGORIES</span></h1>
- <p class="intro" id="intro">
- Explore the 12 award categories celebrating Park Jihoon's unforgettable 2026.
- </p>
+ <p class="intro" id="intro"></p>
  <div class="line"></div>
- <div class="section-title" id="section">THE AWARD CATEGORIES</div>
+ <div class="section-title" id="section"></div>
  <div class="grid" id="categories"></div>
+ <div id="status">CONNECTING TO SUPABASE...</div>
 </main>
 
 <footer>2026 JIHOON AWARDS · UNOFFICIAL FAN PROJECT</footer>
 
-<script>
+<script type="module">
+import { supabase } from "./supabase.js";
+
 const awards = [
- ["BEST JIHOON","総合大賞","grand"],
- ["BEST VISUAL","最高のビジュアル",""],
- ["BEST PERFORMANCE","最高のパフォーマンス",""],
- ["BEST OUTFIT","最高の衣装",""],
- ["BEST VOCAL","最高の歌声",""],
- ["CUTEST JIHOON","一番かわいいジフン",""],
- ["HOTTEST JIHOON","一番セクシーなジフン",""],
- ["FUNNIEST JIHOON","一番面白いジフン",""],
- ["BEST SMILE","最高の笑顔",""],
- ["LEGENDARY MOMENT","伝説の瞬間",""],
- ["HEART-MELTING MOMENT","心がとろける瞬間",""],
- ["BEST HAIRSTYLE","最高のヘアスタイル",""]
+ {name:"BEST JIHOON", grand:true},
+ {name:"BEST VISUAL"},
+ {name:"BEST PERFORMANCE"},
+ {name:"BEST OUTFIT"},
+ {name:"BEST VOCAL"},
+ {name:"CUTEST JIHOON"},
+ {name:"HOTTEST JIHOON"},
+ {name:"FUNNIEST JIHOON"},
+ {name:"BEST SMILE"},
+ {name:"LEGENDARY MOMENT"},
+ {name:"HEART-MELTING MOMENT"},
+ {name:"BEST HAIRSTYLE"}
 ];
 
 const translations = {
@@ -119,67 +132,120 @@ const translations = {
   title:"THE<br><span>CATEGORIES</span>",
   intro:"Explore the 12 award categories celebrating Park Jihoon's unforgettable 2026.",
   section:"THE AWARD CATEGORIES",
-  desc:["GRAND AWARD","BEST VISUAL","BEST PERFORMANCE","BEST OUTFIT","BEST VOCAL","CUTEST MOMENT","HOTTEST MOMENT","FUNNIEST MOMENT","BEST SMILE","LEGENDARY MOMENT","HEART-MELTING MOMENT","BEST HAIRSTYLE"]
+  names:["BEST JIHOON","BEST VISUAL","BEST PERFORMANCE","BEST OUTFIT","BEST VOCAL","CUTEST JIHOON","HOTTEST JIHOON","FUNNIEST JIHOON","BEST SMILE","LEGENDARY MOMENT","HEART-MELTING MOMENT","BEST HAIRSTYLE"],
+  desc:["GRAND AWARD","BEST VISUAL","BEST PERFORMANCE","BEST OUTFIT","BEST VOCAL","CUTEST MOMENT","HOTTEST MOMENT","FUNNIEST MOMENT","BEST SMILE","LEGENDARY MOMENT","HEART-MELTING MOMENT","BEST HAIRSTYLE"],
+  category:"CATEGORY"
  },
  ja:{
   title:"投票<br><span>カテゴリー</span>",
   intro:"ジフンの2026年を彩る、12のアワードカテゴリーをご紹介します。",
   section:"アワードカテゴリー",
-  desc:["総合大賞","最高のビジュアル","最高のパフォーマンス","最高の衣装","最高の歌声","一番かわいいジフン","一番セクシーなジフン","一番面白いジフン","最高の笑顔","伝説の瞬間","心がとろける瞬間","最高のヘアスタイル"]
+  names:["総合大賞 BEST JIHOON","最高のビジュアル","最高のパフォーマンス","最高の衣装","最高の歌声","一番かわいいジフン","一番セクシーなジフン","一番面白いジフン","最高の笑顔","伝説の瞬間","心がとろける瞬間","最高のヘアスタイル"],
+  desc:["すべての魅力を称える特別賞","ビジュアル部門","パフォーマンス部門","衣装部門","ボーカル部門","キュート部門","ホット部門","おもしろ部門","笑顔部門","レジェンド部門","心ときめく瞬間部門","ヘアスタイル部門"],
+  category:"カテゴリー"
  },
  ko:{
   title:"어워드<br><span>카테고리</span>",
   intro:"지훈의 2026년을 기념하는 12개의 어워드 카테고리를 만나보세요.",
   section:"어워드 카테고리",
-  desc:["종합 대상","최고의 비주얼","최고의 퍼포먼스","최고의 의상","최고의 보컬","가장 귀여운 지훈","가장 섹시한 지훈","가장 웃긴 지훈","최고의 미소","전설적인 순간","마음을 녹이는 순간","최고의 헤어스타일"]
+  names:["종합 대상 BEST JIHOON","최고의 비주얼","최고의 퍼포먼스","최고의 의상","최고의 보컬","가장 귀여운 지훈","가장 섹시한 지훈","가장 웃긴 지훈","최고의 미소","전설적인 순간","마음을 녹이는 순간","최고의 헤어스타일"],
+  desc:["지훈의 모든 매력을 담은 대상","비주얼 부문","퍼포먼스 부문","의상 부문","보컬 부문","큐티 부문","핫 부문","재미 부문","미소 부문","레전드 부문","심쿵 순간 부문","헤어스타일 부문"],
+  category:"카테고리"
  },
  zh:{
   title:"奖项<br><span>类别</span>",
   intro:"一起回顾朴志焄在2026年的精彩瞬间，探索12个奖项类别。",
   section:"奖项类别",
-  desc:["年度综合大奖","最佳颜值","最佳舞台表现","最佳造型","最佳歌声","最可爱的志焄","最有魅力的志焄","最有趣的志焄","最美笑容","传奇瞬间","心动瞬间","最佳发型"]
+  names:["年度综合大奖 BEST JIHOON","最佳颜值","最佳舞台表现","最佳造型","最佳歌声","最可爱的志焄","最有魅力的志焄","最有趣的志焄","最美笑容","传奇瞬间","心动瞬间","最佳发型"],
+  desc:["涵盖志焄所有魅力的特别大奖","颜值奖项","舞台表现奖项","造型奖项","歌声奖项","可爱奖项","魅力奖项","趣味奖项","笑容奖项","传奇时刻奖项","心动时刻奖项","发型奖项"],
+  category:"类别"
  }
 };
 
-function render(lang){
- const t=translations[lang];
- document.getElementById("title").innerHTML=t.title;
- document.getElementById("intro").textContent=t.intro;
- document.getElementById("section").textContent=t.section;
- document.getElementById("categories").innerHTML=awards.map((a,i)=>`
-  <div class="category ${a[2]}">
-   <div class="number">CATEGORY ${String(i+1).padStart(2,"0")}</div>
-   <div class="name">${a[0]}</div>
-   <div class="desc">${t.desc[i]}</div>
-  </div>
- `).join("");
+let categories = [];
+let currentLanguage = "en";
+
+function render(){
+ const t = translations[currentLanguage];
+
+ document.documentElement.lang = currentLanguage;
+ document.getElementById("title").innerHTML = t.title;
+ document.getElementById("intro").textContent = t.intro;
+ document.getElementById("section").textContent = t.section;
+
+ const list = document.getElementById("categories");
+ list.innerHTML = "";
+
+ awards.forEach((award,index)=>{
+  const category = categories.find(
+   item => item.name.trim().toUpperCase() === award.name
+  );
+
+  if(!category) return;
+
+  const card = document.createElement("a");
+  card.className = "category" + (award.grand ? " grand" : "");
+  card.href = "nominees.html?category=" + encodeURIComponent(category.id);
+
+  const number = document.createElement("div");
+  number.className = "number";
+  number.textContent = t.category + " " + String(index+1).padStart(2,"0");
+
+  const name = document.createElement("div");
+  name.className = "name";
+  name.textContent = t.names[index];
+
+  const desc = document.createElement("div");
+  desc.className = "desc";
+  desc.textContent = t.desc[index];
+
+  const arrow = document.createElement("div");
+  arrow.className = "arrow";
+  arrow.textContent = "↗";
+
+  card.append(number,name,desc,arrow);
+  list.appendChild(card);
+ });
 }
-function changeLanguage(){
- render(document.getElementById("language").value);
+
+document.getElementById("language").addEventListener("change",event=>{
+ currentLanguage = event.target.value;
+ render();
+});
+
+async function loadCategories(){
+ const status = document.getElementById("status");
+
+ const {data,error} = await supabase
+  .from("categories")
+  .select("id,name")
+  .order("display_order");
+
+ if(error){
+  status.textContent = "CONNECTION ERROR: " + error.message;
+  status.style.color = "#ff6b6b";
+  return;
+ }
+
+ categories = data || [];
+ render();
+
+ const missing = awards.filter(award=>
+  !categories.some(item=>item.name.trim().toUpperCase()===award.name)
+ );
+
+ if(missing.length){
+  status.textContent =
+   "CONNECTED — " + categories.length +
+   " CATEGORIES LOADED. SOME CATEGORY NAMES NEED MATCHING.";
+  status.style.color = "#ffb4a2";
+ }else{
+  status.textContent =
+   "SUPABASE CONNECTED — " + categories.length + " CATEGORIES LOADED";
+ }
 }
-render("en");
-</script>
 
-<script type="module">
-  import { supabase } from "./supabase.js";
-
-  const status = document.createElement("p");
-  status.textContent = "Connecting to Supabase...";
-  status.style.cssText = "text-align:center;padding:20px;color:#aaa;";
-  document.body.appendChild(status);
-
-  const { data, error } = await supabase
-    .from("categories")
-    .select("id, name")
-    .order("display_order");
-
-  if (error) {
-    status.textContent = "Connection error: " + error.message;
-    status.style.color = "#ff6b6b";
-  } else {
-    status.textContent = "SUPABASE CONNECTED — " + data.length + " CATEGORIES LOADED";
-    status.style.color = "#c9a0a8";
-  }
+loadCategories();
 </script>
 </body>
 </html>
