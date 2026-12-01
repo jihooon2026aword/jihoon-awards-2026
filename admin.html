@@ -23,6 +23,7 @@ input,select,textarea{width:100%;background:#101014;color:#f4f1f2;border:1px sol
 textarea{min-height:75px;resize:vertical}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#bd8798}
 input[type=file]{padding:14px;background:#19171b}
+input[type=checkbox]{width:auto;accent-color:#a66a7c}
 button{background:#552c3b;color:white;border:1px solid #a66a7c;padding:13px 20px;font-size:12px;letter-spacing:2px;cursor:pointer;margin-top:20px}
 button:hover{background:#713d50}
 button:disabled{opacity:.5;cursor:not-allowed}
@@ -32,6 +33,8 @@ button.secondary{background:transparent;border-color:#555}
 .category-list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 .category-option{display:flex;align-items:center;gap:10px;padding:12px;background:#111115;border:1px solid #ffffff20;color:#ddd;font-size:12px}
 .category-option input{width:auto;accent-color:#a66a7c}
+.setting-option{display:flex;align-items:center;gap:12px;margin-top:20px;padding:15px;background:#111115;border:1px solid #ffffff20;color:#ddd;font-size:13px}
+.setting-option input{width:18px;height:18px;margin:0;accent-color:#a66a7c}
 hr{border:0;border-top:1px solid #ffffff20;margin:25px 0}
 footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-size:10px;letter-spacing:2px;border-top:1px solid #ffffff20}
 @media(max-width:550px){main{padding-top:40px}.panel{padding:19px}.category-list{grid-template-columns:1fr}}
@@ -64,9 +67,31 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
   <div class="panel-title">WELCOME, ADMIN</div>
   <p class="subtitle">
    管理者としてログインしています。<br>
-   ここからノミネート作品を登録できます。
+   ここから投票設定とノミネート作品を管理できます。
   </p>
   <button class="secondary" id="logoutButton">LOG OUT</button>
+ </div>
+
+ <div class="panel">
+  <div class="panel-title">VOTING SETTINGS</div>
+  <p class="subtitle">
+   投票の開始日時と終了日時を設定してください。<br>
+   日時は日本時間で入力します。
+  </p>
+
+  <label for="votingOpen">VOTING START · 投票開始日時</label>
+  <input id="votingOpen" type="datetime-local">
+
+  <label for="votingClose">VOTING END · 投票終了日時</label>
+  <input id="votingClose" type="datetime-local">
+
+  <label class="setting-option">
+   <input id="resultsVisible" type="checkbox">
+   <span>SHOW RESULTS · 投票結果を公開する</span>
+  </label>
+
+  <button id="saveSettingsButton">SAVE VOTING SETTINGS</button>
+  <div class="status" id="settingsStatus"></div>
  </div>
 
  <div class="panel">
@@ -149,11 +174,101 @@ const dashboard = document.getElementById("dashboard");
 const loginStatus = document.getElementById("loginStatus");
 const saveStatus = document.getElementById("saveStatus");
 const databaseStatus = document.getElementById("databaseStatus");
+const settingsStatus = document.getElementById("settingsStatus");
 
 function showMessage(element,message,isError=false){
  element.textContent = message;
  element.style.color = isError ? "#ff8585" : "#d5a6b4";
 }
+
+// UTCの日時を端末のローカル日時入力欄用に変換
+function toLocalDateTime(value){
+ if(!value) return "";
+ const date = new Date(value);
+ if(Number.isNaN(date.getTime())) return "";
+
+ const pad = number => String(number).padStart(2,"0");
+
+ return date.getFullYear() + "-" +
+  pad(date.getMonth()+1) + "-" +
+  pad(date.getDate()) + "T" +
+  pad(date.getHours()) + ":" +
+  pad(date.getMinutes());
+}
+
+async function loadVotingSettings(){
+ showMessage(settingsStatus,"LOADING SETTINGS...");
+
+ const {data,error} = await supabase
+  .from("site_settings")
+  .select("voting_open_at,voting_close_at,results_visible")
+  .eq("id",true)
+  .single();
+
+ if(error){
+  showMessage(settingsStatus,"SETTINGS LOAD FAILED: "+error.message,true);
+  return;
+ }
+
+ document.getElementById("votingOpen").value =
+  toLocalDateTime(data.voting_open_at);
+
+ document.getElementById("votingClose").value =
+  toLocalDateTime(data.voting_close_at);
+
+ document.getElementById("resultsVisible").checked =
+  data.results_visible === true;
+
+ showMessage(settingsStatus,"CURRENT SETTINGS LOADED.");
+}
+
+document.getElementById("saveSettingsButton").addEventListener("click",async()=>{
+ const openValue = document.getElementById("votingOpen").value;
+ const closeValue = document.getElementById("votingClose").value;
+ const resultsVisible = document.getElementById("resultsVisible").checked;
+
+ if(!openValue || !closeValue){
+  showMessage(settingsStatus,"Please enter both start and end dates.",true);
+  return;
+ }
+
+ const openDate = new Date(openValue);
+ const closeDate = new Date(closeValue);
+
+ if(Number.isNaN(openDate.getTime()) || Number.isNaN(closeDate.getTime())){
+  showMessage(settingsStatus,"Please enter valid dates.",true);
+  return;
+ }
+
+ if(closeDate <= openDate){
+  showMessage(settingsStatus,"The end date must be after the start date.",true);
+  return;
+ }
+
+ const button = document.getElementById("saveSettingsButton");
+ button.disabled = true;
+ showMessage(settingsStatus,"SAVING SETTINGS...");
+
+ try{
+  const {error} = await supabase
+   .from("site_settings")
+   .update({
+    voting_open_at:openDate.toISOString(),
+    voting_close_at:closeDate.toISOString(),
+    results_visible:resultsVisible,
+    updated_at:new Date().toISOString()
+   })
+   .eq("id",true);
+
+  if(error) throw error;
+
+  showMessage(settingsStatus,"VOTING SETTINGS SAVED SUCCESSFULLY.");
+ }catch(error){
+  showMessage(settingsStatus,"SAVE FAILED: "+error.message,true);
+ }finally{
+  button.disabled = false;
+ }
+});
 
 async function checkAdmin(){
  const {data,error} = await supabase.rpc("is_admin");
@@ -169,6 +284,7 @@ async function checkAdmin(){
  loginPanel.classList.add("hidden");
  dashboard.classList.remove("hidden");
  await loadCategories();
+ await loadVotingSettings();
  return true;
 }
 
