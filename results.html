@@ -61,14 +61,31 @@ h1{
  justify-content:flex-end;
 }
 
-select{
- background:#151316;
- color:#eee;
- border:1px solid #514047;
- padding:11px 14px;
- font-size:12px;
- letter-spacing:1px;
- border-radius:2px;
+.language {
+ position: relative;
+}
+
+.language select {
+ appearance: none;
+ -webkit-appearance: none;
+ color: #eee;
+ background: #151518;
+ border: 1px solid #77777d;
+ border-radius: 3px;
+ padding: 10px 30px 10px 13px;
+ font-family: inherit;
+ font-size: 10px;
+ letter-spacing: 1px;
+ cursor: pointer;
+}
+
+.language::after {
+ content: "⌄";
+ position: absolute;
+ right: 12px;
+ top: 7px;
+ color: #aaa;
+ pointer-events: none;
 }
 
 main{
