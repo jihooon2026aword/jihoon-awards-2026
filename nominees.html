@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,27 +18,13 @@ select{background:#171313;color:#eee;border:1px solid #65434a;padding:9px}
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
 h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2px}
-
-/* CATEGORY DESCRIPTION */
 .category-description{
- color:#e2c4c9;
- font-size:14px;
- line-height:1.9;
- white-space:pre-line;
- margin-top:22px;
- padding:17px 20px;
+ color:#e2c4c9;font-size:14px;line-height:1.9;white-space:pre-line;
+ margin-top:22px;padding:17px 20px;
  border-left:2px solid #9c4658;
  background:linear-gradient(90deg,#762d3d22,transparent);
 }
-
-/* VOTING RULES AND NOTICE */
-.intro{
- color:#a99a9d;
- font-size:11px;
- line-height:1.9;
- white-space:pre-line;
- margin-top:15px;
-}
+.intro{color:#a99a9d;font-size:11px;line-height:1.9;white-space:pre-line;margin-top:15px}
 .line{height:1px;background:#ffffff25;margin:35px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .count{font-size:12px;color:#c69aa2;letter-spacing:2px}
@@ -92,21 +79,15 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <main>
  <div class="eyebrow">2026 JIHOON AWARDS</div>
  <h1 id="categoryTitle">THE NOMINEES</h1>
-
  <p class="category-description" id="categoryDescription"></p>
-
  <p class="intro" id="intro"></p>
-
  <div class="line"></div>
-
  <div class="toolbar">
   <div class="count" id="count">0 SELECTED</div>
   <div class="count" id="categoryLabel">CATEGORY</div>
  </div>
-
  <section class="grid" id="nomineeGrid"></section>
  <div id="message"></div>
-
  <footer>
   <button class="secondary" onclick="history.back()" id="backButton">BACK</button>
   <button id="saveButton">SUBMIT VOTE</button>
@@ -128,7 +109,6 @@ const saveButton=document.getElementById("saveButton");
 
 const categoryId=new URLSearchParams(location.search).get("category");
 
-/* CATEGORY DESCRIPTIONS */
 const descriptions={
  "BEST JIHOON":{
   ja:"2026年のジフンの中で総合的に考えてあなたの心に1番残った瞬間を選んでください。",
@@ -204,7 +184,6 @@ const descriptions={
  }
 };
 
-/* VOTING RULES AND SOCIAL MEDIA NOTICE */
 const words={
  en:{
   intro:"You can vote only once per category. Multiple nominees can be selected in one vote.\nPhotos and videos are selected from publicly available social media posts.\nPhotos and videos sent via DM are not included.",
@@ -260,9 +239,16 @@ const words={
  }
 };
 
+/* LANGUAGE PERSISTENCE */
+function loadSavedLanguage(){
+ const savedLanguage=localStorage.getItem("jihoonLanguage");
+ currentLanguage=words[savedLanguage]?savedLanguage:"en";
+ languageSelect.value=currentLanguage;
+}
+
 let nominees=[];
 let selected=new Set();
-let currentLanguage=languageSelect.value;
+let currentLanguage="en";
 let categoryData=null;
 let voterTokenHash=null;
 let alreadyVoted=false;
@@ -550,10 +536,8 @@ function render(){
  const w=wordsNow();
 
  intro.textContent=w.intro;
-
  saveButton.textContent=alreadyVoted?w.voted:w.save;
  document.getElementById("backButton").textContent=w.back;
-
  saveButton.disabled=alreadyVoted||submitting;
 
  if(categoryData){
@@ -796,6 +780,8 @@ saveButton.addEventListener("click",submitVote);
 
 languageSelect.addEventListener("change",()=>{
  currentLanguage=languageSelect.value;
+ localStorage.setItem("jihoonLanguage",currentLanguage);
+ document.documentElement.lang=currentLanguage;
  render();
 
  if(alreadyVoted){
@@ -803,6 +789,8 @@ languageSelect.addEventListener("change",()=>{
  }
 });
 
+loadSavedLanguage();
+document.documentElement.lang=currentLanguage;
 load();
 </script>
 </body>
