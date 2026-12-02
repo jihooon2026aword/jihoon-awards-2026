@@ -442,18 +442,31 @@ async function loadResults(){
  }
 }
 
-languageSelect.addEventListener("change",loadResults);
+/* LANGUAGE PERSISTENCE */
+function loadSavedLanguage(){
+ const savedLanguage = localStorage.getItem("jihoonLanguage");
+ const supportedLanguages = ["ja","ko","en","zh"];
 
-const browserLanguage = navigator.language || "ja";
-if(browserLanguage.startsWith("ko")){
- languageSelect.value="ko";
-}else if(browserLanguage.startsWith("zh")){
- languageSelect.value="zh";
-}else if(browserLanguage.startsWith("en")){
- languageSelect.value="en";
+ const selectedLanguage = supportedLanguages.includes(savedLanguage)
+  ? savedLanguage
+  : "en";
+
+ languageSelect.value = selectedLanguage;
+ document.documentElement.lang = selectedLanguage;
 }
 
+languageSelect.addEventListener("change",()=>{
+ const selectedLanguage = languageSelect.value;
+
+ localStorage.setItem("jihoonLanguage",selectedLanguage);
+ document.documentElement.lang = selectedLanguage;
+
+ loadResults();
+});
+
+loadSavedLanguage();
 loadResults();
+
 </script>
 
 </body>
