@@ -53,7 +53,8 @@ h1{
  margin:20px auto 0;
 }
 
-.toolbar{
+/* LANGUAGE SELECTOR */
+.language{
  max-width:650px;
  margin:18px auto;
  padding:0 15px;
@@ -265,12 +266,12 @@ main{
 </header>
 
 <div class="language">
-  <select id="language" aria-label="Select language" onchange="changeLanguage(this.value)">
-    <option value="en">🌐 ENGLISH</option>
-    <option value="ja">🌐 日本語</option>
-    <option value="ko">🌐 한국어</option>
-    <option value="zh">🌐 中文</option>
-  </select>
+ <select id="language" aria-label="Select language" onchange="changeLanguage(this.value)">
+  <option value="en">🌐 ENGLISH</option>
+  <option value="ja">🌐 日本語</option>
+  <option value="ko">🌐 한국어</option>
+  <option value="zh">🌐 中文</option>
+ </select>
 </div>
 
 <main>
@@ -544,19 +545,26 @@ function loadSavedLanguage(){
  document.documentElement.lang=selectedLanguage;
 }
 
+/* LANGUAGE CHANGE */
 function updateBackButton(){
  backButton.textContent=messages[languageSelect.value].back;
 }
 
-languageSelect.addEventListener("change",()=>{
- const selectedLanguage=languageSelect.value;
+window.changeLanguage=function(selectedLanguage){
+ const supportedLanguages=["ja","ko","en","zh"];
+
+ if(!supportedLanguages.includes(selectedLanguage)){
+  return;
+ }
+
+ languageSelect.value=selectedLanguage;
 
  localStorage.setItem("jihoonLanguage",selectedLanguage);
  document.documentElement.lang=selectedLanguage;
 
  updateBackButton();
  loadRanking();
-});
+};
 
 loadSavedLanguage();
 updateBackButton();
