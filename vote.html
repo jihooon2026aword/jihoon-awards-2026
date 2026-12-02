@@ -209,7 +209,7 @@ footer{
 <header>
  <div class="logo">2026 JIHOON AWARDS</div>
 
- <select id="language">
+ <select id="language" aria-label="Select language">
   <option value="en">🌐 ENGLISH</option>
   <option value="ja">🌐 日本語</option>
   <option value="ko">🌐 한국어</option>
@@ -403,10 +403,20 @@ function render(){
  });
 }
 
-document.getElementById("language").addEventListener("change",event=>{
+const languageSelect = document.getElementById("language");
+
+languageSelect.addEventListener("change",event=>{
  currentLanguage = event.target.value;
+ localStorage.setItem("jihoonLanguage",currentLanguage);
  render();
 });
+
+function loadSavedLanguage(){
+ const savedLanguage = localStorage.getItem("jihoonLanguage");
+ currentLanguage = translations[savedLanguage] ? savedLanguage : "en";
+ languageSelect.value = currentLanguage;
+ render();
+}
 
 async function loadCategories(){
  const status = document.getElementById("status");
@@ -443,6 +453,7 @@ async function loadCategories(){
  }
 }
 
+loadSavedLanguage();
 loadCategories();
 </script>
 
