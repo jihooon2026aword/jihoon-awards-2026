@@ -70,10 +70,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <header>
  <div class="brand">TREASURE · PARK JIHOON</div>
  <select id="language" aria-label="Language">
-  <option value="en">ENGLISH</option>
-  <option value="ja">日本語</option>
-  <option value="ko">한국어</option>
-  <option value="zh">中文</option>
+  <option value="en">🌐 ENGLISH</option>
+  <option value="ja">🌐 日本語</option>
+  <option value="ko">🌐 한국어</option>
+  <option value="zh">🌐 中文</option>
  </select>
 </header>
 
@@ -111,7 +111,7 @@ const categoryId=new URLSearchParams(location.search).get("category");
 
 const words={
  en:{
-  intro:"You can vote only once per category. Multiple nominees can be selected in one vote.",
+  intro:"You can vote only once per category. Multiple nominees can be selected in one vote.\nPhotos and videos are selected from publicly available social media posts.\nPhotos and videos sent via DM are not included.",
   selected:"SELECTED",choose:"TAP TO SELECT",save:"SUBMIT VOTE",
   back:"BACK",empty:"No nominees have been added to this category yet.",
   error:"Unable to load nominees.",open:"OPEN ORIGINAL POST",
@@ -124,7 +124,7 @@ const words={
   failed:"Your vote could not be submitted. Please try again."
  },
  ja:{
-  intro:"各カテゴリーへの投票は1回限りです。1回の投票で複数の候補者を選択できます。",
+  intro:"各カテゴリーへの投票は1回限りです。1回の投票で複数の候補者を選択できます。\n掲載している写真・動画は、SNS上で公開されている投稿から選定しています。\nDMで送っていただいた写真・動画は掲載していません。",
   selected:"件選択中",choose:"タップして選択",save:"投票する",
   back:"戻る",empty:"このカテゴリーにはまだ候補が登録されていません。",
   error:"候補を読み込めませんでした。",open:"元の投稿を開く",
@@ -137,7 +137,7 @@ const words={
   failed:"投票を送信できませんでした。もう一度お試しください。"
  },
  ko:{
-  intro:"각 카테고리당 투표는 1회만 가능합니다. 한 번의 투표에서 여러 후보를 선택할 수 있습니다.",
+  intro:"각 카테고리당 투표는 1회만 가능합니다. 한 번의 투표에서 여러 후보를 선택할 수 있습니다.\n사진과 영상은 SNS에 공개된 게시물에서 선정했습니다.\nDM으로 보내주신 사진과 영상은 포함하지 않았습니다.",
   selected:"개 선택",choose:"탭해서 선택",save:"투표하기",
   back:"뒤로",empty:"아직 이 카테고리에 등록된 후보가 없습니다.",
   error:"후보를 불러오지 못했습니다.",open:"원본 게시물 보기",
@@ -150,7 +150,7 @@ const words={
   failed:"투표를 전송하지 못했습니다. 다시 시도해 주세요."
  },
  zh:{
-  intro:"每个类别只能投票一次。每次投票可以选择多位候选人。",
+  intro:"每个类别只能投票一次。每次投票可以选择多位候选人。\n照片和视频均选自社交媒体上公开发布的内容。\n不收录通过私信单独发送的照片和视频。",
   selected:"个已选择",choose:"点击选择",save:"提交投票",
   back:"返回",empty:"此类别暂时还没有提名。",
   error:"无法加载候选项目。",open:"打开原始帖子",
