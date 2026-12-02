@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIHOON AWARDS 2026 | FULL RANKING</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#09090b;
+ color:#f3f0ed;
+ font-family:Arial,Helvetica,sans-serif;
+ background-image:
+ radial-gradient(ellipse at 50% 0%,rgba(100,35,48,.22),transparent 55%);
+ min-height:100vh;
+}
+
+header{
+ text-align:center;
+ padding:55px 18px 35px;
+ border-bottom:1px solid #30262a;
+}
+
+.eyebrow{
+ color:#a77b83;
+ font-size:10px;
+ letter-spacing:5px;
+ margin-bottom:18px;
+}
+
+h1{
+ font-size:clamp(27px,7vw,48px);
+ letter-spacing:4px;
+ margin:0;
+ font-weight:800;
+}
+
+.subtitle{
+ color:#aaa2a2;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:13px;
+}
+
+.top-line{
+ width:55px;
+ height:2px;
+ background:#873d4d;
+ margin:25px auto 0;
+}
+
+.toolbar{
+ max-width:850px;
+ margin:25px auto;
+ padding:0 18px;
+ display:flex;
+ justify-content:flex-end;
+}
+
+select{
+ background:#151316;
+ color:#eee;
+ border:1px solid #514047;
+ padding:11px 14px;
+ font-size:12px;
+ letter-spacing:1px;
+ border-radius:2px;
+}
+
+main{
+ max-width:850px;
+ margin:0 auto;
+ padding:0 18px 60px;
+}
+
+.category-heading{
+ margin:15px 0 25px;
+ padding:22px 18px;
+ border:1px solid #30282c;
+ background:linear-gradient(100deg,#21171b,#111013);
+ text-align:center;
+}
+
+.category-label{
+ color:#9e737d;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-bottom:10px;
+}
+
+.category-name{
+ font-size:clamp(19px,5vw,25px);
+ letter-spacing:2px;
+ font-weight:bold;
+}
+
+.section-title{
+ color:#a77b83;
+ font-size:10px;
+ letter-spacing:3px;
+ text-align:center;
+ margin:30px 0 18px;
+}
+
+.status{
+ text-align:center;
+ color:#aaa;
+ font-size:12px;
+ letter-spacing:1px;
+ padding:35px 10px;
+ line-height:1.9;
+}
+
+.ranking-row{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ padding:14px;
+ border-bottom:1px solid #30282c;
+ background:rgba(17,15,17,.75);
+ min-height:105px;
+}
+
+.ranking-row:first-child{
+ border-top:1px solid #30282c;
+}
+
+.rank-number{
+ width:42px;
+ flex-shrink:0;
+ text-align:center;
+ color:#a98b91;
+ font-size:19px;
+ font-weight:bold;
+}
+
+.rank-number.top-three{
+ color:#d6b4bb;
+ font-size:22px;
+}
+
+.photo{
+ width:65px;
+ height:78px;
+ object-fit:cover;
+ background:#211d20;
+ border:1px solid #46383e;
+ flex-shrink:0;
+}
+
+.no-image{
+ width:65px;
+ height:78px;
+ flex-shrink:0;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:#211d20;
+ border:1px solid #46383e;
+ color:#777;
+ font-size:8px;
+ letter-spacing:1px;
+}
+
+.nominee-info{
+ flex:1;
+ min-width:0;
+}
+
+.nominee-name{
+ font-size:14px;
+ font-weight:bold;
+ letter-spacing:.5px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.nominee-rank-label{
+ color:#8c737b;
+ font-size:9px;
+ letter-spacing:1px;
+ margin-top:5px;
+}
+
+.votes{
+ text-align:right;
+ min-width:55px;
+ color:#c5a0a8;
+ font-size:13px;
+ font-weight:bold;
+ white-space:nowrap;
+}
+
+.votes small{
+ display:block;
+ color:#777;
+ font-size:8px;
+ letter-spacing:1px;
+ margin-top:4px;
+ font-weight:normal;
+}
+
+.back-area{
+ text-align:center;
+ padding:30px 18px 55px;
+}
+
+.back-button{
+ display:inline-block;
+ background:#281b20;
+ border:1px solid #71404c;
+ color:#eee;
+ padding:15px 32px;
+ font-size:10px;
+ letter-spacing:2px;
+ text-decoration:none;
+ transition:background .2s,border-color .2s;
+}
+
+.back-button:hover{
+ background:#492832;
+ border-color:#a76b79;
+}
+
+.footer{
+ text-align:center;
+ color:#625a5e;
+ font-size:9px;
+ letter-spacing:2px;
+ padding:30px 10px 45px;
+ border-top:1px solid #292328;
+}
+
+@media(max-width:480px){
+ header{padding-top:42px}
+ .ranking-row{gap:10px;padding:12px 9px}
+ .rank-number{width:32px;font-size:16px}
+ .rank-number.top-three{font-size:19px}
+ .photo,.no-image{width:55px;height:68px}
+ .nominee-name{font-size:12px}
+ .votes{font-size:12px;min-width:43px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="eyebrow">TREASURE · PARK JIHOON</div>
+ <h1>FULL RANKING</h1>
+ <div class="subtitle">2026 JIHOON AWARDS</div>
+ <div class="top-line"></div>
+</header>
+
+<div class="toolbar">
+ <select id="language">
+  <option value="ja">日本語</option>
+  <option value="ko">한국어</option>
+  <option value="en">ENGLISH</option>
+  <option value="zh">中文</option>
+ </select>
+</div>
+
+<main>
+ <div class="status" id="status">LOADING RANKINGS...</div>
+
+ <div id="categoryHeading" class="category-heading" hidden>
+  <div class="category-label" id="categoryLabel">CATEGORY</div>
+  <div class="category-name" id="categoryName"></div>
+ </div>
+
+ <div id="rankingContainer"></div>
+</main>
+
+<div class="back-area">
+ <a href="results.html" class="back-button" id="backButton">
+  BACK TO RESULTS
+ </a>
+</div>
+
+<div class="footer">
+ 2026 JIHOON AWARDS · ALL FOR PARK JIHOON
+</div>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const languageSelect = document.getElementById("language");
+const statusElement = document.getElementById("status");
+const rankingContainer = document.getElementById("rankingContainer");
+const categoryHeading = document.getElementById("categoryHeading");
+const categoryName = document.getElementById("categoryName");
+const categoryLabel = document.getElementById("categoryLabel");
+const backButton = document.getElementById("backButton");
+
+const categoryId = new URLSearchParams(
+ window.location.search
+).get("category");
+
+const messages = {
+ ja:{
+  loading:"ランキングを読み込み中...",
+  hidden:"現在、ランキングは公開されていません。",
+  empty:"このカテゴリーのランキングデータがありません。",
+  error:"ランキングを読み込めませんでした。",
+  invalid:"カテゴリーが指定されていません。",
+  category:"CATEGORY",
+  ranking:"FULL RANKING",
+  votes:"VOTES",
+  noImage:"NO IMAGE",
+  rank:"位",
+  back:"結果ページに戻る"
+ },
+ ko:{
+  loading:"순위를 불러오는 중...",
+  hidden:"현재 순위가 공개되지 않았습니다.",
+  empty:"이 카테고리의 순위 데이터가 없습니다.",
+  error:"순위를 불러오지 못했습니다.",
+  invalid:"카테고리가 지정되지 않았습니다.",
+  category:"CATEGORY",
+  ranking:"FULL RANKING",
+  votes:"투표수",
+  noImage:"NO IMAGE",
+  rank:"위",
+  back:"결과 페이지로 돌아가기"
+ },
+ en:{
+  loading:"LOADING RANKINGS...",
+  hidden:"The rankings have not been published yet.",
+  empty:"No rankings available for this category.",
+  error:"Unable to load rankings.",
+  invalid:"No category was specified.",
+  category:"CATEGORY",
+  ranking:"FULL RANKING",
+  votes:"VOTES",
+  noImage:"NO IMAGE",
+  rank:"PLACE",
+  back:"BACK TO RESULTS"
+ },
+ zh:{
+  loading:"正在加载排名...",
+  hidden:"排名暂未公开。",
+  empty:"此类别暂无排名数据。",
+  error:"无法加载排名。",
+  invalid:"未指定类别。",
+  category:"CATEGORY",
+  ranking:"FULL RANKING",
+  votes:"票数",
+  noImage:"NO IMAGE",
+  rank:"名",
+  back:"返回结果页面"
+ }
+};
+
+function localized(base,translations,lang){
+ const aliases={
+  ja:["ja","jp"],
+  ko:["ko","kr"],
+  en:["en"],
+  zh:["zh","zh-CN","cn"]
+ };
+
+ if(translations && typeof translations==="object"){
+  for(const key of aliases[lang] || [lang]){
+   if(typeof translations[key]==="string" && translations[key].trim()){
+    return translations[key];
+   }
+  }
+ }
+
+ return base || "";
+}
+
+function createElement(tag,className,text){
+ const element=document.createElement(tag);
+ if(className) element.className=className;
+ if(text!==undefined) element.textContent=text;
+ return element;
+}
+
+function renderRanking(rows){
+ const lang=languageSelect.value;
+ const msg=messages[lang];
+
+ rankingContainer.replaceChildren();
+
+ const categoryRows=rows.filter(item=>
+  String(item.category_id)===String(categoryId)
+ );
+
+ if(categoryRows.length===0){
+  statusElement.textContent=msg.empty;
+  categoryHeading.hidden=true;
+  return;
+ }
+
+ statusElement.textContent="";
+ categoryHeading.hidden=false;
+
+ const first=categoryRows[0];
+
+ categoryLabel.textContent=msg.category;
+ categoryName.textContent=localized(
+  first.category_name,
+  first.category_translations,
+  lang
+ );
+
+ categoryRows.sort((a,b)=>
+  Number(a.ranking)-Number(b.ranking)
+ );
+
+ const title=createElement("div","section-title",msg.ranking);
+ rankingContainer.appendChild(title);
+
+ categoryRows.forEach(item=>{
+  const row=createElement("div","ranking-row");
+
+  const rank=createElement(
+   "div",
+   Number(item.ranking)<=3
+    ? "rank-number top-three"
+    : "rank-number",
+   `NO.${item.ranking}`
+  );
+
+  row.appendChild(rank);
+
+  if(item.image_url){
+   const img=createElement("img","photo");
+   img.src=item.image_url;
+   img.alt="";
+   img.loading="lazy";
+
+   img.onerror=()=>{
+    img.replaceWith(
+     createElement("div","no-image",msg.noImage)
+    );
+   };
+
+   row.appendChild(img);
+  }else{
+   row.appendChild(
+    createElement("div","no-image",msg.noImage)
+   );
+  }
+
+  const info=createElement("div","nominee-info");
+
+  const name=localized(
+   item.nominee_title,
+   item.nominee_title_translations,
+   lang
+  );
+
+  info.appendChild(
+   createElement("div","nominee-name",name)
+  );
+
+  info.appendChild(
+   createElement(
+    "div",
+    "nominee-rank-label",
+    `${item.ranking}${msg.rank}`
+   )
+  );
+
+  row.appendChild(info);
+
+  const voteBox=createElement("div","votes");
+
+  voteBox.appendChild(
+   document.createTextNode(
+    item.vote_count===null
+     ? "—"
+     : String(item.vote_count)
+   )
+  );
+
+  voteBox.appendChild(
+   createElement("small","",msg.votes)
+  );
+
+  row.appendChild(voteBox);
+
+  rankingContainer.appendChild(row);
+ });
+}
+
+async function loadRanking(){
+ const lang=languageSelect.value;
+ const msg=messages[lang];
+
+ statusElement.textContent=msg.loading;
+ rankingContainer.replaceChildren();
+ categoryHeading.hidden=true;
+
+ if(!categoryId){
+  statusElement.textContent=msg.invalid;
+  return;
+ }
+
+ try{
+  const {data,error}=await supabase.rpc("get_public_results");
+
+  if(error) throw error;
+
+  if(!data || data.length===0){
+   statusElement.textContent=msg.hidden;
+   return;
+  }
+
+  renderRanking(data);
+
+ }catch(error){
+  console.error("Ranking error:",error);
+  statusElement.textContent=msg.error;
+ }
+}
+
+/* LANGUAGE PERSISTENCE */
+function loadSavedLanguage(){
+ const savedLanguage=localStorage.getItem("jihoonLanguage");
+ const supportedLanguages=["ja","ko","en","zh"];
+
+ const selectedLanguage=supportedLanguages.includes(savedLanguage)
+  ? savedLanguage
+  : "en";
+
+ languageSelect.value=selectedLanguage;
+ document.documentElement.lang=selectedLanguage;
+}
+
+function updateBackButton(){
+ backButton.textContent=messages[languageSelect.value].back;
+}
+
+languageSelect.addEventListener("change",()=>{
+ const selectedLanguage=languageSelect.value;
+
+ localStorage.setItem("jihoonLanguage",selectedLanguage);
+ document.documentElement.lang=selectedLanguage;
+
+ updateBackButton();
+ loadRanking();
+});
+
+loadSavedLanguage();
+updateBackButton();
+loadRanking();
+
+</script>
+
+</body>
+</html>
