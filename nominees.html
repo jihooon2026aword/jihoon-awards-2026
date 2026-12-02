@@ -13,7 +13,10 @@ body{
  background-image:radial-gradient(ellipse at 50% 0%,#32131c 0%,transparent 55%);
 }
 header{padding:24px 6%;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:11px;letter-spacing:3px;color:#c5a0a5}
+.brand{
+ font-size:11px;letter-spacing:3px;color:#c5a0a5;
+ text-decoration:none;display:inline-block;
+}
 select{background:#171313;color:#eee;border:1px solid #65434a;padding:9px}
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
@@ -55,6 +58,36 @@ button.secondary{background:transparent;border:1px solid #75515a}
 button:disabled{opacity:.4;cursor:not-allowed}
 #message{color:#d7aab2;font-size:12px;margin-top:20px;line-height:1.8}
 .empty{padding:55px 20px;text-align:center;border:1px solid #ffffff20;color:#aaa;line-height:2}
+
+.completion{
+ display:none;
+ text-align:center;
+ padding:65px 20px;
+ border:1px solid #65434a;
+ background:linear-gradient(135deg,#211316,#100e10);
+ margin-top:30px;
+}
+.completion h2{
+ color:#e7a8b4;
+ font-size:clamp(28px,6vw,42px);
+ letter-spacing:3px;
+}
+.completion p{
+ color:#c9b9bc;
+ font-size:13px;
+ line-height:2;
+}
+.completion a{
+ display:inline-block;
+ margin-top:25px;
+ background:#762d3d;
+ color:white;
+ padding:16px 25px;
+ text-decoration:none;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
 @media(max-width:600px){
  main{padding-top:38px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -67,7 +100,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <body>
 
 <header>
- <div class="brand">TREASURE · PARK JIHOON</div>
+ <a href="index.html" class="brand">JIHOON AWARDS</a>
  <select id="language" aria-label="Language">
   <option value="en">🌐 ENGLISH</option>
   <option value="ja">🌐 日本語</option>
@@ -77,18 +110,25 @@ button:disabled{opacity:.4;cursor:not-allowed}
 </header>
 
 <main>
- <div class="eyebrow">2026 JIHOON AWARDS</div>
+ <div class="eyebrow" id="eyebrow">2026 JIHOON AWARDS</div>
  <h1 id="categoryTitle">THE NOMINEES</h1>
  <p class="category-description" id="categoryDescription"></p>
  <p class="intro" id="intro"></p>
- <div class="line"></div>
- <div class="toolbar">
+ <div class="line" id="mainLine"></div>
+ <div class="toolbar" id="toolbar">
   <div class="count" id="count">0 SELECTED</div>
   <div class="count" id="categoryLabel">CATEGORY</div>
  </div>
  <section class="grid" id="nomineeGrid"></section>
  <div id="message"></div>
- <footer>
+
+ <div class="completion" id="completion">
+  <h2>VOTE COMPLETED!</h2>
+  <p id="completionMessage"></p>
+  <a href="vote.html" id="categoryReturn">BACK TO CATEGORIES</a>
+ </div>
+
+ <footer id="pageFooter">
   <button class="secondary" onclick="history.back()" id="backButton">BACK</button>
   <button id="saveButton">SUBMIT VOTE</button>
  </footer>
@@ -106,6 +146,9 @@ const intro=document.getElementById("intro");
 const message=document.getElementById("message");
 const categoryLabel=document.getElementById("categoryLabel");
 const saveButton=document.getElementById("saveButton");
+const completion=document.getElementById("completion");
+const completionMessage=document.getElementById("completionMessage");
+const categoryReturn=document.getElementById("categoryReturn");
 
 const categoryId=new URLSearchParams(location.search).get("category");
 
@@ -196,7 +239,8 @@ const words={
   sending:"SUBMITTING...",
   already:"You have already voted in this category.",
   unavailable:"Voting is currently unavailable. Please check the voting period.",
-  failed:"Your vote could not be submitted. Please try again."
+  failed:"Your vote could not be submitted. Please try again.",
+  backToCategories:"BACK TO CATEGORIES"
  },
  ja:{
   intro:"各カテゴリーへの投票は1回限りです。1回の投票で複数の候補者を選択できます。\n掲載している写真・動画は、SNS上で公開されている投稿から選定しています。\nDMで個別に送っていただいた写真・動画は掲載していません。",
@@ -209,7 +253,8 @@ const words={
   sending:"投票を送信中...",
   already:"このカテゴリーには投票済みです。",
   unavailable:"現在投票できません。投票期間を確認してください。",
-  failed:"投票を送信できませんでした。もう一度お試しください。"
+  failed:"投票を送信できませんでした。もう一度お試しください。",
+  backToCategories:"カテゴリー一覧に戻る"
  },
  ko:{
   intro:"각 카테고리당 투표는 1회만 가능합니다. 한 번의 투표에서 여러 후보를 선택할 수 있습니다.\n사진과 영상은 SNS에 공개된 게시물에서 선정했습니다.\nDM으로 개별적으로 보내주신 사진과 영상은 포함하지 않았습니다.",
@@ -222,7 +267,8 @@ const words={
   sending:"투표 전송 중...",
   already:"이 카테고리에는 이미 투표했습니다.",
   unavailable:"현재 투표할 수 없습니다. 투표 기간을 확인해 주세요.",
-  failed:"투표를 전송하지 못했습니다. 다시 시도해 주세요."
+  failed:"투표를 전송하지 못했습니다. 다시 시도해 주세요.",
+  backToCategories:"카테고리 목록으로 돌아가기"
  },
  zh:{
   intro:"每个类别只能投票一次。每次投票可以选择多位候选人。\n照片和视频均选自社交媒体上公开发布的内容。\n不收录通过私信单独发送的照片和视频。",
@@ -235,7 +281,8 @@ const words={
   sending:"正在提交投票...",
   already:"你已经为此类别投过票。",
   unavailable:"目前无法投票，请确认投票时间。",
-  failed:"投票提交失败，请重试。"
+  failed:"投票提交失败，请重试。",
+  backToCategories:"返回类别列表"
  }
 };
 
@@ -253,6 +300,7 @@ let categoryData=null;
 let voterTokenHash=null;
 let alreadyVoted=false;
 let submitting=false;
+let completionKey="success";
 
 function translated(obj,lang,fallback=""){
  return obj?.[lang]||obj?.en||obj?.ja||fallback;
@@ -271,6 +319,24 @@ function updateCount(){
 
 function setMessage(text){
  message.textContent=text;
+}
+
+function showCompletion(key="success"){
+ completionKey=key;
+
+ document.getElementById("eyebrow").style.display="none";
+ title.style.display="none";
+ description.style.display="none";
+ intro.style.display="none";
+ document.getElementById("mainLine").style.display="none";
+ document.getElementById("toolbar").style.display="none";
+ grid.style.display="none";
+ message.style.display="none";
+ document.getElementById("pageFooter").style.display="none";
+
+ completion.style.display="block";
+ completionMessage.textContent=wordsNow()[completionKey];
+ categoryReturn.textContent=wordsNow().backToCategories;
 }
 
 function saveDraft(){
@@ -709,14 +775,16 @@ async function load(){
   if(alreadyVoted){
    selected.clear();
    clearDraft();
-   setMessage(wordsNow().voted);
   }else{
    const saved=JSON.parse(localStorage.getItem("jihoonSelections")||"{}");
    selected=new Set(saved[categoryId]||[]);
-   setMessage("");
   }
 
   render();
+
+  if(alreadyVoted){
+   showCompletion("voted");
+  }
 
  }catch(error){
   console.error("Nominee load error:",error);
@@ -754,7 +822,7 @@ async function submitVote(){
   clearDraft();
 
   render();
-  setMessage(wordsNow().success);
+  showCompletion("success");
 
  }catch(error){
   console.error("Vote submission error:",error);
@@ -766,13 +834,19 @@ async function submitVote(){
    selected.clear();
    clearDraft();
    render();
+   showCompletion("voted");
+  }else{
+   setMessage(errorText);
   }
-
-  setMessage(errorText);
 
  }finally{
   submitting=false;
   render();
+
+  if(completion.style.display==="block"){
+   completionMessage.textContent=wordsNow()[completionKey];
+   categoryReturn.textContent=wordsNow().backToCategories;
+  }
  }
 }
 
@@ -784,7 +858,10 @@ languageSelect.addEventListener("change",()=>{
  document.documentElement.lang=currentLanguage;
  render();
 
- if(alreadyVoted){
+ if(completion.style.display==="block"){
+  completionMessage.textContent=wordsNow()[completionKey];
+  categoryReturn.textContent=wordsNow().backToCategories;
+ }else if(alreadyVoted){
   setMessage(wordsNow().voted);
  }
 });
