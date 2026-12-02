@@ -111,80 +111,88 @@ main{
  font-weight:bold;
 }
 
-.result-row{
- display:flex;
- align-items:center;
- gap:14px;
- padding:14px 15px;
- border-bottom:1px solid #272226;
- min-height:82px;
+.top-three{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:12px;
+ padding:22px 15px 15px;
 }
 
-.result-row:last-child{
- border-bottom:none;
-}
-
-.rank{
- width:34px;
- flex-shrink:0;
+.winner{
+ min-width:0;
  text-align:center;
- color:#a98b91;
- font-size:17px;
- font-weight:bold;
 }
 
-.rank.top-three{
- color:#d6b4bb;
-}
-
-.photo{
- width:54px;
- height:65px;
+.winner-photo{
+ width:100%;
+ aspect-ratio:3/4;
  object-fit:cover;
+ display:block;
  background:#211d20;
  border:1px solid #46383e;
- flex-shrink:0;
 }
 
-.no-image{
- width:54px;
- height:65px;
- flex-shrink:0;
+.winner-no-image{
+ width:100%;
+ aspect-ratio:3/4;
  display:flex;
  align-items:center;
  justify-content:center;
  background:#211d20;
  border:1px solid #46383e;
  color:#777;
- font-size:8px;
+ font-size:9px;
  letter-spacing:1px;
 }
 
-.nominee-name{
- flex:1;
- min-width:0;
- font-size:14px;
+.winner-rank{
+ margin-top:12px;
+ color:#d6b4bb;
+ font-size:17px;
  font-weight:bold;
- letter-spacing:.5px;
- overflow-wrap:anywhere;
+ letter-spacing:2px;
 }
 
-.votes{
- text-align:right;
- min-width:55px;
+.winner-votes{
+ margin-top:5px;
  color:#c5a0a8;
- font-size:13px;
+ font-size:11px;
  font-weight:bold;
- white-space:nowrap;
 }
 
-.votes small{
+.winner-votes small{
  display:block;
  color:#777;
  font-size:8px;
  letter-spacing:1px;
  margin-top:4px;
  font-weight:normal;
+}
+
+.winner-name{
+ margin-top:7px;
+ color:#aaa2a2;
+ font-size:10px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+
+.details-area{
+ display:flex;
+ justify-content:flex-end;
+ padding:0 17px 15px;
+}
+
+.details-link{
+ color:#8e777e;
+ font-size:9px;
+ letter-spacing:1px;
+ text-decoration:none;
+ transition:color .2s;
+}
+
+.details-link:hover{
+ color:#d6b4bb;
 }
 
 .footer{
@@ -218,18 +226,15 @@ main{
  border-color:#a76b79;
 }
 
-.home-button:active{
- background:#492832;
-}
-
 @media(max-width:480px){
  header{padding-top:42px}
- .result-row{gap:10px;padding:12px 9px}
- .rank{width:27px;font-size:15px}
- .photo,.no-image{width:47px;height:59px}
- .nominee-name{font-size:12px}
- .votes{font-size:12px;min-width:43px}
+ .category-heading{padding:16px}
  .category-name{font-size:16px}
+ .top-three{gap:8px;padding:16px 10px 12px}
+ .winner-rank{font-size:14px;letter-spacing:1px}
+ .winner-votes{font-size:10px}
+ .winner-name{font-size:9px}
+ .details-area{padding-right:12px}
 }
 </style>
 </head>
@@ -284,6 +289,7 @@ const messages = {
   votes:"VOTES",
   noImage:"NO IMAGE",
   category:"CATEGORY",
+  details:"詳細を見る →",
   home:"トップページへ戻る"
  },
  ko:{
@@ -294,6 +300,7 @@ const messages = {
   votes:"투표수",
   noImage:"NO IMAGE",
   category:"CATEGORY",
+  details:"전체 순위 보기 →",
   home:"홈으로 돌아가기"
  },
  en:{
@@ -304,6 +311,7 @@ const messages = {
   votes:"VOTES",
   noImage:"NO IMAGE",
   category:"CATEGORY",
+  details:"VIEW FULL RANKING →",
   home:"BACK TO HOME"
  },
  zh:{
@@ -314,6 +322,7 @@ const messages = {
   votes:"票数",
   noImage:"NO IMAGE",
   category:"CATEGORY",
+  details:"查看完整排名 →",
   home:"返回首页"
  }
 };
@@ -371,7 +380,7 @@ function renderResults(rows){
 
  let categoryNumber = 0;
 
- for(const category of grouped.values()){
+ for(const [categoryId,category] of grouped.entries()){
   categoryNumber++;
 
   const section = createElement("section","category");
@@ -391,53 +400,63 @@ function renderResults(rows){
    return Number(a.ranking)-Number(b.ranking);
   });
 
-  category.items.forEach(item=>{
-   const row = createElement("div","result-row");
+  const topThree = createElement("div","top-three");
 
-   const rank = createElement(
-    "div",
-    Number(item.ranking)<=3 ? "rank top-three" : "rank",
-    `#${item.ranking}`
-   );
+  category.items
+   .filter(item=>Number(item.ranking)<=3)
+   .forEach(item=>{
+    const winner = createElement("div","winner");
 
-   row.appendChild(rank);
+    if(item.image_url){
+     const img = createElement("img","winner-photo");
+     img.src = item.image_url;
+     img.alt = "";
+     img.loading = "lazy";
+     img.onerror = ()=>{
+      const placeholder = createElement("div","winner-no-image",msg.noImage);
+      img.replaceWith(placeholder);
+     };
+     winner.appendChild(img);
+    }else{
+     winner.appendChild(
+      createElement("div","winner-no-image",msg.noImage)
+     );
+    }
 
-   if(item.image_url){
-    const img = createElement("img","photo");
-    img.src = item.image_url;
-    img.alt = "";
-    img.loading = "lazy";
-    img.onerror = ()=>{
-     const placeholder = createElement("div","no-image",msg.noImage);
-     img.replaceWith(placeholder);
-    };
-    row.appendChild(img);
-   }else{
-    row.appendChild(createElement("div","no-image",msg.noImage));
-   }
+    winner.appendChild(
+     createElement("div","winner-rank",`NO.${item.ranking}`)
+    );
 
-   const name = localized(
-    item.nominee_title,
-    item.nominee_title_translations,
-    lang
-   );
-
-   row.appendChild(createElement("div","nominee-name",name));
-
-   if(Number(item.ranking)<=10){
-    const voteBox = createElement("div","votes");
+    const voteBox = createElement("div","winner-votes");
     voteBox.appendChild(
      document.createTextNode(
       item.vote_count === null ? "—" : String(item.vote_count)
      )
     );
     voteBox.appendChild(createElement("small","",msg.votes));
-    row.appendChild(voteBox);
-   }
+    winner.appendChild(voteBox);
 
-   section.appendChild(row);
-  });
+    const name = localized(
+     item.nominee_title,
+     item.nominee_title_translations,
+     lang
+    );
 
+    winner.appendChild(
+     createElement("div","winner-name",name)
+    );
+
+    topThree.appendChild(winner);
+   });
+
+  section.appendChild(topThree);
+
+  const detailsArea = createElement("div","details-area");
+  const detailsLink = createElement("a","details-link",msg.details);
+  detailsLink.href = `ranking.html?category=${encodeURIComponent(categoryId)}`;
+  detailsArea.appendChild(detailsLink);
+
+  section.appendChild(detailsArea);
   resultsContainer.appendChild(section);
  }
 }
