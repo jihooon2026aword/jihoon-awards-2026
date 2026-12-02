@@ -196,17 +196,29 @@ main{
  border-top:1px solid #292328;
 }
 
-button{
+.home-button-area{
+ text-align:center;
+ padding:10px 18px 55px;
+}
+
+.home-button{
+ display:inline-block;
  background:#281b20;
  border:1px solid #71404c;
  color:#eee;
- padding:12px 22px;
+ padding:15px 32px;
  font-size:10px;
  letter-spacing:2px;
- cursor:pointer;
+ text-decoration:none;
+ transition:background .2s,border-color .2s;
 }
 
-button:active{
+.home-button:hover{
+ background:#492832;
+ border-color:#a76b79;
+}
+
+.home-button:active{
  background:#492832;
 }
 
@@ -245,6 +257,12 @@ button:active{
  <div id="resultsContainer"></div>
 </main>
 
+<div class="home-button-area">
+ <a href="index.html" class="home-button" id="homeButton">
+  トップページへ戻る
+ </a>
+</div>
+
 <div class="footer">
  2026 JIHOON AWARDS · ALL FOR PARK JIHOON
 </div>
@@ -255,6 +273,7 @@ import { supabase } from "./supabase.js";
 const languageSelect = document.getElementById("language");
 const statusElement = document.getElementById("status");
 const resultsContainer = document.getElementById("resultsContainer");
+const homeButton = document.getElementById("homeButton");
 
 const messages = {
  ja:{
@@ -264,7 +283,8 @@ const messages = {
   error:"ランキングを読み込めませんでした。",
   votes:"VOTES",
   noImage:"NO IMAGE",
-  category:"CATEGORY"
+  category:"CATEGORY",
+  home:"トップページへ戻る"
  },
  ko:{
   loading:"순위를 불러오는 중...",
@@ -273,7 +293,8 @@ const messages = {
   error:"순위를 불러오지 못했습니다.",
   votes:"투표수",
   noImage:"NO IMAGE",
-  category:"CATEGORY"
+  category:"CATEGORY",
+  home:"홈으로 돌아가기"
  },
  en:{
   loading:"LOADING RANKINGS...",
@@ -282,7 +303,8 @@ const messages = {
   error:"Unable to load rankings.",
   votes:"VOTES",
   noImage:"NO IMAGE",
-  category:"CATEGORY"
+  category:"CATEGORY",
+  home:"BACK TO HOME"
  },
  zh:{
   loading:"正在加载排名...",
@@ -291,7 +313,8 @@ const messages = {
   error:"无法加载排名。",
   votes:"票数",
   noImage:"NO IMAGE",
-  category:"CATEGORY"
+  category:"CATEGORY",
+  home:"返回首页"
  }
 };
 
@@ -455,16 +478,23 @@ function loadSavedLanguage(){
  document.documentElement.lang = selectedLanguage;
 }
 
+function updateHomeButton(){
+ const lang = languageSelect.value;
+ homeButton.textContent = messages[lang].home;
+}
+
 languageSelect.addEventListener("change",()=>{
  const selectedLanguage = languageSelect.value;
 
  localStorage.setItem("jihoonLanguage",selectedLanguage);
  document.documentElement.lang = selectedLanguage;
 
+ updateHomeButton();
  loadResults();
 });
 
 loadSavedLanguage();
+updateHomeButton();
 loadResults();
 
 </script>
