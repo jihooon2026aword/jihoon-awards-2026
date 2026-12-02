@@ -41,12 +41,28 @@ header{
  text-decoration:none;
 }
 
-select{
- background:#17171b;
- color:white;
- border:1px solid #555;
- padding:9px;
- border-radius:3px;
+.language {
+  position: relative;
+}
+.language select {
+  appearance: none;
+  color: #eee;
+  background: #151518;
+  border: 1px solid #77777d;
+  border-radius: 3px;
+  padding: 10px 30px 10px 13px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+.language::after {
+  content: "⌄";
+  position: absolute;
+  right: 12px;
+  top: 7px;
+  color: #aaa;
+  pointer-events: none;
 }
 
 main{
@@ -208,16 +224,14 @@ footer{
 
 <body>
 
-<header>
- <a href="index.html" class="logo">2026 JIHOON AWARDS</a>
-
+<div class="language">
  <select id="language" aria-label="Select language">
   <option value="en">🌐 ENGLISH</option>
   <option value="ja">🌐 日本語</option>
   <option value="ko">🌐 한국어</option>
   <option value="zh">🌐 中文</option>
  </select>
-</header>
+</div>
 
 <main>
  <div class="eyebrow">TREASURE · PARK JIHOON</div>
