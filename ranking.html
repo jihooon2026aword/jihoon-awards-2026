@@ -15,48 +15,48 @@ body{
  color:#f3f0ed;
  font-family:Arial,Helvetica,sans-serif;
  background-image:
- radial-gradient(ellipse at 50% 0%,rgba(100,35,48,.22),transparent 55%);
+ radial-gradient(ellipse at 50% 0%,rgba(100,35,48,.16),transparent 55%);
  min-height:100vh;
 }
 
 header{
  text-align:center;
- padding:55px 18px 35px;
+ padding:38px 15px 27px;
  border-bottom:1px solid #30262a;
 }
 
 .eyebrow{
  color:#a77b83;
- font-size:10px;
- letter-spacing:5px;
- margin-bottom:18px;
+ font-size:9px;
+ letter-spacing:4px;
+ margin-bottom:13px;
 }
 
 h1{
- font-size:clamp(27px,7vw,48px);
- letter-spacing:4px;
+ font-size:clamp(27px,8vw,38px);
+ letter-spacing:3px;
  margin:0;
  font-weight:800;
 }
 
 .subtitle{
  color:#aaa2a2;
- font-size:11px;
+ font-size:10px;
  letter-spacing:3px;
- margin-top:13px;
+ margin-top:10px;
 }
 
 .top-line{
- width:55px;
+ width:42px;
  height:2px;
  background:#873d4d;
- margin:25px auto 0;
+ margin:20px auto 0;
 }
 
 .toolbar{
- max-width:850px;
- margin:25px auto;
- padding:0 18px;
+ max-width:650px;
+ margin:18px auto;
+ padding:0 15px;
  display:flex;
  justify-content:flex-end;
 }
@@ -65,23 +65,22 @@ select{
  background:#151316;
  color:#eee;
  border:1px solid #514047;
- padding:11px 14px;
- font-size:12px;
- letter-spacing:1px;
+ padding:9px 12px;
+ font-size:11px;
  border-radius:2px;
 }
 
 main{
- max-width:850px;
+ max-width:650px;
  margin:0 auto;
- padding:0 18px 60px;
+ padding:0 13px 40px;
 }
 
 .category-heading{
- margin:15px 0 25px;
- padding:22px 18px;
+ margin:10px 0 22px;
+ padding:17px 12px;
  border:1px solid #30282c;
- background:linear-gradient(100deg,#21171b,#111013);
+ background:rgba(25,19,22,.85);
  text-align:center;
 }
 
@@ -89,13 +88,14 @@ main{
  color:#9e737d;
  font-size:9px;
  letter-spacing:3px;
- margin-bottom:10px;
+ margin-bottom:8px;
 }
 
 .category-name{
- font-size:clamp(19px,5vw,25px);
- letter-spacing:2px;
+ font-size:18px;
+ letter-spacing:1px;
  font-weight:bold;
+ line-height:1.5;
 }
 
 .section-title{
@@ -103,14 +103,13 @@ main{
  font-size:10px;
  letter-spacing:3px;
  text-align:center;
- margin:30px 0 18px;
+ margin:25px 0 15px;
 }
 
 .status{
  text-align:center;
  color:#aaa;
  font-size:12px;
- letter-spacing:1px;
  padding:35px 10px;
  line-height:1.9;
 }
@@ -118,34 +117,52 @@ main{
 .ranking-row{
  display:flex;
  align-items:center;
- gap:15px;
- padding:14px;
+ gap:10px;
+ padding:11px 8px;
  border-bottom:1px solid #30282c;
- background:rgba(17,15,17,.75);
- min-height:105px;
+ background:rgba(17,15,17,.65);
+ min-height:125px;
 }
 
-.ranking-row:first-child{
+.ranking-row:first-of-type{
  border-top:1px solid #30282c;
 }
 
+/* TOP 3 */
+.ranking-row.top-three-row{
+ background:rgba(75,39,49,.16);
+}
+
+.ranking-row.rank-one{
+ border-left:2px solid #b18a65;
+}
+
+.ranking-row.rank-two{
+ border-left:2px solid #aaa6a8;
+}
+
+.ranking-row.rank-three{
+ border-left:2px solid #956b59;
+}
+
 .rank-number{
- width:42px;
+ width:31px;
  flex-shrink:0;
  text-align:center;
- color:#a98b91;
- font-size:19px;
+ color:#9e8b90;
+ font-size:13px;
  font-weight:bold;
+ letter-spacing:.5px;
 }
 
 .rank-number.top-three{
  color:#d6b4bb;
- font-size:22px;
+ font-size:15px;
 }
 
 .photo{
- width:65px;
- height:78px;
+ width:88px;
+ height:112px;
  object-fit:cover;
  background:#211d20;
  border:1px solid #46383e;
@@ -153,8 +170,8 @@ main{
 }
 
 .no-image{
- width:65px;
- height:78px;
+ width:88px;
+ height:112px;
  flex-shrink:0;
  display:flex;
  align-items:center;
@@ -169,10 +186,11 @@ main{
 .nominee-info{
  flex:1;
  min-width:0;
+ padding-left:3px;
 }
 
 .nominee-name{
- font-size:14px;
+ font-size:13px;
  font-weight:bold;
  letter-spacing:.5px;
  line-height:1.5;
@@ -181,68 +199,58 @@ main{
 
 .nominee-rank-label{
  color:#8c737b;
- font-size:9px;
- letter-spacing:1px;
- margin-top:5px;
+ font-size:10px;
+ margin-top:4px;
 }
 
 .votes{
- text-align:right;
- min-width:55px;
- color:#c5a0a8;
- font-size:13px;
- font-weight:bold;
- white-space:nowrap;
-}
-
-.votes small{
- display:block;
  color:#777;
- font-size:8px;
- letter-spacing:1px;
- margin-top:4px;
- font-weight:normal;
+ font-size:9px;
+ letter-spacing:.5px;
+ margin-top:9px;
 }
 
 .back-area{
  text-align:center;
- padding:30px 18px 55px;
+ padding:20px 15px 45px;
 }
 
 .back-button{
  display:inline-block;
- background:#281b20;
+ background:#21171b;
  border:1px solid #71404c;
  color:#eee;
- padding:15px 32px;
+ padding:13px 27px;
  font-size:10px;
  letter-spacing:2px;
  text-decoration:none;
- transition:background .2s,border-color .2s;
 }
 
 .back-button:hover{
- background:#492832;
- border-color:#a76b79;
+ background:#38232a;
 }
 
 .footer{
  text-align:center;
  color:#625a5e;
- font-size:9px;
- letter-spacing:2px;
- padding:30px 10px 45px;
+ font-size:8px;
+ letter-spacing:1.5px;
+ padding:25px 10px 35px;
  border-top:1px solid #292328;
 }
 
-@media(max-width:480px){
- header{padding-top:42px}
- .ranking-row{gap:10px;padding:12px 9px}
- .rank-number{width:32px;font-size:16px}
- .rank-number.top-three{font-size:19px}
- .photo,.no-image{width:55px;height:68px}
+/* SMALL SMARTPHONES */
+@media(max-width:380px){
+ header{padding-top:32px}
+ main{padding-left:9px;padding-right:9px}
+ .ranking-row{gap:7px;padding:9px 5px}
+ .rank-number{width:27px;font-size:12px}
+ .rank-number.top-three{font-size:14px}
+ .photo,.no-image{
+  width:78px;
+  height:102px;
+ }
  .nominee-name{font-size:12px}
- .votes{font-size:12px;min-width:43px}
 }
 </style>
 </head>
@@ -310,7 +318,7 @@ const messages = {
   invalid:"カテゴリーが指定されていません。",
   category:"CATEGORY",
   ranking:"FULL RANKING",
-  votes:"VOTES",
+  votes:"投票数",
   noImage:"NO IMAGE",
   rank:"位",
   back:"結果ページに戻る"
@@ -414,18 +422,27 @@ function renderRanking(rows){
   Number(a.ranking)-Number(b.ranking)
  );
 
- const title=createElement("div","section-title",msg.ranking);
- rankingContainer.appendChild(title);
+ rankingContainer.appendChild(
+  createElement("div","section-title",msg.ranking)
+ );
 
  categoryRows.forEach(item=>{
-  const row=createElement("div","ranking-row");
+  const position=Number(item.ranking);
+  let rowClass="ranking-row";
+
+  if(position<=3){
+   rowClass+=" top-three-row";
+   if(position===1) rowClass+=" rank-one";
+   if(position===2) rowClass+=" rank-two";
+   if(position===3) rowClass+=" rank-three";
+  }
+
+  const row=createElement("div",rowClass);
 
   const rank=createElement(
    "div",
-   Number(item.ranking)<=3
-    ? "rank-number top-three"
-    : "rank-number",
-   `NO.${item.ranking}`
+   position<=3 ? "rank-number top-three" : "rank-number",
+   `NO.${position}`
   );
 
   row.appendChild(rank);
@@ -465,28 +482,20 @@ function renderRanking(rows){
    createElement(
     "div",
     "nominee-rank-label",
-    `${item.ranking}${msg.rank}`
+    `${position}${msg.rank}`
    )
+  );
+
+  const voteText=
+   item.vote_count===null
+    ? "—"
+    : String(item.vote_count);
+
+  info.appendChild(
+   createElement("div","votes",`${msg.votes} · ${voteText}`)
   );
 
   row.appendChild(info);
-
-  const voteBox=createElement("div","votes");
-
-  voteBox.appendChild(
-   document.createTextNode(
-    item.vote_count===null
-     ? "—"
-     : String(item.vote_count)
-   )
-  );
-
-  voteBox.appendChild(
-   createElement("small","",msg.votes)
-  );
-
-  row.appendChild(voteBox);
-
   rankingContainer.appendChild(row);
  });
 }
