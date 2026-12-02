@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,7 +17,9 @@ select{background:#171313;color:#eee;border:1px solid #65434a;padding:9px}
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
 h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2px}
-.intro{
+
+/* CATEGORY DESCRIPTION */
+.category-description{
  color:#e2c4c9;
  font-size:14px;
  line-height:1.9;
@@ -27,6 +28,15 @@ h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2p
  padding:17px 20px;
  border-left:2px solid #9c4658;
  background:linear-gradient(90deg,#762d3d22,transparent);
+}
+
+/* VOTING RULES AND NOTICE */
+.intro{
+ color:#a99a9d;
+ font-size:11px;
+ line-height:1.9;
+ white-space:pre-line;
+ margin-top:15px;
 }
 .line{height:1px;background:#ffffff25;margin:35px 0}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -82,16 +92,21 @@ button:disabled{opacity:.4;cursor:not-allowed}
 <main>
  <div class="eyebrow">2026 JIHOON AWARDS</div>
  <h1 id="categoryTitle">THE NOMINEES</h1>
- <p class="intro" id="intro">
-  You can vote only once per category. Multiple nominees can be selected in one vote.
- </p>
+
+ <p class="category-description" id="categoryDescription"></p>
+
+ <p class="intro" id="intro"></p>
+
  <div class="line"></div>
+
  <div class="toolbar">
   <div class="count" id="count">0 SELECTED</div>
   <div class="count" id="categoryLabel">CATEGORY</div>
  </div>
+
  <section class="grid" id="nomineeGrid"></section>
  <div id="message"></div>
+
  <footer>
   <button class="secondary" onclick="history.back()" id="backButton">BACK</button>
   <button id="saveButton">SUBMIT VOTE</button>
@@ -105,12 +120,91 @@ const languageSelect=document.getElementById("language");
 const grid=document.getElementById("nomineeGrid");
 const count=document.getElementById("count");
 const title=document.getElementById("categoryTitle");
+const description=document.getElementById("categoryDescription");
+const intro=document.getElementById("intro");
 const message=document.getElementById("message");
 const categoryLabel=document.getElementById("categoryLabel");
 const saveButton=document.getElementById("saveButton");
 
 const categoryId=new URLSearchParams(location.search).get("category");
 
+/* CATEGORY DESCRIPTIONS */
+const descriptions={
+ "BEST JIHOON":{
+  ja:"2026年のジフンの中で総合的に考えてあなたの心に1番残った瞬間を選んでください。",
+  ko:"2026년 지훈의 모든 순간을 종합적으로 생각했을 때 여러분의 마음에 가장 깊이 남은 순간을 선택해 주세요.",
+  en:"Choose the moment from Jihoon in 2026 that left the strongest impression on your heart.",
+  zh:"请选出2026年综合来看，最让你难以忘怀的智勋瞬间。"
+ },
+ "BEST VISUAL":{
+  ja:"どんなジフンでもカッコいいけど、思わず目を奪われた最高のビジュアルを選んでください。",
+  ko:"어떤 모습의 지훈이든 멋있지만, 저절로 눈길을 사로잡았던 최고의 비주얼을 선택해 주세요.",
+  en:"Jihoon looks handsome in every way, but choose the most stunning visual moment that caught your eye.",
+  zh:"无论什么样的智勋都很帅，但请选出那个让你不由自主移不开目光的最佳颜值瞬间。"
+ },
+ "BEST PERFORMANCE":{
+  ja:"誰よりもステージで勢いを見せてくれるジフン。何度も見返したくなる、忘れられないステージを選んでください。",
+  ko:"누구보다 무대에서 뜨거운 에너지를 보여주는 지훈. 몇 번이고 다시 보고 싶은 잊지 못할 무대를 선택해 주세요.",
+  en:"Jihoon always brings incredible energy to the stage. Choose the unforgettable performance you want to watch over and over again.",
+  zh:"智勋总是在舞台上展现出无人能及的气势。请选出让你想一看再看、难以忘怀的舞台。"
+ },
+ "BEST OUTFIT":{
+  ja:"私服から衣装までオシャレなジフン。\n今年のお気に入りのコーディネートを選んでください。",
+  ko:"사복부터 무대 의상까지 언제나 스타일리시한 지훈.\n올해 가장 마음에 들었던 코디를 선택해 주세요.",
+  en:"Jihoon always has great style, from his everyday outfits to his stage costumes.\nChoose your favorite outfit of the year.",
+  zh:"无论是私服还是舞台服装，智勋总是很有品味。\n请选出你今年最喜欢的穿搭。"
+ },
+ "BEST VOCAL":{
+  ja:"蜂蜜のようにとろける歌声の持ち主。\n2026年で心に残ったボーカルの瞬間を選んでください。",
+  ko:"꿀처럼 달콤하게 녹아드는 목소리의 소유자.\n2026년 가장 마음에 남았던 보컬 순간을 선택해 주세요.",
+  en:"A voice as sweet and smooth as honey.\nChoose the vocal moment that stayed with you the most in 2026.",
+  zh:"拥有如蜂蜜般甜美、令人沉醉的嗓音。\n请选出2026年最让你印象深刻的演唱瞬间。"
+ },
+ "CUTEST JIHOON":{
+  ja:"存在そのものが可愛いジフン。\n可愛さが溢れて止まらなかった愛おしい瞬間を選んでください",
+  ko:"존재 자체가 사랑스러운 지훈.\n귀여움이 넘쳐흘렀던 사랑스러운 순간을 선택해 주세요.",
+  en:"Jihoon is adorable just by being himself.\nChoose the heartwarming moment when his cuteness was simply unstoppable.",
+  zh:"光是存在本身就很可爱的智勋。\n请选出那个可爱到让人无法招架、令人怜爱的瞬间。"
+ },
+ "HOTTEST JIHOON":{
+  ja:"ステージ上の彼は誰よりもHOT🔥\n思わずドキッとしてしまう魅力的でセクシーだったジフンを選んでください",
+  ko:"무대 위의 지훈은 누구보다 HOT🔥\n보는 순간 심쿵하게 만드는 매력적이고 섹시한 지훈을 선택해 주세요.",
+  en:"On stage, he's HOTTER than anyone else 🔥\nChoose the most captivating and sexy Jihoon moment that made your heart skip a beat.",
+  zh:"舞台上的他比任何人都更加 HOT🔥\n请选出那个魅力十足、性感到让你心动不已的智勋瞬间。"
+ },
+ "FUNNIEST JIHOON":{
+  ja:"誰にも気付かれないボケから、全員を巻き込む面白行動までやっちゃうジフン。\n笑いが止まらなかったシーンを選んでください。",
+  ko:"아무도 눈치채지 못하는 드립부터 모두를 휘말리게 하는 엉뚱한 행동까지 하는 지훈.\n웃음이 멈추지 않았던 장면을 선택해 주세요.",
+  en:"From jokes that no one notices to hilarious antics that get everyone involved, that's Jihoon.\nChoose the moment that made you laugh the hardest.",
+  zh:"从没人察觉的小玩笑，到带着所有人一起搞笑的举动，智勋总能带来欢乐。\n请选出让你笑到停不下来的场面。"
+ },
+ "BEST SELFIE":{
+  ja:"2026年に見せてくれた自撮りの中でのお気に入りを選んでください",
+  ko:"2026년에 보여준 셀카 중에서 가장 마음에 드는 사진을 선택해 주세요.",
+  en:"Choose your favorite selfie that Jihoon shared with us in 2026.",
+  zh:"请选出智勋在2026年分享的自拍中，你最喜欢的一张。"
+ },
+ "LEGENDARY MOMENT":{
+  ja:"今年もたくさんの忘れられない思い出がありました。何年経っても思い出したくなる最高の名場面を選んでください",
+  ko:"올해도 잊지 못할 추억이 정말 많았습니다. 몇 년이 지나도 다시 떠올리고 싶은 최고의 명장면을 선택해 주세요.",
+  en:"This year brought us so many unforgettable memories. Choose the greatest moment that you'll want to remember for years to come.",
+  zh:"今年也留下了许多难忘的回忆。请选出那个即使多年以后，也依然想再次回味的精彩瞬间。"
+ },
+ "HEART-MELTING MOMENT":{
+  ja:"めろめろのめろいジフンを選んでください",
+  ko:"마음을 완전히 녹여버리는 사랑스러운 지훈을 선택해 주세요.",
+  en:"Choose the Jihoon moment that made you fall head over heels for him.",
+  zh:"请选出那个让你彻底沦陷、心动不已的智勋瞬间。"
+ },
+ "BEST HAIRSTYLE":{
+  ja:"金髪に黒髪、オレンジ髪までたくさん見せてくれましたね。2026年を彩った、最高のヘアスタイルを選んでください。",
+  ko:"금발부터 흑발, 오렌지 헤어까지 정말 다양한 모습을 보여줬죠. 2026년을 빛낸 최고의 헤어스타일을 선택해 주세요.",
+  en:"From blonde to black and even orange hair, Jihoon showed us so many different looks. Choose the best hairstyle of 2026.",
+  zh:"从金发、黑发到橘色头发，智勋为我们展现了许多不同的造型。请选出点亮2026年的最佳发型。"
+ }
+};
+
+/* VOTING RULES AND SOCIAL MEDIA NOTICE */
 const words={
  en:{
   intro:"You can vote only once per category. Multiple nominees can be selected in one vote.\nPhotos and videos are selected from publicly available social media posts.\nPhotos and videos sent via DM are not included.",
@@ -455,9 +549,9 @@ async function renderVideo(container,n){
 function render(){
  const w=wordsNow();
 
- document.getElementById("intro").textContent=w.intro;
- document.getElementById("saveButton").textContent=
-  alreadyVoted?w.voted:w.save;
+ intro.textContent=w.intro;
+
+ saveButton.textContent=alreadyVoted?w.voted:w.save;
  document.getElementById("backButton").textContent=w.back;
 
  saveButton.disabled=alreadyVoted||submitting;
@@ -468,7 +562,15 @@ function render(){
    currentLanguage,
    categoryData.name
   );
+
   categoryLabel.textContent=categoryData.name;
+
+  const categoryDescription=descriptions[categoryData.name];
+  description.textContent=translated(
+   categoryDescription,
+   currentLanguage,
+   ""
+  );
  }
 
  grid.replaceChildren();
@@ -577,7 +679,7 @@ async function load(){
  }
 
  saveButton.disabled=true;
- setMessage(wordsNow().loading||"");
+ setMessage("");
 
  try{
   voterTokenHash=await getVoterTokenHash();
