@@ -324,12 +324,27 @@ const translations = {
 };
 
 function changeLanguage(lang) {
+  if (!translations[lang]) lang = "en";
+
+  localStorage.setItem("jihoonLanguage", lang);
   document.documentElement.lang = lang;
+
   document.querySelectorAll("[data-i18n]").forEach(element => {
     const key = element.dataset.i18n;
-    element.textContent = translations[lang][key];
+    if (translations[lang][key]) {
+      element.textContent = translations[lang][key];
+    }
   });
+
+  document.getElementById("language").value = lang;
 }
+
+function loadSavedLanguage() {
+  const savedLanguage = localStorage.getItem("jihoonLanguage") || "en";
+  changeLanguage(savedLanguage);
+}
+
+loadSavedLanguage();
 </script>
 </body>
 </html>
