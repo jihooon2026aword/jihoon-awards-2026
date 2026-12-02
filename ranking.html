@@ -54,21 +54,36 @@ h1{
 }
 
 /* LANGUAGE SELECTOR */
-.language{
- max-width:650px;
- margin:18px auto;
- padding:0 15px;
- display:flex;
- justify-content:flex-end;
+.language {
+  position: relative;
+  max-width: 650px;
+  margin: 18px auto;
+  padding: 0 15px;
+  display: flex;
+  justify-content: flex-end;
 }
 
-select{
- background:#151316;
- color:#eee;
- border:1px solid #514047;
- padding:9px 12px;
- font-size:11px;
- border-radius:2px;
+.language select {
+  appearance: none;
+  -webkit-appearance: none;
+  color: #eee;
+  background: #151518;
+  border: 1px solid #77777d;
+  border-radius: 3px;
+  padding: 10px 30px 10px 13px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.language::after {
+  content: "⌄";
+  position: absolute;
+  right: 27px;
+  top: 7px;
+  color: #aaa;
+  pointer-events: none;
 }
 
 main{
