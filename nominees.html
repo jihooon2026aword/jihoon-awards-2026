@@ -17,15 +17,31 @@ header{padding:24px 6%;border-bottom:1px solid #ffffff20;display:flex;justify-co
  font-size:11px;letter-spacing:3px;color:#c5a0a5;
  text-decoration:none;display:inline-block;
 }
-select{
- background:#151316;
- color:#eee;
- border:1px solid #514047;
- padding:9px 12px;
- font-size:11px;
- border-radius:2px;
- appearance:none;
- -webkit-appearance:none;
+.language {
+  position: relative;
+}
+
+.language select {
+  appearance: none;
+  -webkit-appearance: none;
+  color: #eee;
+  background: #151518;
+  border: 1px solid #77777d;
+  border-radius: 3px;
+  padding: 10px 30px 10px 13px;
+  font-family: inherit;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.language::after {
+  content: "⌄";
+  position: absolute;
+  right: 12px;
+  top: 7px;
+  color: #aaa;
+  pointer-events: none;
 }
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
@@ -110,12 +126,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <header>
  <a href="index.html" class="brand">JIHOON AWARDS</a>
+<div class="language">
  <select id="language" aria-label="Language">
   <option value="en">🌐 ENGLISH</option>
   <option value="ja">🌐 日本語</option>
   <option value="ko">🌐 한국어</option>
   <option value="zh">🌐 中文</option>
  </select>
+</div>
 </header>
 
 <main>
