@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JIHOON AWARDS 2026 | MEDIA LIBRARY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b0e;color:#f4f1f2;font-family:Arial,Helvetica,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,#48202c55,transparent 55%)}
+header{position:relative;display:flex;justify-content:space-between;align-items:center;padding:22px 7%;border-bottom:1px solid #ffffff20}
+.logo{font-size:12px;letter-spacing:3px;font-weight:bold}
+main{position:relative;max-width:1000px;margin:auto;padding:45px 7%}
+.eyebrow{color:#bd8798;letter-spacing:4px;font-size:11px}
+h1{font-size:clamp(32px,8vw,55px);letter-spacing:-2px;margin:15px 0}
+h1 span{color:transparent;-webkit-text-stroke:1px #b98b99}
+.subtitle{color:#999;font-size:13px;line-height:1.8}
+.panel{margin-top:25px;padding:22px;border:1px solid #ffffff25;background:linear-gradient(135deg,#19171b,#101013)}
+.panel-title{color:#d4a2b1;font-size:12px;letter-spacing:3px;margin-bottom:18px}
+input{width:100%;background:#101014;color:#f4f1f2;border:1px solid #ffffff35;border-radius:3px;padding:13px;font-size:14px}
+label{display:block;color:#c8bfc2;font-size:12px;margin:18px 0 8px}
+button{background:#552c3b;color:white;border:1px solid #a66a7c;padding:12px 18px;font-size:12px;letter-spacing:2px;cursor:pointer;margin-top:15px}
+button:hover{background:#713d50}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:transparent;border-color:#555}
+.hidden{display:none!important}
+.status{margin-top:15px;font-size:12px;color:#d5a6b4;line-height:1.7;overflow-wrap:anywhere}
+.media-item{display:grid;grid-template-columns:115px 1fr;gap:17px;padding:20px 0;border-bottom:1px solid #ffffff20}
+.media-item:last-child{border-bottom:0}
+.preview{width:115px;height:135px;object-fit:cover;background:#252125;border:1px solid #ffffff20}
+.placeholder{width:115px;height:135px;background:#252125;display:flex;align-items:center;justify-content:center;color:#bd8798;font-size:12px;letter-spacing:2px;text-align:center}
+.media-info{min-width:0}
+.media-title{font-size:15px;font-weight:bold;line-height:1.6;overflow-wrap:anywhere}
+.media-meta{font-size:10px;color:#bd8798;letter-spacing:1px;margin-top:9px;line-height:1.8}
+.media-categories{font-size:11px;color:#aaa;line-height:1.8;margin-top:9px;overflow-wrap:anywhere}
+.media-state{font-size:10px;letter-spacing:1px;margin-top:10px}
+.media-state.active{color:#9ac6a8}
+.media-state.inactive{color:#e0a1a1}
+.empty{color:#999;font-size:13px;padding:25px 0;text-align:center}
+footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-size:10px;letter-spacing:2px;border-top:1px solid #ffffff20}
+@media(max-width:550px){
+ main{padding:35px 5%}
+ .panel{padding:17px}
+ .media-item{grid-template-columns:85px 1fr;gap:12px}
+ .preview,.placeholder{width:85px;height:105px}
+ .media-title{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">2026 JIHOON AWARDS</div>
+ <div class="eyebrow">MEDIA LIBRARY</div>
+</header>
+
+<main>
+ <div class="eyebrow">TREASURE · PARK JIHOON</div>
+ <h1>MEDIA<br><span>LIBRARY</span></h1>
+ <p class="subtitle">
+  登録済みの写真・動画を一覧で管理します。<br>
+  PRIVATE MANAGEMENT AREA
+ </p>
+
+ <section class="panel" id="loginPanel">
+  <div class="panel-title">ADMIN LOGIN</div>
+  <label for="email">EMAIL</label>
+  <input id="email" type="email" autocomplete="username" placeholder="Admin email">
+  <label for="password">PASSWORD</label>
+  <input id="password" type="password" autocomplete="current-password" placeholder="Password">
+  <button id="loginButton">LOGIN ↗</button>
+  <div class="status" id="loginStatus"></div>
+ </section>
+
+ <section id="libraryPanel" class="hidden">
+  <div class="panel">
+   <div class="panel-title">WELCOME, ADMIN</div>
+   <p class="subtitle">管理者としてログインしています。</p>
+   <button class="secondary" id="logoutButton">LOG OUT</button>
+  </div>
+
+  <div class="panel">
+   <div class="panel-title">ALL REGISTERED MEDIA</div>
+   <p class="subtitle">
+    登録済みの写真・動画を確認できます。<br>
+    タイトル・日付・カテゴリーが未設定の作品も表示されます。
+   </p>
+   <button id="reloadButton">RELOAD MEDIA</button>
+   <div class="status" id="listStatus"></div>
+   <div id="mediaList"></div>
+  </div>
+ </section>
+</main>
+
+<footer>2026 JIHOON AWARDS · UNOFFICIAL FAN PROJECT</footer>
+
+<script type="module">
+import { supabase } from "./supabase.js";
+
+const loginPanel=document.getElementById("loginPanel");
+const libraryPanel=document.getElementById("libraryPanel");
+const loginStatus=document.getElementById("loginStatus");
+const listStatus=document.getElementById("listStatus");
+const mediaList=document.getElementById("mediaList");
+
+function showMessage(element,message,isError=false){
+ element.textContent=message;
+ element.style.color=isError?"#ff8585":"#d5a6b4";
+}
+
+function getTitle(n){
+ const t=n.title_translations||{};
+ return t.ja||n.title||t.en||t.ko||t.zh||"タイトル未設定";
+}
+
+function makeMediaItem(n,categoryNames){
+ const row=document.createElement("div");
+ row.className="media-item";
+
+ let preview;
+
+ if(n.media_type==="photo"&&n.image_url){
+  preview=document.createElement("img");
+  preview.className="preview";
+  preview.src=n.image_url;
+  preview.alt=getTitle(n);
+  preview.loading="lazy";
+  preview.onerror=()=>{
+   const placeholder=document.createElement("div");
+   placeholder.className="placeholder";
+   placeholder.textContent="PHOTO";
+   preview.replaceWith(placeholder);
+  };
+ }else{
+  preview=document.createElement("div");
+  preview.className="placeholder";
+  preview.textContent=n.media_type==="video"?"VIDEO":"NO IMAGE";
+ }
+
+ const info=document.createElement("div");
+ info.className="media-info";
+
+ const title=document.createElement("div");
+ title.className="media-title";
+ title.textContent=getTitle(n);
+
+ const meta=document.createElement("div");
+ meta.className="media-meta";
+ meta.textContent=
+  (n.media_type||"").toUpperCase()+" · "+
+  (n.event_date||"日付未設定");
+
+ const categories=document.createElement("div");
+ categories.className="media-categories";
+ categories.textContent=
+  "CATEGORY · "+
+  (categoryNames.length?categoryNames.join(" / "):"カテゴリー未設定");
+
+ const state=document.createElement("div");
+ state.className="media-state "+(n.is_active?"active":"inactive");
+ state.textContent=n.is_active?"VISIBLE · 公開中":"HIDDEN · 非表示";
+
+ info.append(title,meta,categories,state);
+ row.append(preview,info);
+
+ return row;
+}
+
+async function loadMedia(){
+ const button=document.getElementById("reloadButton");
+ button.disabled=true;
+ mediaList.replaceChildren();
+ showMessage(listStatus,"LOADING MEDIA...");
+
+ try{
+  const {data:nomineesData,error:nomineesError}=await supabase
+   .from("nominees")
+   .select("id,title,title_translations,image_url,youtube_url,video_source,event_date,media_type,is_active")
+   .order("created_at",{ascending:false});
+
+  if(nomineesError)throw nomineesError;
+
+  const {data:links,error:linksError}=await supabase
+   .from("category_nominees")
+   .select("nominee_id,category_id");
+
+  if(linksError)throw linksError;
+
+  const {data:categoriesData,error:categoriesError}=await supabase
+   .from("categories")
+   .select("id,name");
+
+  if(categoriesError)throw categoriesError;
+
+  const categoryMap=new Map(
+   (categoriesData||[]).map(c=>[c.id,c.name])
+  );
+
+  const linksByNominee=new Map();
+
+  (links||[]).forEach(link=>{
+   if(!linksByNominee.has(link.nominee_id)){
+    linksByNominee.set(link.nominee_id,[]);
+   }
+
+   const name=categoryMap.get(link.category_id);
+   if(name&&!linksByNominee.get(link.nominee_id).includes(name)){
+    linksByNominee.get(link.nominee_id).push(name);
+   }
+  });
+
+  if(!nomineesData||nomineesData.length===0){
+   showMessage(listStatus,"NO MEDIA FOUND.");
+   return;
+  }
+
+  nomineesData.forEach(n=>{
+   const names=linksByNominee.get(n.id)||[];
+   mediaList.appendChild(makeMediaItem(n,names));
+  });
+
+  const photoCount=nomineesData.filter(n=>n.media_type==="photo").length;
+  const videoCount=nomineesData.filter(n=>n.media_type==="video").length;
+
+  showMessage(
+   listStatus,
+   "LOADED "+nomineesData.length+" ITEMS · "+
+   "PHOTO "+photoCount+" · VIDEO "+videoCount
+  );
+
+ }catch(error){
+  showMessage(listStatus,"MEDIA LOAD FAILED: "+error.message,true);
+ }finally{
+  button.disabled=false;
+ }
+}
+
+async function checkAdmin(){
+ const {data,error}=await supabase.rpc("is_admin");
+
+ if(error||data!==true){
+  await supabase.auth.signOut();
+  loginPanel.classList.remove("hidden");
+  libraryPanel.classList.add("hidden");
+  showMessage(loginStatus,"Admin permission could not be verified.",true);
+  return false;
+ }
+
+ loginPanel.classList.add("hidden");
+ libraryPanel.classList.remove("hidden");
+ await loadMedia();
+ return true;
+}
+
+document.getElementById("loginButton").addEventListener("click",async()=>{
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+
+ if(!email||!password){
+  showMessage(loginStatus,"Please enter your email and password.",true);
+  return;
+ }
+
+ const button=document.getElementById("loginButton");
+ button.disabled=true;
+ showMessage(loginStatus,"SIGNING IN...");
+
+ const {error}=await supabase.auth.signInWithPassword({email,password});
+
+ button.disabled=false;
+
+ if(error){
+  showMessage(loginStatus,error.message,true);
+  return;
+ }
+
+ await checkAdmin();
+});
+
+document.getElementById("logoutButton").addEventListener("click",async()=>{
+ await supabase.auth.signOut();
+ libraryPanel.classList.add("hidden");
+ loginPanel.classList.remove("hidden");
+ document.getElementById("password").value="";
+ mediaList.replaceChildren();
+ showMessage(loginStatus,"You have been logged out.");
+});
+
+document.getElementById("reloadButton").addEventListener("click",loadMedia);
+
+const {data:{session}}=await supabase.auth.getSession();
+if(session){
+ await checkAdmin();
+}
+</script>
+</body>
+</html>
