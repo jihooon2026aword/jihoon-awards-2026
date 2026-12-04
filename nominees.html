@@ -17,31 +17,16 @@ header{padding:24px 6%;border-bottom:1px solid #ffffff20;display:flex;justify-co
  font-size:11px;letter-spacing:3px;color:#c5a0a5;
  text-decoration:none;display:inline-block;
 }
-.language {
-  position: relative;
+.language{position:relative}
+.language select{
+ appearance:none;-webkit-appearance:none;
+ color:#eee;background:#151518;border:1px solid #77777d;
+ border-radius:3px;padding:10px 30px 10px 13px;
+ font-family:inherit;font-size:10px;letter-spacing:1px;cursor:pointer;
 }
-
-.language select {
-  appearance: none;
-  -webkit-appearance: none;
-  color: #eee;
-  background: #151518;
-  border: 1px solid #77777d;
-  border-radius: 3px;
-  padding: 10px 30px 10px 13px;
-  font-family: inherit;
-  font-size: 10px;
-  letter-spacing: 1px;
-  cursor: pointer;
-}
-
-.language::after {
-  content: "⌄";
-  position: absolute;
-  right: 12px;
-  top: 7px;
-  color: #aaa;
-  pointer-events: none;
+.language::after{
+ content:"⌄";position:absolute;right:12px;top:7px;
+ color:#aaa;pointer-events:none;
 }
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
@@ -70,6 +55,37 @@ h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2p
 .video-media .instagram-media{min-width:0!important;width:100%!important}
 .video-media .tiktok-embed{max-width:100%!important;min-width:0!important}
 .video-media video{width:100%;display:block}
+
+/* VIDEO THUMBNAIL */
+.video-thumbnail{
+ position:relative;width:100%;aspect-ratio:16/9;
+ overflow:hidden;background:#100e10;cursor:pointer;
+}
+.video-thumbnail img{
+ width:100%;height:100%;object-fit:cover;display:block;
+}
+.video-thumbnail::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(0deg,#0005,transparent 55%);
+ pointer-events:none;
+}
+.video-play-button{
+ position:absolute;left:50%;top:50%;
+ transform:translate(-50%,-50%);
+ width:68px;height:68px;border-radius:50%;
+ border:1px solid #ffffffbb;
+ background:#762d3ddd;color:white;
+ display:grid;place-items:center;
+ font-size:27px;padding-left:5px;
+ z-index:2;cursor:pointer;
+ box-shadow:0 0 25px #0008;
+}
+.video-thumbnail:hover .video-play-button{
+ background:#9c4658;transform:translate(-50%,-50%) scale(1.08);
+}
+.video-media .video-thumbnail + video{
+ width:100%;display:block;
+}
 .placeholder{height:100%;min-height:280px;display:grid;place-items:center;color:#75666a;font-size:12px;letter-spacing:2px}
 .video-link{display:block;color:#d7aab2;text-align:center;padding:18px;font-size:12px;letter-spacing:1px;text-decoration:none}
 .info{padding:17px}
@@ -83,42 +99,26 @@ button.secondary{background:transparent;border:1px solid #75515a}
 button:disabled{opacity:.4;cursor:not-allowed}
 #message{color:#d7aab2;font-size:12px;margin-top:20px;line-height:1.8}
 .empty{padding:55px 20px;text-align:center;border:1px solid #ffffff20;color:#aaa;line-height:2}
-
 .completion{
- display:none;
- text-align:center;
- padding:65px 20px;
+ display:none;text-align:center;padding:65px 20px;
  border:1px solid #65434a;
  background:linear-gradient(135deg,#211316,#100e10);
  margin-top:30px;
 }
-.completion h2{
- color:#e7a8b4;
- font-size:clamp(28px,6vw,42px);
- letter-spacing:3px;
-}
-.completion p{
- color:#c9b9bc;
- font-size:13px;
- line-height:2;
-}
+.completion h2{color:#e7a8b4;font-size:clamp(28px,6vw,42px);letter-spacing:3px}
+.completion p{color:#c9b9bc;font-size:13px;line-height:2}
 .completion a{
- display:inline-block;
- margin-top:25px;
- background:#762d3d;
- color:white;
- padding:16px 25px;
- text-decoration:none;
- font-size:11px;
- letter-spacing:2px;
+ display:inline-block;margin-top:25px;background:#762d3d;
+ color:white;padding:16px 25px;text-decoration:none;
+ font-size:11px;letter-spacing:2px;
 }
-
 @media(max-width:600px){
  main{padding-top:38px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .info{padding:12px}
  .name{font-size:14px}
  .media.video-media{min-height:220px;padding:6px}
+ .video-play-button{width:54px;height:54px;font-size:22px}
 }
 </style>
 </head>
@@ -126,14 +126,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 <header>
  <a href="index.html" class="brand">JIHOON AWARDS</a>
-<div class="language">
- <select id="language" aria-label="Language">
-  <option value="en">🌐 ENGLISH</option>
-  <option value="ja">🌐 日本語</option>
-  <option value="ko">🌐 한국어</option>
-  <option value="zh">🌐 中文</option>
- </select>
-</div>
+ <div class="language">
+  <select id="language" aria-label="Language">
+   <option value="en">🌐 ENGLISH</option>
+   <option value="ja">🌐 日本語</option>
+   <option value="ko">🌐 한국어</option>
+   <option value="zh">🌐 中文</option>
+  </select>
+ </div>
 </header>
 
 <main>
@@ -333,9 +333,7 @@ function translated(obj,lang,fallback=""){
  return obj?.[lang]||obj?.en||obj?.ja||fallback;
 }
 
-function wordsNow(){
- return words[currentLanguage];
-}
+function wordsNow(){return words[currentLanguage]}
 
 function updateCount(){
  const w=wordsNow();
@@ -344,13 +342,10 @@ function updateCount(){
   :`${selected.size}${w.selected}`;
 }
 
-function setMessage(text){
- message.textContent=text;
-}
+function setMessage(text){message.textContent=text}
 
 function showCompletion(key="success"){
  completionKey=key;
-
  document.getElementById("eyebrow").style.display="none";
  title.style.display="none";
  description.style.display="none";
@@ -360,7 +355,6 @@ function showCompletion(key="success"){
  grid.style.display="none";
  message.style.display="none";
  document.getElementById("pageFooter").style.display="none";
-
  completion.style.display="block";
  completionMessage.textContent=wordsNow()[completionKey];
  categoryReturn.textContent=wordsNow().backToCategories;
@@ -372,9 +366,7 @@ function saveDraft(){
   const saved=JSON.parse(localStorage.getItem("jihoonSelections")||"{}");
   saved[categoryId]=[...selected];
   localStorage.setItem("jihoonSelections",JSON.stringify(saved));
- }catch(error){
-  console.error("Draft save error:",error);
- }
+ }catch(error){console.error("Draft save error:",error)}
 }
 
 function clearDraft(){
@@ -382,27 +374,21 @@ function clearDraft(){
   const saved=JSON.parse(localStorage.getItem("jihoonSelections")||"{}");
   delete saved[categoryId];
   localStorage.setItem("jihoonSelections",JSON.stringify(saved));
- }catch(error){
-  console.error("Draft clear error:",error);
- }
+ }catch(error){console.error("Draft clear error:",error)}
 }
 
 function bytesToHex(bytes){
- return Array.from(bytes)
-  .map(byte=>byte.toString(16).padStart(2,"0"))
-  .join("");
+ return Array.from(bytes).map(byte=>byte.toString(16).padStart(2,"0")).join("");
 }
 
 async function getVoterTokenHash(){
  let token=localStorage.getItem("jihoonVoterToken");
-
  if(!token){
   const bytes=new Uint8Array(32);
   crypto.getRandomValues(bytes);
   token=bytesToHex(bytes);
   localStorage.setItem("jihoonVoterToken",token);
  }
-
  const encoded=new TextEncoder().encode(token);
  const digest=await crypto.subtle.digest("SHA-256",encoded);
  return bytesToHex(new Uint8Array(digest));
@@ -412,23 +398,16 @@ function loadScript(id,src){
  return new Promise((resolve,reject)=>{
   const existing=document.getElementById(id);
   if(existing){
-   if(existing.dataset.loaded==="yes"){
-    resolve();
-   }else{
+   if(existing.dataset.loaded==="yes"){resolve()}
+   else{
     existing.addEventListener("load",resolve,{once:true});
     existing.addEventListener("error",reject,{once:true});
    }
    return;
   }
-
   const script=document.createElement("script");
-  script.id=id;
-  script.src=src;
-  script.async=true;
-  script.onload=()=>{
-   script.dataset.loaded="yes";
-   resolve();
-  };
+  script.id=id;script.src=src;script.async=true;
+  script.onload=()=>{script.dataset.loaded="yes";resolve()};
   script.onerror=reject;
   document.body.appendChild(script);
  });
@@ -439,7 +418,6 @@ function youtubeEmbed(url){
  try{
   const parsed=new URL(url);
   let id="";
-
   if(parsed.hostname.includes("youtu.be")){
    id=parsed.pathname.slice(1).split("/")[0];
   }else if(parsed.hostname.includes("youtube.com")){
@@ -451,30 +429,23 @@ function youtubeEmbed(url){
     id=parsed.pathname.split("/shorts/")[1].split("/")[0];
    }
   }
-
   return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:"";
- }catch{
-  return "";
- }
+ }catch{return ""}
 }
 
 function safeUrl(url){
  try{
   const parsed=new URL(url);
   return ["https:","http:"].includes(parsed.protocol)?parsed.href:"";
- }catch{
-  return "";
- }
+ }catch{return ""}
 }
 
 function addOriginalLink(container,url){
  const safe=safeUrl(url);
  if(!safe)return;
-
  const link=document.createElement("a");
  link.className="video-link";
- link.href=safe;
- link.target="_blank";
+ link.href=safe;link.target="_blank";
  link.rel="noopener noreferrer";
  link.textContent=wordsNow().open;
  container.appendChild(link);
@@ -483,26 +454,17 @@ function addOriginalLink(container,url){
 async function renderX(container,url){
  const safe=safeUrl(url);
  if(!safe)return false;
-
  const parsed=new URL(safe);
  if(!/(^|\.)x\.com$|(^|\.)twitter\.com$/.test(parsed.hostname))return false;
-
  const quote=document.createElement("blockquote");
  quote.className="twitter-tweet";
-
  const link=document.createElement("a");
- link.href=safe;
- link.textContent="View this post on X";
- quote.appendChild(link);
- container.appendChild(quote);
-
+ link.href=safe;link.textContent="View this post on X";
+ quote.appendChild(link);container.appendChild(quote);
  try{
   await loadScript("x-widgets-script","https://platform.twitter.com/widgets.js");
   window.twttr?.widgets?.load?.(container);
- }catch(error){
-  console.error("X embed error:",error);
- }
-
+ }catch(error){console.error("X embed error:",error)}
  addOriginalLink(container,url);
  return true;
 }
@@ -510,24 +472,18 @@ async function renderX(container,url){
 async function renderInstagram(container,url){
  const safe=safeUrl(url);
  if(!safe)return false;
-
  const parsed=new URL(safe);
  if(!/(^|\.)instagram\.com$/.test(parsed.hostname))return false;
-
  const quote=document.createElement("blockquote");
  quote.className="instagram-media";
  quote.setAttribute("data-instgrm-permalink",safe);
  quote.setAttribute("data-instgrm-version","14");
  quote.style.width="100%";
  container.appendChild(quote);
-
  try{
   await loadScript("instagram-embed-script","https://www.instagram.com/embed.js");
   window.instgrm?.Embeds?.process?.();
- }catch(error){
-  console.error("Instagram embed error:",error);
- }
-
+ }catch(error){console.error("Instagram embed error:",error)}
  addOriginalLink(container,url);
  return true;
 }
@@ -535,54 +491,82 @@ async function renderInstagram(container,url){
 async function renderTikTok(container,url){
  const safe=safeUrl(url);
  if(!safe)return false;
-
  const parsed=new URL(safe);
  if(!/(^|\.)tiktok\.com$/.test(parsed.hostname))return false;
-
  const match=parsed.pathname.match(/\/video\/(\d+)/);
- if(!match){
-  addOriginalLink(container,url);
-  return true;
- }
-
+ if(!match){addOriginalLink(container,url);return true}
  const quote=document.createElement("blockquote");
  quote.className="tiktok-embed";
  quote.setAttribute("cite",safe);
  quote.setAttribute("data-video-id",match[1]);
  quote.appendChild(document.createElement("section"));
  container.appendChild(quote);
-
  try{
   await loadScript("tiktok-embed-script","https://www.tiktok.com/embed.js");
- }catch(error){
-  console.error("TikTok embed error:",error);
- }
-
+ }catch(error){console.error("TikTok embed error:",error)}
  addOriginalLink(container,url);
  return true;
 }
 
-function renderOtherVideo(container,url){
+/* UPLOADED VIDEO WITH CUSTOM THUMBNAIL */
+function renderOtherVideo(container,url,thumbnailUrl=""){
  const safe=safeUrl(url);
  if(!safe)return false;
 
- if(!/\.(mp4|webm|ogg)(\?.*)?$/i.test(safe)){
+ if(!/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(safe)){
   addOriginalLink(container,url);
   return true;
  }
 
- const video=document.createElement("video");
- video.src=safe;
- video.controls=true;
- video.playsInline=true;
- video.preload="metadata";
- container.appendChild(video);
+ function createVideo(){
+  const video=document.createElement("video");
+  video.src=safe;
+  video.controls=true;
+  video.playsInline=true;
+  video.preload="metadata";
+  if(thumbnailUrl)video.poster=thumbnailUrl;
+  return video;
+ }
+
+ if(thumbnailUrl){
+  const wrapper=document.createElement("div");
+  wrapper.className="video-thumbnail";
+
+  const image=document.createElement("img");
+  image.src=thumbnailUrl;
+  image.alt="Video thumbnail";
+  image.loading="lazy";
+
+  const playButton=document.createElement("button");
+  playButton.type="button";
+  playButton.className="video-play-button";
+  playButton.setAttribute("aria-label","Play video");
+  playButton.textContent="▶";
+
+  wrapper.append(image,playButton);
+  container.appendChild(wrapper);
+
+  playButton.addEventListener("click",async event=>{
+   event.stopPropagation();
+   const video=createVideo();
+   wrapper.replaceWith(video);
+   try{
+    await video.play();
+   }catch(error){
+    console.warn("Video playback requires a tap:",error);
+   }
+  });
+ }else{
+  container.appendChild(createVideo());
+ }
+
  return true;
 }
 
 async function renderVideo(container,n){
  const source=n.video_source||"youtube";
  const url=n.youtube_url;
+ const thumbnailUrl=n.description?.thumbnail_url||"";
 
  if(!url){
   const placeholder=document.createElement("div");
@@ -613,7 +597,7 @@ async function renderVideo(container,n){
  }else if(source==="tiktok"){
   success=await renderTikTok(container,url);
  }else if(source==="other"){
-  success=renderOtherVideo(container,url);
+  success=renderOtherVideo(container,url,thumbnailUrl);
  }
 
  if(!success){
@@ -627,27 +611,16 @@ async function renderVideo(container,n){
 
 function render(){
  const w=wordsNow();
-
  intro.textContent=w.intro;
  saveButton.textContent=alreadyVoted?w.voted:w.save;
  document.getElementById("backButton").textContent=w.back;
  saveButton.disabled=alreadyVoted||submitting;
 
  if(categoryData){
-  title.textContent=translated(
-   categoryData.translations,
-   currentLanguage,
-   categoryData.name
-  );
-
+  title.textContent=translated(categoryData.translations,currentLanguage,categoryData.name);
   categoryLabel.textContent=categoryData.name;
-
   const categoryDescription=descriptions[categoryData.name];
-  description.textContent=translated(
-   categoryDescription,
-   currentLanguage,
-   ""
-  );
+  description.textContent=translated(categoryDescription,currentLanguage,"");
  }
 
  grid.replaceChildren();
@@ -664,12 +637,9 @@ function render(){
  nominees.forEach(item=>{
   const n=item.nominees;
   if(!n)return;
-
   const isSelected=selected.has(n.id);
   const card=document.createElement("article");
-  card.className="card"+
-   (isSelected?" selected":"")+
-   (alreadyVoted?" locked":"");
+  card.className="card"+(isSelected?" selected":"")+(alreadyVoted?" locked":"");
 
   const media=document.createElement("div");
   media.className="media";
@@ -694,33 +664,22 @@ function render(){
 
   const info=document.createElement("div");
   info.className="info";
-
   const date=document.createElement("div");
   date.className="date";
   date.textContent=n.event_date||"2026";
-
   const name=document.createElement("div");
   name.className="name";
   name.textContent=translated(n.title_translations,currentLanguage,n.title);
-
   const choose=document.createElement("div");
   choose.className="choose";
-  choose.textContent=alreadyVoted
-   ?w.voted
-   :isSelected?"✓ "+w.selected:w.choose;
-
+  choose.textContent=alreadyVoted?w.voted:isSelected?"✓ "+w.selected:w.choose;
   info.append(date,name,choose);
   card.append(media,info);
 
   card.addEventListener("click",()=>{
    if(alreadyVoted||submitting)return;
-
-   if(selected.has(n.id)){
-    selected.delete(n.id);
-   }else{
-    selected.add(n.id);
-   }
-
+   if(selected.has(n.id)){selected.delete(n.id)}
+   else{selected.add(n.id)}
    saveDraft();
    setMessage("");
    render();
@@ -734,16 +693,13 @@ function render(){
 
 function translateVoteError(error){
  const raw=String(error?.message||"").toLowerCase();
-
  if(raw.includes("already")||raw.includes("duplicate")||raw.includes("unique")){
   return wordsNow().already;
  }
-
  if(raw.includes("not open")||raw.includes("closed")||
     raw.includes("voting period")||raw.includes("not started")){
   return wordsNow().unavailable;
  }
-
  return wordsNow().failed;
 }
 
@@ -765,13 +721,11 @@ async function load(){
    "get_category_vote_status",
    {p_voter_token_hash:voterTokenHash}
   );
-
   if(statusError)throw statusError;
 
   const statusRow=(statusData||[]).find(
    row=>String(row.category_id)===String(categoryId)
   );
-
   alreadyVoted=Boolean(statusRow?.has_voted);
 
   const {data:category,error:categoryError}=await supabase
@@ -779,18 +733,15 @@ async function load(){
    .select("id,name,translations")
    .eq("id",categoryId)
    .single();
-
   if(categoryError)throw categoryError;
-
   categoryData=category;
 
   const {data,error}=await supabase
    .from("category_nominees")
-   .select("display_order, nominees!inner(id,title,title_translations,image_url,youtube_url,video_source,event_date,media_type,is_active)")
+   .select("display_order, nominees!inner(id,title,title_translations,description,image_url,youtube_url,video_source,event_date,media_type,is_active)")
    .eq("category_id",categoryId)
    .eq("nominees.is_active",true)
    .order("display_order");
-
   if(error)throw error;
 
   nominees=(data||[]).sort((a,b)=>{
@@ -808,10 +759,7 @@ async function load(){
   }
 
   render();
-
-  if(alreadyVoted){
-   showCompletion("voted");
-  }
+  if(alreadyVoted)showCompletion("voted");
 
  }catch(error){
   console.error("Nominee load error:",error);
@@ -822,7 +770,6 @@ async function load(){
 
 async function submitVote(){
  if(submitting||alreadyVoted)return;
-
  if(selected.size===0){
   setMessage(wordsNow().select);
   return;
@@ -835,25 +782,21 @@ async function submitVote(){
 
  try{
   const nomineeIds=[...selected];
-
   const {error}=await supabase.rpc("submit_category_vote",{
    p_voter_token_hash:voterTokenHash,
    p_category_id:categoryId,
    p_nominee_ids:nomineeIds
   });
-
   if(error)throw error;
 
   alreadyVoted=true;
   selected.clear();
   clearDraft();
-
   render();
   showCompletion("success");
 
  }catch(error){
   console.error("Vote submission error:",error);
-
   const errorText=translateVoteError(error);
 
   if(errorText===wordsNow().already){
@@ -869,7 +812,6 @@ async function submitVote(){
  }finally{
   submitting=false;
   render();
-
   if(completion.style.display==="block"){
    completionMessage.textContent=wordsNow()[completionKey];
    categoryReturn.textContent=wordsNow().backToCategories;
