@@ -46,6 +46,8 @@ button.cancel{background:transparent;border-color:#777}
 .category-option input{flex-shrink:0}
 .edit-actions{display:flex;gap:9px;flex-wrap:wrap}
 .edit-actions button{flex:1;min-width:120px}
+.thumb-preview{display:block;width:150px;max-height:180px;object-fit:cover;margin-top:12px;border:1px solid #ffffff30}
+.thumb-note{font-size:11px;color:#aaa;line-height:1.7;margin-top:8px}
 .empty{color:#999;font-size:13px;padding:25px 0;text-align:center}
 footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-size:10px;letter-spacing:2px;border-top:1px solid #ffffff20}
 @media(max-width:550px){
@@ -93,7 +95,7 @@ footer{position:relative;text-align:center;padding:30px 15px;color:#777;font-siz
    <div class="panel-title">ALL REGISTERED MEDIA</div>
    <p class="subtitle">
     登録済みの写真・動画を確認・編集できます。<br>
-    EDITからタイトル・日付・カテゴリーを変更できます。
+    EDITからタイトル・日付・カテゴリー・動画サムネイルを変更できます。
    </p>
    <button id="reloadButton">RELOAD MEDIA</button>
    <div class="status" id="listStatus"></div>
@@ -125,6 +127,10 @@ function getTitle(n){
  return t.ja||n.title||t.en||t.ko||t.zh||"タイトル未設定";
 }
 
+function getThumbnailUrl(n){
+ return n.description?.thumbnail_url||"";
+}
+
 async function translateTitle(japanese){
  const languages=["en","ko","zh"];
  const translated={ja:japanese};
@@ -150,22 +156,60 @@ async function translateTitle(japanese){
  return translated;
 }
 
+function getExtension(file){
+ const name=file.name||"";
+ const dot=name.lastIndexOf(".");
+ return dot>=0?name.substring(dot+1).toLowerCase():"";
+}
+
+async function uploadThumbnail(file){
+ const extension=getExtension(file);
+ const allowed=["jpg","jpeg","png","webp","gif"];
+
+ if(!allowed.includes(extension)){
+  throw new Error("サムネイルはJPEG・PNG・WEBP・GIFにしてください。");
+ }
+
+ if(file.size>50*1024*1024){
+  throw new Error("サムネイル画像は50MB以下にしてください。");
+ }
+
+ const path="nominees/"+crypto.randomUUID()+"."+extension;
+
+ const {error}=await supabase.storage
+  .from("jihoon-media")
+  .upload(path,file,{
+   contentType:file.type,
+   upsert:false
+  });
+
+ if(error)throw error;
+
+ const {data}=supabase.storage
+  .from("jihoon-media")
+  .getPublicUrl(path);
+
+ return data.publicUrl;
+}
+
 function makeMediaItem(n,categoryNames,categoryIds){
  const row=document.createElement("div");
  row.className="media-item";
 
  let preview;
+ const thumbnailUrl=n.media_type==="video"?getThumbnailUrl(n):"";
 
- if(n.media_type==="photo"&&n.image_url){
+ if((n.media_type==="photo"&&n.image_url)||thumbnailUrl){
   preview=document.createElement("img");
   preview.className="preview";
-  preview.src=n.image_url;
+  preview.src=n.media_type==="photo"?n.image_url:thumbnailUrl;
   preview.alt=getTitle(n);
   preview.loading="lazy";
+
   preview.onerror=()=>{
    const placeholder=document.createElement("div");
    placeholder.className="placeholder";
-   placeholder.textContent="PHOTO";
+   placeholder.textContent=n.media_type==="video"?"VIDEO":"PHOTO";
    preview.replaceWith(placeholder);
   };
  }else{
@@ -262,6 +306,58 @@ function makeEditPanel(n,currentCategoryIds,row,editButton){
   categoryList.appendChild(label);
  });
 
+ let thumbnailFile=null;
+
+ if(n.media_type==="video"){
+  const thumbHeading=document.createElement("div");
+  thumbHeading.className="edit-heading";
+  thumbHeading.style.marginTop="25px";
+  thumbHeading.textContent="VIDEO THUMBNAIL";
+
+  const thumbDescription=document.createElement("p");
+  thumbDescription.className="thumb-note";
+  thumbDescription.textContent="動画のサムネイルに使用する画像を選択できます。新しい画像を選ばなければ、現在の画像が維持されます。";
+
+  const thumbInput=document.createElement("input");
+  thumbInput.type="file";
+  thumbInput.accept="image/jpeg,image/png,image/webp,image/gif";
+
+  const thumbPreview=document.createElement("img");
+  thumbPreview.className="thumb-preview";
+  thumbPreview.alt="Thumbnail preview";
+
+  const currentThumbnail=getThumbnailUrl(n);
+
+  if(currentThumbnail){
+   thumbPreview.src=currentThumbnail;
+  }else{
+   thumbPreview.classList.add("hidden");
+  }
+
+  thumbInput.addEventListener("change",()=>{
+   const file=thumbInput.files?.[0]||null;
+   thumbnailFile=file;
+
+   if(file){
+    const localUrl=URL.createObjectURL(file);
+    thumbPreview.src=localUrl;
+    thumbPreview.classList.remove("hidden");
+   }else if(currentThumbnail){
+    thumbPreview.src=currentThumbnail;
+    thumbPreview.classList.remove("hidden");
+   }else{
+    thumbPreview.classList.add("hidden");
+   }
+  });
+
+  panel.append(
+   thumbHeading,
+   thumbDescription,
+   thumbInput,
+   thumbPreview
+  );
+ }
+
  const status=document.createElement("div");
  status.className="status";
 
@@ -304,13 +400,30 @@ function makeEditPanel(n,currentCategoryIds,row,editButton){
 
    const translations=await translateTitle(japanese);
 
-   showMessage(status,"タイトルを保存しています...");
+   let thumbnailUrl=getThumbnailUrl(n);
+
+   if(thumbnailFile){
+    showMessage(status,"サムネイル画像をアップロードしています...");
+    thumbnailUrl=await uploadThumbnail(thumbnailFile);
+   }
+
+   showMessage(status,"タイトルと情報を保存しています...");
+
+   const updatedDescription={
+    ...(n.description&&typeof n.description==="object"?n.description:{}),
+    text:n.description?.text||""
+   };
+
+   if(n.media_type==="video"&&thumbnailUrl){
+    updatedDescription.thumbnail_url=thumbnailUrl;
+   }
 
    const {error:updateError}=await supabase.from("nominees")
     .update({
      title:japanese,
      title_translations:translations,
-     event_date:date
+     event_date:date,
+     description:updatedDescription
     })
     .eq("id",n.id);
 
@@ -393,7 +506,7 @@ async function loadMedia(){
  try{
   const {data:nomineesData,error:nomineesError}=await supabase
    .from("nominees")
-   .select("id,title,title_translations,image_url,youtube_url,video_source,event_date,media_type,is_active,created_at")
+   .select("id,title,title_translations,description,image_url,youtube_url,video_source,event_date,media_type,is_active,created_at")
    .order("created_at",{ascending:false});
 
   if(nomineesError)throw nomineesError;
@@ -411,7 +524,11 @@ async function loadMedia(){
 
   if(categoriesError)throw categoriesError;
 
-  categoriesCache=categoriesData||[];
+  categoriesCache=[
+   ...new Map(
+    (categoriesData||[]).map(c=>[c.id,c])
+   ).values()
+  ];
 
   const categoryMap=new Map(
    categoriesCache.map(c=>[c.id,c.name])
