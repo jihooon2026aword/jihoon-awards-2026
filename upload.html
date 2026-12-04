@@ -57,6 +57,7 @@ h2{font-size:16px;letter-spacing:1px}
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="panel">
 <h2>PHOTO UPLOAD</h2>
 <p class="small">写真を複数枚まとめて選択できます。JPEG・PNG・WEBP・GIF対応。</p>
@@ -69,6 +70,12 @@ h2{font-size:16px;letter-spacing:1px}
 <p class="small">端末から動画を直接選択できます。MP4・MOV・WEBM対応。</p>
 <label>動画を選択</label>
 <input id="videos" type="file" accept="video/mp4,video/quicktime,video/webm" multiple>
+
+<label>動画のサムネイル画像を選択</label>
+<input id="thumbnails" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
+<p class="small">
+動画1本につき画像1枚を選択してください。複数の場合は動画と画像を同じ順番で選択してください。JPEG・PNG・WEBP・GIF対応。
+</p>
 </div>
 
 <div class="panel">
@@ -198,7 +205,6 @@ async function loadCategories(){
   return;
  }
 
- // IDを使ってカテゴリーの重複を除去
  const uniqueCategories=[
   ...new Map(
    (data||[]).map(category=>[category.id,category])
@@ -278,10 +284,10 @@ function validateFile(file,type){
 
  const ext=getExtension(file);
 
- if(type==="photo"){
+ if(type==="photo"||type==="thumbnail"){
   const allowed=["jpg","jpeg","png","webp","gif"];
   if(!allowed.includes(ext)){
-   return "対応していない写真形式です";
+   return "対応していない画像形式です";
   }
  }else{
   const allowed=["mp4","mov","webm"];
@@ -293,31 +299,45 @@ function validateFile(file,type){
  return "";
 }
 
-async function saveOne(file,type,title,translations,date,categoryIds){
+async function uploadToStorage(file){
  const extension=getExtension(file);
  const path="nominees/"+crypto.randomUUID()+"."+extension;
 
- const {error:storageError}=await supabase.storage
+ const {error}=await supabase.storage
   .from("jihoon-media")
   .upload(path,file,{
    contentType:file.type,
    upsert:false
   });
 
- if(storageError){
-  throw new Error(file.name+" のアップロード失敗："+storageError.message);
+ if(error){
+  throw new Error(file.name+" のアップロード失敗："+error.message);
  }
 
- const {data:publicData}=supabase.storage
+ const {data}=supabase.storage
   .from("jihoon-media")
   .getPublicUrl(path);
 
- const mediaUrl=publicData.publicUrl;
+ return data.publicUrl;
+}
+
+async function saveOne(file,type,title,translations,date,categoryIds,thumbnailFile){
+ let mediaUrl;
+ let thumbnailUrl=null;
+
+ if(type==="video"&&thumbnailFile){
+  thumbnailUrl=await uploadToStorage(thumbnailFile);
+ }
+
+ mediaUrl=await uploadToStorage(file);
 
  const nominee={
   title:title||"タイトル未設定",
   title_translations:translations,
-  description:{text:""},
+  description:{
+   text:"",
+   ...(thumbnailUrl?{thumbnail_url:thumbnailUrl}:{})
+  },
   image_url:type==="photo"?mediaUrl:null,
   youtube_url:type==="video"?mediaUrl:null,
   video_source:type==="video"?"other":null,
@@ -365,13 +385,29 @@ window.uploadFiles=async function(){
   document.getElementById("videos").files
  );
 
+ const thumbnails=Array.from(
+  document.getElementById("thumbnails").files
+ );
+
  const files=[
-  ...photos.map(file=>({file,type:"photo"})),
-  ...videos.map(file=>({file,type:"video"}))
+  ...photos.map(file=>({file,type:"photo",thumbnail:null})),
+  ...videos.map((file,index)=>({
+   file,
+   type:"video",
+   thumbnail:thumbnails[index]||null
+  }))
  ];
 
  if(!files.length){
   status.textContent="写真または動画を選択してください。";
+  return;
+ }
+
+ if(videos.length!==thumbnails.length){
+  status.textContent=
+   "動画とサムネイル画像の数が一致していません。\n"+
+   "動画："+videos.length+"本\n"+
+   "サムネイル："+thumbnails.length+"枚";
   return;
  }
 
@@ -381,6 +417,14 @@ window.uploadFiles=async function(){
   if(problem){
    status.textContent=item.file.name+"："+problem;
    return;
+  }
+
+  if(item.thumbnail){
+   const thumbProblem=validateFile(item.thumbnail,"thumbnail");
+   if(thumbProblem){
+    status.textContent=item.thumbnail.name+"："+thumbProblem;
+    return;
+   }
   }
  }
 
@@ -422,7 +466,8 @@ window.uploadFiles=async function(){
     title,
     translations,
     date,
-    categoryIds
+    categoryIds,
+    item.thumbnail
    );
 
    success++;
@@ -440,11 +485,11 @@ window.uploadFiles=async function(){
 
  document.getElementById("photos").value="";
  document.getElementById("videos").value="";
+ document.getElementById("thumbnails").value="";
 
  uploadBtn.disabled=false;
 };
 
-// 認証状態の変化を1か所で処理
 supabase.auth.onAuthStateChange((event,session)=>{
  setTimeout(()=>{
   if(event==="SIGNED_OUT"){
