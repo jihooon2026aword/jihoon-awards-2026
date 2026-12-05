@@ -13,28 +13,20 @@ body{
  background-image:radial-gradient(ellipse at 50% 0%,#32131c 0%,transparent 55%);
 }
 header{padding:24px 6%;border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center}
-.brand{
- font-size:11px;letter-spacing:3px;color:#c5a0a5;
- text-decoration:none;display:inline-block;
-}
+.brand{font-size:11px;letter-spacing:3px;color:#c5a0a5;text-decoration:none;display:inline-block}
 .language{position:relative}
 .language select{
- appearance:none;-webkit-appearance:none;
- color:#eee;background:#151518;border:1px solid #77777d;
- border-radius:3px;padding:10px 30px 10px 13px;
+ appearance:none;-webkit-appearance:none;color:#eee;background:#151518;
+ border:1px solid #77777d;border-radius:3px;padding:10px 30px 10px 13px;
  font-family:inherit;font-size:10px;letter-spacing:1px;cursor:pointer;
 }
-.language::after{
- content:"⌄";position:absolute;right:12px;top:7px;
- color:#aaa;pointer-events:none;
-}
+.language::after{content:"⌄";position:absolute;right:12px;top:7px;color:#aaa;pointer-events:none}
 main{max-width:1100px;margin:auto;padding:55px 6% 90px}
 .eyebrow{color:#b88b93;letter-spacing:4px;font-size:11px}
 h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2px}
 .category-description{
  color:#e2c4c9;font-size:14px;line-height:1.9;white-space:pre-line;
- margin-top:22px;padding:17px 20px;
- border-left:2px solid #9c4658;
+ margin-top:22px;padding:17px 20px;border-left:2px solid #9c4658;
  background:linear-gradient(90deg,#762d3d22,transparent);
 }
 .intro{color:#a99a9d;font-size:11px;line-height:1.9;white-space:pre-line;margin-top:15px}
@@ -55,37 +47,24 @@ h1{font-size:clamp(36px,8vw,76px);line-height:1;margin:18px 0;letter-spacing:-2p
 .video-media .instagram-media{min-width:0!important;width:100%!important}
 .video-media .tiktok-embed{max-width:100%!important;min-width:0!important}
 .video-media video{width:100%;display:block}
-
-/* VIDEO THUMBNAIL */
 .video-thumbnail{
- position:relative;width:100%;aspect-ratio:16/9;
- overflow:hidden;background:#100e10;cursor:pointer;
+ position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;
+ background:#100e10;cursor:pointer;
 }
-.video-thumbnail img{
- width:100%;height:100%;object-fit:cover;display:block;
-}
+.video-thumbnail img{width:100%;height:100%;object-fit:cover;display:block}
 .video-thumbnail::after{
  content:"";position:absolute;inset:0;
- background:linear-gradient(0deg,#0005,transparent 55%);
- pointer-events:none;
+ background:linear-gradient(0deg,#0005,transparent 55%);pointer-events:none;
 }
 .video-play-button{
- position:absolute;left:50%;top:50%;
- transform:translate(-50%,-50%);
- width:68px;height:68px;border-radius:50%;
- border:1px solid #ffffffbb;
- background:#762d3ddd;color:white;
- display:grid;place-items:center;
- font-size:27px;padding-left:5px;
- z-index:2;cursor:pointer;
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ width:68px;height:68px;border-radius:50%;border:1px solid #ffffffbb;
+ background:#762d3ddd;color:white;display:grid;place-items:center;
+ font-size:27px;padding-left:5px;z-index:2;cursor:pointer;
  box-shadow:0 0 25px #0008;
 }
-.video-thumbnail:hover .video-play-button{
- background:#9c4658;transform:translate(-50%,-50%) scale(1.08);
-}
-.video-media .video-thumbnail + video{
- width:100%;display:block;
-}
+.video-thumbnail:hover .video-play-button{background:#9c4658;transform:translate(-50%,-50%) scale(1.08)}
+.video-media .video-thumbnail + video{width:100%;display:block}
 .placeholder{height:100%;min-height:280px;display:grid;place-items:center;color:#75666a;font-size:12px;letter-spacing:2px}
 .video-link{display:block;color:#d7aab2;text-align:center;padding:18px;font-size:12px;letter-spacing:1px;text-decoration:none}
 .info{padding:17px}
@@ -100,7 +79,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 #message{color:#d7aab2;font-size:12px;margin-top:20px;line-height:1.8}
 .empty{padding:55px 20px;text-align:center;border:1px solid #ffffff20;color:#aaa;line-height:2}
 .completion{
- display:none;text-align:center;padding:65px 20px;
+ display:none;text-align:center;padding:45px 20px;
  border:1px solid #65434a;
  background:linear-gradient(135deg,#211316,#100e10);
  margin-top:30px;
@@ -112,6 +91,45 @@ button:disabled{opacity:.4;cursor:not-allowed}
  color:white;padding:16px 25px;text-decoration:none;
  font-size:11px;letter-spacing:2px;
 }
+
+/* CATEGORY TOP 3 */
+.top-three{margin:35px auto 0;text-align:left}
+.top-three-heading{
+ text-align:center;color:#d8aab3;font-size:15px;
+ letter-spacing:3px;margin-bottom:25px;
+}
+.top-three-grid{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
+}
+.top-three-card{
+ min-width:0;background:#151313;border:1px solid #ffffff20;
+}
+.top-three-media{
+ width:100%;aspect-ratio:4/5;background:#211c1d;
+ overflow:hidden;position:relative;
+}
+.top-three-media img{
+ width:100%;height:100%;object-fit:cover;display:block;
+}
+.top-three-media.video-ranking{aspect-ratio:16/9}
+.top-three-media iframe,.top-three-media video{
+ width:100%;height:100%;border:0;display:block;
+}
+.top-three-media video{object-fit:contain;background:#000}
+.top-three-media .video-thumbnail{height:100%;aspect-ratio:unset}
+.top-three-rank{
+ color:#d7aab2;font-size:12px;letter-spacing:2px;
+ text-align:center;margin-top:14px;font-weight:bold;
+}
+.top-three-name{
+ color:#f3f0ed;font-size:13px;font-weight:bold;
+ text-align:center;padding:9px 6px 16px;line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.top-three-status{
+ text-align:center;color:#a99a9d;font-size:12px;
+ line-height:1.9;padding:25px 5px;
+}
 @media(max-width:600px){
  main{padding-top:38px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -119,6 +137,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
  .name{font-size:14px}
  .media.video-media{min-height:220px;padding:6px}
  .video-play-button{width:54px;height:54px;font-size:22px}
+ .completion{padding:35px 12px}
+ .top-three-grid{gap:7px}
+ .top-three-rank{font-size:10px;letter-spacing:1px}
+ .top-three-name{font-size:11px;padding:7px 3px 12px}
 }
 </style>
 </head>
@@ -152,6 +174,13 @@ button:disabled{opacity:.4;cursor:not-allowed}
  <div class="completion" id="completion">
   <h2>VOTE COMPLETED!</h2>
   <p id="completionMessage"></p>
+
+  <section class="top-three" id="topThree">
+   <div class="top-three-heading" id="topThreeHeading">CATEGORY TOP 3</div>
+   <div class="top-three-grid" id="topThreeGrid"></div>
+   <div class="top-three-status" id="topThreeStatus"></div>
+  </section>
+
   <a href="vote.html" id="categoryReturn">BACK TO CATEGORIES</a>
  </div>
 
@@ -176,6 +205,9 @@ const saveButton=document.getElementById("saveButton");
 const completion=document.getElementById("completion");
 const completionMessage=document.getElementById("completionMessage");
 const categoryReturn=document.getElementById("categoryReturn");
+const topThreeGrid=document.getElementById("topThreeGrid");
+const topThreeHeading=document.getElementById("topThreeHeading");
+const topThreeStatus=document.getElementById("topThreeStatus");
 
 const categoryId=new URLSearchParams(location.search).get("category");
 
@@ -263,11 +295,13 @@ const words={
   voted:"You have already voted in this category.",
   success:"Your vote has been submitted successfully!",
   select:"Please select at least one nominee.",
-  sending:"SUBMITTING...",
-  already:"You have already voted in this category.",
+  sending:"SUBMITTING...",already:"You have already voted in this category.",
   unavailable:"Voting is currently unavailable. Please check the voting period.",
   failed:"Your vote could not be submitted. Please try again.",
-  backToCategories:"BACK TO CATEGORIES"
+  backToCategories:"BACK TO CATEGORIES",
+  topThree:"CATEGORY TOP 3",loadingRanking:"Loading the latest ranking...",
+  noRanking:"The ranking is not available yet.",
+  rankingError:"Unable to load the ranking."
  },
  ja:{
   intro:"各カテゴリーへの投票は1回限りです。1回の投票で複数の候補者を選択できます。\n掲載している写真・動画は、SNS上で公開されている投稿から選定しています。\nDMで個別に送っていただいた写真・動画は掲載していません。",
@@ -275,13 +309,14 @@ const words={
   back:"戻る",empty:"このカテゴリーにはまだ候補が登録されていません。",
   error:"候補を読み込めませんでした。",open:"元の投稿を開く",
   voted:"このカテゴリーには投票済みです。",
-  success:"投票が完了しました！",
-  select:"候補を1つ以上選択してください。",
-  sending:"投票を送信中...",
-  already:"このカテゴリーには投票済みです。",
+  success:"投票が完了しました！",select:"候補を1つ以上選択してください。",
+  sending:"投票を送信中...",already:"このカテゴリーには投票済みです。",
   unavailable:"現在投票できません。投票期間を確認してください。",
   failed:"投票を送信できませんでした。もう一度お試しください。",
-  backToCategories:"カテゴリー一覧に戻る"
+  backToCategories:"カテゴリー一覧に戻る",
+  topThree:"このカテゴリーのTOP 3",loadingRanking:"最新ランキングを読み込み中...",
+  noRanking:"現在、ランキングはまだありません。",
+  rankingError:"ランキングを読み込めませんでした。"
  },
  ko:{
   intro:"각 카테고리당 투표는 1회만 가능합니다. 한 번의 투표에서 여러 후보를 선택할 수 있습니다.\n사진과 영상은 SNS에 공개된 게시물에서 선정했습니다.\nDM으로 개별적으로 보내주신 사진과 영상은 포함하지 않았습니다.",
@@ -289,13 +324,14 @@ const words={
   back:"뒤로",empty:"아직 이 카테고리에 등록된 후보가 없습니다.",
   error:"후보를 불러오지 못했습니다.",open:"원본 게시물 보기",
   voted:"이 카테고리에는 이미 투표했습니다.",
-  success:"투표가 완료되었습니다!",
-  select:"후보를 하나 이상 선택해 주세요.",
-  sending:"투표 전송 중...",
-  already:"이 카테고리에는 이미 투표했습니다.",
+  success:"투표가 완료되었습니다!",select:"후보를 하나 이상 선택해 주세요.",
+  sending:"투표 전송 중...",already:"이 카테고리에는 이미 투표했습니다.",
   unavailable:"현재 투표할 수 없습니다. 투표 기간을 확인해 주세요.",
   failed:"투표를 전송하지 못했습니다. 다시 시도해 주세요.",
-  backToCategories:"카테고리 목록으로 돌아가기"
+  backToCategories:"카테고리 목록으로 돌아가기",
+  topThree:"이 카테고리 TOP 3",loadingRanking:"최신 순위를 불러오는 중...",
+  noRanking:"아직 순위가 없습니다.",
+  rankingError:"순위를 불러오지 못했습니다."
  },
  zh:{
   intro:"每个类别只能投票一次。每次投票可以选择多位候选人。\n照片和视频均选自社交媒体上公开发布的内容。\n不收录通过私信单独发送的照片和视频。",
@@ -303,17 +339,19 @@ const words={
   back:"返回",empty:"此类别暂时还没有提名。",
   error:"无法加载候选项目。",open:"打开原始帖子",
   voted:"你已经为此类别投过票。",
-  success:"投票成功！",
-  select:"请至少选择一位候选人。",
-  sending:"正在提交投票...",
-  already:"你已经为此类别投过票。",
+  success:"投票成功！",select:"请至少选择一位候选人。",
+  sending:"正在提交投票...",already:"你已经为此类别投过票。",
   unavailable:"目前无法投票，请确认投票时间。",
   failed:"投票提交失败，请重试。",
-  backToCategories:"返回类别列表"
+  backToCategories:"返回类别列表",
+  topThree:"本类别 TOP 3",loadingRanking:"正在加载最新排名...",
+  noRanking:"目前还没有排名。",
+  rankingError:"无法加载排名。"
  }
 };
 
-/* LANGUAGE PERSISTENCE */
+/* LANGUAGE */
+let currentLanguage="en";
 function loadSavedLanguage(){
  const savedLanguage=localStorage.getItem("jihoonLanguage");
  currentLanguage=words[savedLanguage]?savedLanguage:"en";
@@ -322,17 +360,16 @@ function loadSavedLanguage(){
 
 let nominees=[];
 let selected=new Set();
-let currentLanguage="en";
 let categoryData=null;
 let voterTokenHash=null;
 let alreadyVoted=false;
 let submitting=false;
 let completionKey="success";
+let topThreeResults=[];
 
 function translated(obj,lang,fallback=""){
  return obj?.[lang]||obj?.en||obj?.ja||fallback;
 }
-
 function wordsNow(){return words[currentLanguage]}
 
 function updateCount(){
@@ -341,7 +378,6 @@ function updateCount(){
   ?`${selected.size} ${w.selected}`
   :`${selected.size}${w.selected}`;
 }
-
 function setMessage(text){message.textContent=text}
 
 function showCompletion(key="success"){
@@ -358,6 +394,8 @@ function showCompletion(key="success"){
  completion.style.display="block";
  completionMessage.textContent=wordsNow()[completionKey];
  categoryReturn.textContent=wordsNow().backToCategories;
+ topThreeHeading.textContent=wordsNow().topThree;
+ loadTopThree();
 }
 
 function saveDraft(){
@@ -368,7 +406,6 @@ function saveDraft(){
   localStorage.setItem("jihoonSelections",JSON.stringify(saved));
  }catch(error){console.error("Draft save error:",error)}
 }
-
 function clearDraft(){
  try{
   const saved=JSON.parse(localStorage.getItem("jihoonSelections")||"{}");
@@ -376,11 +413,9 @@ function clearDraft(){
   localStorage.setItem("jihoonSelections",JSON.stringify(saved));
  }catch(error){console.error("Draft clear error:",error)}
 }
-
 function bytesToHex(bytes){
  return Array.from(bytes).map(byte=>byte.toString(16).padStart(2,"0")).join("");
 }
-
 async function getVoterTokenHash(){
  let token=localStorage.getItem("jihoonVoterToken");
  if(!token){
@@ -422,24 +457,18 @@ function youtubeEmbed(url){
    id=parsed.pathname.slice(1).split("/")[0];
   }else if(parsed.hostname.includes("youtube.com")){
    id=parsed.searchParams.get("v")||"";
-   if(!id&&parsed.pathname.includes("/embed/")){
-    id=parsed.pathname.split("/embed/")[1].split("/")[0];
-   }
-   if(!id&&parsed.pathname.includes("/shorts/")){
-    id=parsed.pathname.split("/shorts/")[1].split("/")[0];
-   }
+   if(!id&&parsed.pathname.includes("/embed/"))id=parsed.pathname.split("/embed/")[1].split("/")[0];
+   if(!id&&parsed.pathname.includes("/shorts/"))id=parsed.pathname.split("/shorts/")[1].split("/")[0];
   }
   return id?`https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}`:"";
  }catch{return ""}
 }
-
 function safeUrl(url){
  try{
   const parsed=new URL(url);
   return ["https:","http:"].includes(parsed.protocol)?parsed.href:"";
  }catch{return ""}
 }
-
 function addOriginalLink(container,url){
  const safe=safeUrl(url);
  if(!safe)return;
@@ -468,7 +497,6 @@ async function renderX(container,url){
  addOriginalLink(container,url);
  return true;
 }
-
 async function renderInstagram(container,url){
  const safe=safeUrl(url);
  if(!safe)return false;
@@ -487,7 +515,6 @@ async function renderInstagram(container,url){
  addOriginalLink(container,url);
  return true;
 }
-
 async function renderTikTok(container,url){
  const safe=safeUrl(url);
  if(!safe)return false;
@@ -501,65 +528,44 @@ async function renderTikTok(container,url){
  quote.setAttribute("data-video-id",match[1]);
  quote.appendChild(document.createElement("section"));
  container.appendChild(quote);
- try{
-  await loadScript("tiktok-embed-script","https://www.tiktok.com/embed.js");
- }catch(error){console.error("TikTok embed error:",error)}
+ try{await loadScript("tiktok-embed-script","https://www.tiktok.com/embed.js")}
+ catch(error){console.error("TikTok embed error:",error)}
  addOriginalLink(container,url);
  return true;
 }
 
-/* UPLOADED VIDEO WITH CUSTOM THUMBNAIL */
 function renderOtherVideo(container,url,thumbnailUrl=""){
  const safe=safeUrl(url);
  if(!safe)return false;
-
  if(!/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(safe)){
   addOriginalLink(container,url);
   return true;
  }
-
  function createVideo(){
   const video=document.createElement("video");
-  video.src=safe;
-  video.controls=true;
-  video.playsInline=true;
-  video.preload="metadata";
+  video.src=safe;video.controls=true;video.playsInline=true;video.preload="metadata";
   if(thumbnailUrl)video.poster=thumbnailUrl;
   return video;
  }
-
  if(thumbnailUrl){
   const wrapper=document.createElement("div");
   wrapper.className="video-thumbnail";
-
   const image=document.createElement("img");
-  image.src=thumbnailUrl;
-  image.alt="Video thumbnail";
-  image.loading="lazy";
-
+  image.src=thumbnailUrl;image.alt="Video thumbnail";image.loading="lazy";
   const playButton=document.createElement("button");
-  playButton.type="button";
-  playButton.className="video-play-button";
-  playButton.setAttribute("aria-label","Play video");
-  playButton.textContent="▶";
-
-  wrapper.append(image,playButton);
-  container.appendChild(wrapper);
-
+  playButton.type="button";playButton.className="video-play-button";
+  playButton.setAttribute("aria-label","Play video");playButton.textContent="▶";
+  wrapper.append(image,playButton);container.appendChild(wrapper);
   playButton.addEventListener("click",async event=>{
    event.stopPropagation();
    const video=createVideo();
    wrapper.replaceWith(video);
-   try{
-    await video.play();
-   }catch(error){
-    console.warn("Video playback requires a tap:",error);
-   }
+   try{await video.play()}
+   catch(error){console.warn("Video playback requires a tap:",error)}
   });
  }else{
   container.appendChild(createVideo());
  }
-
  return true;
 }
 
@@ -567,46 +573,180 @@ async function renderVideo(container,n){
  const source=n.video_source||"youtube";
  const url=n.youtube_url;
  const thumbnailUrl=n.description?.thumbnail_url||"";
-
  if(!url){
   const placeholder=document.createElement("div");
-  placeholder.className="placeholder";
-  placeholder.textContent="VIDEO";
-  container.appendChild(placeholder);
-  return;
+  placeholder.className="placeholder";placeholder.textContent="VIDEO";
+  container.appendChild(placeholder);return;
  }
-
  let success=false;
-
  if(source==="youtube"){
   const embed=youtubeEmbed(url);
   if(embed){
    const iframe=document.createElement("iframe");
-   iframe.src=embed;
-   iframe.title="Jihoon nominee video";
-   iframe.loading="lazy";
+   iframe.src=embed;iframe.title="Jihoon nominee video";iframe.loading="lazy";
    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-   iframe.allowFullscreen=true;
-   container.appendChild(iframe);
-   success=true;
+   iframe.allowFullscreen=true;container.appendChild(iframe);success=true;
   }
- }else if(source==="x"){
-  success=await renderX(container,url);
- }else if(source==="instagram"){
-  success=await renderInstagram(container,url);
- }else if(source==="tiktok"){
-  success=await renderTikTok(container,url);
- }else if(source==="other"){
-  success=renderOtherVideo(container,url,thumbnailUrl);
- }
-
+ }else if(source==="x"){success=await renderX(container,url)}
+ else if(source==="instagram"){success=await renderInstagram(container,url)}
+ else if(source==="tiktok"){success=await renderTikTok(container,url)}
+ else if(source==="other"){success=renderOtherVideo(container,url,thumbnailUrl)}
  if(!success){
   const placeholder=document.createElement("div");
-  placeholder.className="placeholder";
-  placeholder.textContent="VIDEO";
-  container.appendChild(placeholder);
-  addOriginalLink(container,url);
+  placeholder.className="placeholder";placeholder.textContent="VIDEO";
+  container.appendChild(placeholder);addOriginalLink(container,url);
  }
+}
+
+/* TOP 3 VIDEO THUMBNAIL */
+function makePlayThumbnail(container,thumbnailUrl,onPlay){
+ const wrapper=document.createElement("div");
+ wrapper.className="video-thumbnail";
+ const image=document.createElement("img");
+ image.src=thumbnailUrl||"";
+ image.alt="Video thumbnail";
+ image.loading="lazy";
+ if(!thumbnailUrl){
+  image.style.display="none";
+  wrapper.style.background="linear-gradient(135deg,#32131c,#100e10)";
+  const label=document.createElement("div");
+  label.className="placeholder";
+  label.textContent="VIDEO";
+  wrapper.appendChild(label);
+ }else{
+  wrapper.appendChild(image);
+ }
+ const playButton=document.createElement("button");
+ playButton.type="button";
+ playButton.className="video-play-button";
+ playButton.setAttribute("aria-label","Play video");
+ playButton.textContent="▶";
+ wrapper.appendChild(playButton);
+ container.appendChild(wrapper);
+ playButton.addEventListener("click",event=>{
+  event.stopPropagation();
+  wrapper.remove();
+  onPlay();
+ });
+}
+
+function renderRankingMedia(container,n){
+ if(n.media_type!=="video"){
+  if(n.image_url){
+   const image=document.createElement("img");
+   image.src=n.image_url;
+   image.alt=translated(n.title_translations,currentLanguage,n.title);
+   image.loading="lazy";
+   container.appendChild(image);
+  }else{
+   const placeholder=document.createElement("div");
+   placeholder.className="placeholder";placeholder.textContent="JIHOON";
+   container.appendChild(placeholder);
+  }
+  return;
+ }
+
+ container.classList.add("video-ranking");
+ const source=n.video_source||"youtube";
+ const url=n.youtube_url||"";
+ const customThumbnail=n.description?.thumbnail_url||n.image_url||"";
+ let thumbnail=customThumbnail;
+
+ if(source==="youtube"){
+  const embed=youtubeEmbed(url);
+  const match=embed.match(/\/embed\/([^?]+)/);
+  if(match)thumbnail=`https://img.youtube.com/vi/${match[1]}/hqdefault.jpg`;
+ }
+
+ makePlayThumbnail(container,thumbnail,()=>{
+  if(source==="youtube"){
+   const embed=youtubeEmbed(url);
+   if(embed){
+    const iframe=document.createElement("iframe");
+    iframe.src=embed+"?autoplay=1";
+    iframe.title="Jihoon ranking video";
+    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen=true;
+    container.appendChild(iframe);
+   }else{
+    addOriginalLink(container,url);
+   }
+  }else if(source==="other"){
+   renderOtherVideo(container,url,"");
+  }else{
+   renderVideo(container,n);
+  }
+ });
+}
+
+/* LOAD LATEST TOP 3 FOR THIS CATEGORY */
+async function loadTopThree(){
+ topThreeHeading.textContent=wordsNow().topThree;
+ topThreeGrid.replaceChildren();
+ topThreeStatus.textContent=wordsNow().loadingRanking;
+ topThreeResults=[];
+
+ try{
+  const {data,error}=await supabase.rpc("get_public_results");
+  if(error)throw error;
+
+  const ranked=(data||[])
+   .filter(row=>
+    String(row.category_id)===String(categoryId)&&
+    Number(row.ranking)<=3
+   )
+   .sort((a,b)=>Number(a.ranking)-Number(b.ranking));
+
+  const nomineeMap=new Map();
+  nominees.forEach(item=>{
+   if(item.nominees)nomineeMap.set(String(item.nominees.id),item.nominees);
+  });
+
+  topThreeResults=ranked.map(row=>({
+   rank:Number(row.ranking),
+   nominee:nomineeMap.get(String(row.nominee_id))
+  })).filter(item=>item.nominee);
+
+  renderTopThree();
+
+ }catch(error){
+  console.error("Top 3 load error:",error);
+  topThreeGrid.replaceChildren();
+  topThreeStatus.textContent=wordsNow().rankingError;
+ }
+}
+
+function renderTopThree(){
+ topThreeHeading.textContent=wordsNow().topThree;
+ topThreeGrid.replaceChildren();
+
+ if(!topThreeResults.length){
+  topThreeStatus.textContent=wordsNow().noRanking;
+  return;
+ }
+
+ topThreeStatus.textContent="";
+
+ topThreeResults.forEach(item=>{
+  const n=item.nominee;
+  const card=document.createElement("article");
+  card.className="top-three-card";
+
+  const media=document.createElement("div");
+  media.className="top-three-media";
+  renderRankingMedia(media,n);
+
+  const rank=document.createElement("div");
+  rank.className="top-three-rank";
+  rank.textContent=`NO.${item.rank}`;
+
+  const name=document.createElement("div");
+  name.className="top-three-name";
+  name.textContent=translated(n.title_translations,currentLanguage,n.title);
+
+  card.append(media,rank,name);
+  topThreeGrid.appendChild(card);
+ });
 }
 
 function render(){
@@ -627,11 +767,8 @@ function render(){
 
  if(!nominees.length){
   const empty=document.createElement("div");
-  empty.className="empty";
-  empty.textContent=w.empty;
-  grid.appendChild(empty);
-  updateCount();
-  return;
+  empty.className="empty";empty.textContent=w.empty;
+  grid.appendChild(empty);updateCount();return;
  }
 
  nominees.forEach(item=>{
@@ -643,7 +780,6 @@ function render(){
 
   const media=document.createElement("div");
   media.className="media";
-
   if(n.media_type==="video"){
    media.classList.add("video-media");
    renderVideo(media,n);
@@ -651,12 +787,10 @@ function render(){
    const img=document.createElement("img");
    img.src=n.image_url;
    img.alt=translated(n.title_translations,currentLanguage,n.title);
-   img.loading="lazy";
-   media.appendChild(img);
+   img.loading="lazy";media.appendChild(img);
   }else{
    const placeholder=document.createElement("div");
-   placeholder.className="placeholder";
-   placeholder.textContent="JIHOON";
+   placeholder.className="placeholder";placeholder.textContent="JIHOON";
    media.appendChild(placeholder);
   }
 
@@ -665,8 +799,7 @@ function render(){
   const info=document.createElement("div");
   info.className="info";
   const date=document.createElement("div");
-  date.className="date";
-  date.textContent=n.event_date||"2026";
+  date.className="date";date.textContent=n.event_date||"2026";
   const name=document.createElement("div");
   name.className="name";
   name.textContent=translated(n.title_translations,currentLanguage,n.title);
@@ -680,26 +813,17 @@ function render(){
    if(alreadyVoted||submitting)return;
    if(selected.has(n.id)){selected.delete(n.id)}
    else{selected.add(n.id)}
-   saveDraft();
-   setMessage("");
-   render();
+   saveDraft();setMessage("");render();
   });
-
   grid.appendChild(card);
  });
-
  updateCount();
 }
 
 function translateVoteError(error){
  const raw=String(error?.message||"").toLowerCase();
- if(raw.includes("already")||raw.includes("duplicate")||raw.includes("unique")){
-  return wordsNow().already;
- }
- if(raw.includes("not open")||raw.includes("closed")||
-    raw.includes("voting period")||raw.includes("not started")){
-  return wordsNow().unavailable;
- }
+ if(raw.includes("already")||raw.includes("duplicate")||raw.includes("unique"))return wordsNow().already;
+ if(raw.includes("not open")||raw.includes("closed")||raw.includes("voting period")||raw.includes("not started"))return wordsNow().unavailable;
  return wordsNow().failed;
 }
 
@@ -707,12 +831,9 @@ async function load(){
  if(!categoryId){
   title.textContent="CATEGORY NOT FOUND";
   setMessage("Please open this page from the category list.");
-  saveButton.disabled=true;
-  return;
+  saveButton.disabled=true;return;
  }
-
- saveButton.disabled=true;
- setMessage("");
+ saveButton.disabled=true;setMessage("");
 
  try{
   voterTokenHash=await getVoterTokenHash();
@@ -751,8 +872,7 @@ async function load(){
   });
 
   if(alreadyVoted){
-   selected.clear();
-   clearDraft();
+   selected.clear();clearDraft();
   }else{
    const saved=JSON.parse(localStorage.getItem("jihoonSelections")||"{}");
    selected=new Set(saved[categoryId]||[]);
@@ -771,8 +891,7 @@ async function load(){
 async function submitVote(){
  if(submitting||alreadyVoted)return;
  if(selected.size===0){
-  setMessage(wordsNow().select);
-  return;
+  setMessage(wordsNow().select);return;
  }
 
  submitting=true;
@@ -815,6 +934,7 @@ async function submitVote(){
   if(completion.style.display==="block"){
    completionMessage.textContent=wordsNow()[completionKey];
    categoryReturn.textContent=wordsNow().backToCategories;
+   renderTopThree();
   }
  }
 }
@@ -830,6 +950,7 @@ languageSelect.addEventListener("change",()=>{
  if(completion.style.display==="block"){
   completionMessage.textContent=wordsNow()[completionKey];
   categoryReturn.textContent=wordsNow().backToCategories;
+  renderTopThree();
  }else if(alreadyVoted){
   setMessage(wordsNow().voted);
  }
