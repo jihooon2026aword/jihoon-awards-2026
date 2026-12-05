@@ -91,8 +91,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
  color:white;padding:16px 25px;text-decoration:none;
  font-size:11px;letter-spacing:2px;
 }
-
-/* CATEGORY TOP 3 */
 .top-three{margin:35px auto 0;text-align:left}
 .top-three-heading{
  text-align:center;color:#d8aab3;font-size:15px;
@@ -174,13 +172,11 @@ button:disabled{opacity:.4;cursor:not-allowed}
  <div class="completion" id="completion">
   <h2>VOTE COMPLETED!</h2>
   <p id="completionMessage"></p>
-
   <section class="top-three" id="topThree">
    <div class="top-three-heading" id="topThreeHeading">CATEGORY TOP 3</div>
    <div class="top-three-grid" id="topThreeGrid"></div>
    <div class="top-three-status" id="topThreeStatus"></div>
   </section>
-
   <a href="vote.html" id="categoryReturn">BACK TO CATEGORIES</a>
  </div>
 
@@ -350,7 +346,6 @@ const words={
  }
 };
 
-/* LANGUAGE */
 let currentLanguage="en";
 function loadSavedLanguage(){
  const savedLanguage=localStorage.getItem("jihoonLanguage");
@@ -598,7 +593,6 @@ async function renderVideo(container,n){
  }
 }
 
-/* TOP 3 VIDEO THUMBNAIL */
 function makePlayThumbnail(container,thumbnailUrl,onPlay){
  const wrapper=document.createElement("div");
  wrapper.className="video-thumbnail";
@@ -679,7 +673,7 @@ function renderRankingMedia(container,n){
  });
 }
 
-/* LOAD LATEST TOP 3 FOR THIS CATEGORY */
+/* GET TOP 3 ONLY FOR THE VOTED CATEGORY */
 async function loadTopThree(){
  topThreeHeading.textContent=wordsNow().topThree;
  topThreeGrid.replaceChildren();
@@ -687,19 +681,29 @@ async function loadTopThree(){
  topThreeResults=[];
 
  try{
-  const {data,error}=await supabase.rpc("get_public_results");
+  if(!voterTokenHash||!categoryId){
+   throw new Error("Voter token or category ID is missing.");
+  }
+
+  const {data,error}=await supabase.rpc(
+   "get_my_category_top_three",
+   {
+    p_voter_token_hash:voterTokenHash,
+    p_category_id:categoryId
+   }
+  );
+
   if(error)throw error;
 
   const ranked=(data||[])
-   .filter(row=>
-    String(row.category_id)===String(categoryId)&&
-    Number(row.ranking)<=3
-   )
+   .filter(row=>Number(row.ranking)<=3)
    .sort((a,b)=>Number(a.ranking)-Number(b.ranking));
 
   const nomineeMap=new Map();
   nominees.forEach(item=>{
-   if(item.nominees)nomineeMap.set(String(item.nominees.id),item.nominees);
+   if(item.nominees){
+    nomineeMap.set(String(item.nominees.id),item.nominees);
+   }
   });
 
   topThreeResults=ranked.map(row=>({
@@ -934,7 +938,6 @@ async function submitVote(){
   if(completion.style.display==="block"){
    completionMessage.textContent=wordsNow()[completionKey];
    categoryReturn.textContent=wordsNow().backToCategories;
-   renderTopThree();
   }
  }
 }
